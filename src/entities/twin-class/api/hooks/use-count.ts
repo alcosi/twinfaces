@@ -61,7 +61,7 @@ export function useTwinClassCount() {
         }
 
         const related = data.relatedObjects;
-        const counts = data.counts ?? [];
+        const counts = data.groups ?? [];
         const twinClassMap = related?.twinClassMap;
         const twinClassFreezeMap = related?.twinClassFreezeMap;
         const permissionMap = related?.permissionMap;

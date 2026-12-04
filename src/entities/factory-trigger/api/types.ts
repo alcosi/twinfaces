@@ -36,7 +36,7 @@ export type FactoryTriggerSortField = NonNullable<
 >;
 
 export type FactoryTriggerCountRq =
-  components["schemas"]["TwinFactoryTriggerCountRqV1"];
+  components["schemas"]["TwinFactoryTriggerGroupRqV1"];
 
 export type FactoryTriggerCountGroupField = NonNullable<
   FactoryTriggerCountRq["groupFields"]

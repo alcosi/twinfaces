@@ -56,7 +56,7 @@ export function useLinkCount() {
 
         const related = data.relatedObjects;
         const counts =
-          (data as unknown as { counts?: LinkCountItem[] }).counts ?? [];
+          (data as unknown as { groups?: LinkCountItem[] }).groups ?? [];
 
         const items: LinkCountGroup[] = counts.map((group) => ({
           count: group.count ?? 0,

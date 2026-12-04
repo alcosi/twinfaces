@@ -242,7 +242,7 @@ export function TwinLinksTable({
     }
   }
 
-  // Server-side breakdowns backed by /private/twin_link/search/count/v1,
+  // Server-side breakdowns backed by /private/twin_link/group/v1,
   // bound to the active filters: the pie charts, and the grouping of the table
   // view, whose groups open through the matching search filters.
   const { chartGroupings, grouping } = useMemo(

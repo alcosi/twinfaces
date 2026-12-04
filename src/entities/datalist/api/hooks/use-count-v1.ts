@@ -48,7 +48,7 @@ export const useDatalistCount = () => {
 
         const userMap = data.relatedObjects?.userMap;
 
-        const items = (data.counts ?? []).map((group) => ({
+        const items = (data.groups ?? []).map((group) => ({
           count: group.count ?? 0,
           createdByUserId: group.createdByUserId,
           createdByUser:

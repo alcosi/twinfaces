@@ -49,7 +49,7 @@ export function useCommentCount() {
         }
 
         const related = data.relatedObjects;
-        const counts = data.counts ?? [];
+        const counts = data.groups ?? [];
 
         const items = counts.map((group) => ({
           count: group.count ?? 0,

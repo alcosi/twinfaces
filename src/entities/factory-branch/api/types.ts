@@ -62,7 +62,7 @@ export type FactoryBranchSortField = NonNullable<
 >;
 
 export type FactoryBranchCountRq =
-  components["schemas"]["FactoryBranchCountRqV1"];
+  components["schemas"]["FactoryBranchGroupRqV1"];
 
 export type FactoryBranchCountGroupField = NonNullable<
   FactoryBranchCountRq["groupFields"]

@@ -70,7 +70,7 @@ export function createAttachmentApi(settings: ApiSettings) {
     limit?: number;
     sortAsc?: boolean;
   }) {
-    return settings.client.POST("/private/attachment/count/v1", {
+    return settings.client.POST("/private/attachment/group/v1", {
       params: {
         header: getApiDomainHeaders(settings),
         query: {

@@ -227,7 +227,7 @@ export function TwinClassStatusesTable({
     [mapFiltersToPayload, twinClassId]
   );
 
-  // Server-side breakdowns backed by /private/twin_status/count/v1, bound to
+  // Server-side breakdowns backed by /private/twin_status/group/v1, bound to
   // the active filters (and the optional scoping twin class): the pie charts,
   // and the grouping of the table view, whose groups open through the matching
   // search filters. Type has no search filter, so it stays a pie chart only.

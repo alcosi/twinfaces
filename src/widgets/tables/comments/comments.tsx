@@ -172,7 +172,7 @@ export function CommentsTable({ title = "Comments", baseTwinId }: Props) {
     }
   }
 
-  // Server-side breakdowns backed by /private/comment/count/v1, bound to the
+  // Server-side breakdowns backed by /private/comment/group/v1, bound to the
   // active filters: the pie charts, and the grouping of the table view, whose
   // groups open through the matching search filters. When the list is scoped
   // to a single twin the twin grouping is excluded — grouping by a constant

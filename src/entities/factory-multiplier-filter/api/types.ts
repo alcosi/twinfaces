@@ -41,5 +41,5 @@ export type FactoryMultiplierFilterSortField = NonNullable<
 >;
 
 export type FactoryMultiplierFilterCountGroupField = NonNullable<
-  components["schemas"]["FactoryMultiplierFilterCountRqV1"]["groupFields"]
+  components["schemas"]["FactoryMultiplierFilterGroupRqV1"]["groupFields"]
 >[number];

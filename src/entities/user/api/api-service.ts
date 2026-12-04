@@ -1,6 +1,7 @@
 import { PaginationState } from "@tanstack/react-table";
 
 import { ApiSettings, getApiDomainHeaders } from "@/shared/api";
+import { components } from "@/shared/api/generated/schema";
 
 import {
   DomainUserFilters,
@@ -140,7 +141,34 @@ export function createUserApi(settings: ApiSettings) {
     });
   }
 
+  // A backend-configured user search: the search itself decides which users
+  // match, `narrow` only cuts its result further.
+  function searchConfigured({
+    searchId,
+    narrow,
+    pagination,
+  }: {
+    searchId: string;
+    narrow?: components["schemas"]["UserSearchV1"];
+    pagination: PaginationState;
+  }) {
+    return settings.client.POST("/private/user/search/{searchId}/v1", {
+      params: {
+        header: getApiDomainHeaders(settings),
+        path: { searchId },
+        query: {
+          // Without it the users are counted (total) but not returned.
+          showUserMode: "DETAILED",
+          offset: pagination.pageIndex * pagination.pageSize,
+          limit: pagination.pageSize,
+        },
+      },
+      body: { narrow },
+    });
+  }
+
   return {
+    searchConfigured,
     searchDomainUsers,
     searchPermissionGrants,
     getById,

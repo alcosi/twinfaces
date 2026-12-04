@@ -58,7 +58,7 @@ export function createFactoryBranchApi(settings: ApiSettings) {
     limit?: number;
     sortAsc?: boolean;
   }) {
-    return settings.client.POST("/private/factory_branch/count/v1", {
+    return settings.client.POST("/private/factory_branch/group/v1", {
       params: {
         header: getApiDomainHeaders(settings),
         query: {

@@ -47,5 +47,5 @@ export type FactorySortField = NonNullable<
 >;
 
 export type FactoryCountGroupField = NonNullable<
-  components["schemas"]["FactoryCountRqV1"]["groupFields"]
+  components["schemas"]["FactoryGroupRqV1"]["groupFields"]
 >[number];

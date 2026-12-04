@@ -260,7 +260,7 @@ export function AttachmentsTable({ title = "Attachments", baseTwinId }: Props) {
     }
   }
 
-  // Server-side breakdowns backed by /private/attachment/count/v1, bound to
+  // Server-side breakdowns backed by /private/attachment/group/v1, bound to
   // the active filters: the pie charts, and the grouping of the table view,
   // whose groups open through the matching search filters. When the table is
   // scoped to a single twin (embedded in a twin page) the twin itself is

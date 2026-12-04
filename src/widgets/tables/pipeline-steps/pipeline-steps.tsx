@@ -336,7 +336,7 @@ export function PipelineStepsTable({ pipelineId, factoryId, title }: Props) {
     }
   }
 
-  // Server-side breakdowns backed by /private/factory_pipeline_step/count/v1,
+  // Server-side breakdowns backed by /private/factory_pipeline_step/group/v1,
   // bound to the active filters: the pie charts, and the grouping of the table
   // view, whose groups open through the matching search filters.
   const { chartGroupings, grouping } = useMemo(

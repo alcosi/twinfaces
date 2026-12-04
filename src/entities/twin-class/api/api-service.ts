@@ -87,7 +87,7 @@ export function createTwinClassApi(settings: ApiSettings) {
     limit?: number;
     sortAsc?: boolean;
   }) {
-    return settings.client.POST("/private/twin_class/count/v1", {
+    return settings.client.POST("/private/twin_class/group/v1", {
       params: {
         header: getApiDomainHeaders(settings),
         query: {

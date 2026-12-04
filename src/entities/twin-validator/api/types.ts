@@ -42,7 +42,7 @@ export type TwinValidatorUpdateRq =
   components["schemas"]["TwinValidatorUpdateRqV1"];
 
 export type TwinValidatorCountRq =
-  components["schemas"]["TwinValidatorCountRqV1"];
+  components["schemas"]["TwinValidatorGroupRqV1"];
 
 export type TwinValidatorCountGroupField = NonNullable<
   TwinValidatorCountRq["groupFields"]

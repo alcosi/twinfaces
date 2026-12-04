@@ -62,7 +62,7 @@ export function useFactoryMultiplierCount() {
         const twinClassMap = data.relatedObjects?.twinClassMap;
         const featurerMap = data.relatedObjects?.featurerMap;
 
-        const items = (data.counts ?? []).map((group) => ({
+        const items = (data.groups ?? []).map((group) => ({
           count: group.count ?? 0,
           factoryId: group.factoryId,
           inputTwinClassId: group.inputTwinClassId,

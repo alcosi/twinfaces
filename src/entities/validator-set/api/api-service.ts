@@ -53,7 +53,7 @@ export function createValidatorSetApi(settings: ApiSettings) {
     limit?: number;
     sortAsc?: boolean;
   }) {
-    return settings.client.POST("/private/twin_validator_set/count/v1", {
+    return settings.client.POST("/private/twin_validator_set/group/v1", {
       params: {
         header: getApiDomainHeaders(settings),
         query: {

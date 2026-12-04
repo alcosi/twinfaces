@@ -60,7 +60,7 @@ export function useFactoryConditionCount() {
           data.relatedObjects?.factoryConditionSetMap;
         const featurerMap = data.relatedObjects?.featurerMap;
 
-        const items = (data.counts ?? []).map((group) => ({
+        const items = (data.groups ?? []).map((group) => ({
           count: group.count ?? 0,
           factoryConditionSetId: group.factoryConditionSetId,
           conditionerFeaturerId: group.conditionerFeaturerId,

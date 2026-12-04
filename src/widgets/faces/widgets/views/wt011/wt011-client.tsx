@@ -69,12 +69,11 @@ type Mode = "view" | "edit";
 type FormValues = Record<string, string>;
 
 /**
- * A field wider than this (per unit of weight) does not fit next to its
- * siblings, so a wrapping row moves it to a new line. Using a basis
- * proportional to the weight keeps the weighted ratio exact while the fields
- * share a line.
+ * The narrowest a field may get in a wrapping row. Fields start from a zero
+ * basis and share the line by weight; a row wraps only when a field would
+ * drop below this width, not when the weighted widths stop fitting.
  */
-const FIELD_BASIS_REM_PER_WEIGHT = 12;
+const FIELD_MIN_WIDTH_REM = 10;
 
 export function WT011Client({
   title,
@@ -261,7 +260,7 @@ export function WT011Client({
                     {row.fields.map((item) => (
                       <div
                         key={item.id}
-                        style={{ flex: fieldFlex(item, row.allowWrap) }}
+                        style={fieldStyle(item, row.allowWrap)}
                         className={cn("min-w-0", item.styleClasses)}
                       >
                         {renderField(item)}
@@ -338,10 +337,8 @@ function positiveWeight(weight?: number) {
   return weight && weight > 0 ? weight : 1;
 }
 
-function fieldFlex(item: WT011ClientField, allowWrap: boolean) {
-  const weight = positiveWeight(item.widthWeight);
+function fieldStyle(item: WT011ClientField, allowWrap: boolean): CSSProperties {
+  const flex = `${positiveWeight(item.widthWeight)} 1 0%`;
 
-  return allowWrap
-    ? `${weight} 1 ${weight * FIELD_BASIS_REM_PER_WEIGHT}rem`
-    : `${weight} 1 0%`;
+  return allowWrap ? { flex, minWidth: `${FIELD_MIN_WIDTH_REM}rem` } : { flex };
 }

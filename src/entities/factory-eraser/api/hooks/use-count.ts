@@ -64,7 +64,7 @@ export function useFactoryEraserCount() {
         const factoryConditionSetMap =
           data.relatedObjects?.factoryConditionSetMap;
 
-        const items = (data.counts ?? []).map((group) => ({
+        const items = (data.groups ?? []).map((group) => ({
           count: group.count ?? 0,
           factoryId: group.factoryId,
           inputTwinClassId: group.inputTwinClassId,

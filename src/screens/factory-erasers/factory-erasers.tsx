@@ -232,7 +232,7 @@ export function FactoryErasers() {
     }
   }
 
-  // Server-side breakdowns backed by /private/factory_eraser/count/v1, bound
+  // Server-side breakdowns backed by /private/factory_eraser/group/v1, bound
   // to the active filters: the pie charts, and the grouping of the table view,
   // whose groups open through the matching search filters.
   const { chartGroupings, grouping } = useMemo(

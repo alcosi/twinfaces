@@ -5,6 +5,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
+import { AutoFormValueInfo } from "@/components/auto-field";
+
+import {
+  DataListOptionV1,
+  useDatalistOptionSearch,
+} from "@/entities/datalist-option";
 import { FaceTC001ViewRs, FaceWT001 } from "@/entities/face";
 import {
   STATIC_TWIN_FIELD_ID_TO_FILTERS_KEY_MAP,
@@ -28,6 +34,7 @@ import {
   TwinCreateRq,
   TwinFilterKeys,
   TwinFilters,
+  TwinFiltersBySearchId,
   Twin_DETAILED,
 } from "@/entities/twin/server";
 import { TwinFieldUI } from "@/entities/twinField";
@@ -41,7 +48,7 @@ import {
 } from "@/features/twin/ui";
 import { UserGroupResourceLink } from "@/features/user-group/ui";
 import { UserResourceLink } from "@/features/user/ui";
-import { PagedResponse, SortV1 } from "@/shared/api";
+import { CountResult, PagedResponse, SortV1 } from "@/shared/api";
 import {
   formatIntlDate,
   isEmptyString,
@@ -59,7 +66,12 @@ import {
 } from "../../crud-data-table";
 import { TC001Form } from "../../faces/widgets/views/index.client";
 import { TwinFormFields } from "./form-fields";
-import { TWIN_GROUP_FIELDS } from "./grouping";
+import {
+  TWIN_GROUP_FIELDS,
+  buildClassFieldGroupField,
+  isOptionClassField,
+  isReliablyGroupableClassField,
+} from "./grouping";
 
 // Default header titles for the twin self (static) columns, keyed by field id.
 const STATIC_FIELD_TITLES: Record<string, string> = {
@@ -106,9 +118,37 @@ function renderTwinHeader(
   return title;
 }
 
+/** A field the table may be grouped by, as a widget configures it. */
+export type TwinsTableGroupField = {
+  twinClassFieldId: string;
+  label?: string;
+  /** The class field behind it; absent for base twin fields. */
+  field?: TwinClassField;
+};
+
+/** A filter panel that replaces the one built from the columns. */
+export type TwinsTableFilterPanel = {
+  filtersInfo: Record<string, AutoFormValueInfo>;
+  mapFiltersToPayload: (
+    values: Record<string, unknown>
+  ) => TwinFiltersBySearchId;
+};
+
+const NO_SEARCH_PARAMS: Record<string, string> = {};
+
 type Props = {
   title?: string;
   enabledColumns?: FaceWT001["columns"];
+  /**
+   * The class fields behind `enabledColumns`, already resolved. Given, the
+   * table does not fetch `baseTwinClassId` for them.
+   */
+  twinClassFields?: TwinClassField[];
+  filterPanel?: TwinsTableFilterPanel;
+  /** Fields offered for grouping, in order; every supported one by default. */
+  groupFields?: TwinsTableGroupField[];
+  /** Field ids the table is grouped by until the user picks their own. */
+  defaultGroupFieldIds?: string[];
   showCreateButton?: boolean;
   resourceNavigationEnabled?: boolean;
   // === start === NOTE: Filtering criteria for retrieving related twins
@@ -136,8 +176,12 @@ export function TwinsTable({
   onRowClick,
   getRowHref,
   searchId,
-  searchParams = {},
+  searchParams = NO_SEARCH_PARAMS,
   businessAccountId,
+  twinClassFields: resolvedTwinClassFields,
+  filterPanel,
+  groupFields,
+  defaultGroupFieldIds,
 }: Props) {
   const tableRef = useRef<DataTableHandle>(null);
   const [twinClassFields, setTwinClassFields] = useState<
@@ -152,8 +196,11 @@ export function TwinsTable({
   });
   const { fetchTwinClassById } = useFetchTwinClassById();
   const { searchTwins, searchTwinBySearchId } = useTwinSearch();
-  const { countTwins } = useTwinCount();
+  const { countTwins, countTwinsBySearchId } = useTwinCount();
   const { createTwin } = useCreateTwin();
+  const { searchDatalistOptions } = useDatalistOptionSearch();
+  // Option names already fetched for groups, by option id.
+  const optionCacheRef = useRef(new Map<string, DataListOptionV1>());
 
   const enabledFilters = isPopulatedArray(enabledColumns)
     ? enabledColumns.reduce((acc: TwinFilterKeys[], col) => {
@@ -437,8 +484,25 @@ export function TwinsTable({
     : Object.values(staticColDefs);
 
   useEffect(() => {
-    if (isUndefined(baseTwinClassId) || !isPopulatedArray(enabledColumns))
+    if (!isPopulatedArray(enabledColumns)) return;
+
+    if (resolvedTwinClassFields) {
+      const { supportedFields, columnEntries } =
+        extractTwinFieldColumnsAndFilters({
+          fields: resolvedTwinClassFields,
+          enabledColumns,
+          resourceNavigationEnabled,
+        });
+
+      setTwinClassFields(supportedFields);
+      setColumnMap((prev) => ({
+        ...prev,
+        ...Object.fromEntries(columnEntries),
+      }));
       return;
+    }
+
+    if (isUndefined(baseTwinClassId)) return;
 
     fetchTwinClassById({
       id: baseTwinClassId,
@@ -462,16 +526,23 @@ export function TwinsTable({
         ...Object.fromEntries(columnEntries),
       }));
     });
-  }, [baseTwinClassId, enabledColumns, fetchTwinClassById]);
+  }, [
+    baseTwinClassId,
+    enabledColumns,
+    fetchTwinClassById,
+    resolvedTwinClassFields,
+  ]);
 
   // Resolves the table filters into a search payload, applying the
   // component-level scoping overrides (base twin class, head twin, owner
   // business account). Shared by the data fetch and the chart count.
   const resolveTwinFilters = useCallback(
     (rawFilters: Record<string, unknown>) => {
-      const _baseFilters = mapFiltersToPayload(
-        rawFilters as Record<TwinFilterKeys, unknown>
-      );
+      const _baseFilters = (
+        filterPanel
+          ? filterPanel.mapFiltersToPayload(rawFilters)
+          : mapFiltersToPayload(rawFilters as Record<TwinFilterKeys, unknown>)
+      ) as TwinFilters;
 
       return {
         ..._baseFilters,
@@ -489,6 +560,7 @@ export function TwinsTable({
       };
     },
     [
+      filterPanel,
       mapFiltersToPayload,
       baseTwinClassId,
       baseTwinClassIdList,
@@ -509,13 +581,13 @@ export function TwinsTable({
     const resolvedFilters = resolveTwinFilters(filters.filters);
 
     try {
-      // The search-by-id endpoint does not support sorting by field id.
       return searchId
         ? await searchTwinBySearchId({
             searchId,
             searchParams,
             pagination,
             filters: resolvedFilters,
+            sort,
           })
         : await searchTwins({
             pagination,
@@ -528,23 +600,150 @@ export function TwinsTable({
     }
   }
 
-  // Server-side breakdowns backed by /private/twin/count/v1, bound to the
-  // active filters: the pie charts, and the multi-level grouping of the table
-  // view. The table can't be grouped for a search by id — the count endpoint
-  // knows only plain filters, so its groups would not match the rows that
-  // search returns.
+  // The group fields on offer: those a widget lists — in its order, under its
+  // labels — or else the static ones plus the column class fields the backend
+  // can group by.
+  const twinGroupFields = useMemo(
+    () =>
+      groupFields
+        ? groupFields.flatMap(({ twinClassFieldId, label, field }) => {
+            const staticField = TWIN_GROUP_FIELDS.find(
+              (item) => item.groupField === twinClassFieldId
+            );
+            if (staticField) {
+              return [{ ...staticField, label: label || staticField.label }];
+            }
+            const classField = field && buildClassFieldGroupField(field, label);
+            return classField ? [classField] : [];
+          })
+        : [
+            ...TWIN_GROUP_FIELDS,
+            ...(resolvedTwinClassFields ?? [])
+              .filter(isReliablyGroupableClassField)
+              .flatMap((field) => {
+                const column = enabledColumns?.find(
+                  (col) => col.twinClassFieldId === field.id
+                );
+                const classField = buildClassFieldGroupField(
+                  field,
+                  column?.label
+                );
+                return classField ? [classField] : [];
+              }),
+          ],
+    [groupFields, resolvedTwinClassFields, enabledColumns]
+  );
+
+  // The class fields whose groups carry data list option ids.
+  const optionFieldIds = useMemo(
+    () =>
+      new Set(
+        [
+          ...(groupFields ?? []).map((item) => item.field),
+          ...(resolvedTwinClassFields ?? []),
+        ]
+          .filter((field): field is TwinClassField => Boolean(field?.id))
+          .filter(isOptionClassField)
+          .map((field) => field.id!)
+      ),
+    [groupFields, resolvedTwinClassFields]
+  );
+
+  // The group endpoint returns option ids without the options; fetch the
+  // names of those it did not relate.
+  const withOptionNames = useCallback(
+    async (
+      groupField: string,
+      result: CountResult<TwinCountGroup>
+    ): Promise<CountResult<TwinCountGroup>> => {
+      if (!optionFieldIds.has(groupField)) return result;
+
+      const cache = optionCacheRef.current;
+      const missing = result.items
+        .filter((group) => !group.groupedObjects?.[groupField])
+        .map((group) => group.groupedFieldValues?.[groupField])
+        .filter((id): id is string => typeof id === "string" && !cache.has(id));
+
+      if (missing.length) {
+        try {
+          const { data } = await searchDatalistOptions({
+            filters: { idList: [...new Set(missing)] },
+            pagination: { pageIndex: 0, pageSize: missing.length },
+          });
+          data.forEach((option) => option.id && cache.set(option.id, option));
+        } catch {
+          // The groups keep their ids as labels.
+        }
+      }
+
+      return {
+        ...result,
+        items: result.items.map((group) => {
+          const id = group.groupedFieldValues?.[groupField];
+          const option = typeof id === "string" ? cache.get(id) : undefined;
+          return option && !group.groupedObjects?.[groupField]
+            ? {
+                ...group,
+                groupedObjects: {
+                  ...group.groupedObjects,
+                  [groupField]: option,
+                },
+              }
+            : group;
+        }),
+      };
+    },
+    [optionFieldIds, searchDatalistOptions]
+  );
+
+  const defaultGroupFieldKeys = useMemo(
+    () =>
+      defaultGroupFieldIds?.flatMap((id) => {
+        const field = twinGroupFields.find((item) => item.groupField === id);
+        return field ? [field.key] : [];
+      }),
+    [defaultGroupFieldIds, twinGroupFields]
+  );
+
+  // Server-side breakdowns bound to the active filters: the pie charts, and
+  // the multi-level grouping of the table view. A configured search groups
+  // through /private/twin/group/{searchId}/v1 so the groups match its rows;
+  // otherwise /private/twin/group/v1.
   const { chartGroupings, grouping } = useMemo(
     () =>
       buildCountGroupings<Twin_DETAILED, TwinCountGroup, TwinFilters>({
-        fields: TWIN_GROUP_FIELDS,
+        fields: twinGroupFields,
         resolveFilters: ({ filters }) => resolveTwinFilters(filters),
-        count: countTwins,
+        count: async (args) =>
+          withOptionNames(
+            args.groupField,
+            searchId
+              ? await countTwinsBySearchId({ searchId, searchParams, ...args })
+              : await countTwins(args)
+          ),
         fetchRows: searchId
-          ? undefined
+          ? ({ filters, pagination, sort }) =>
+              searchTwinBySearchId({
+                searchId,
+                searchParams,
+                filters,
+                pagination,
+                sort,
+              })
           : ({ filters, pagination, sort }) =>
               searchTwins({ pagination, filters, sort }),
       }),
-    [searchId, countTwins, searchTwins, resolveTwinFilters]
+    [
+      twinGroupFields,
+      searchId,
+      searchParams,
+      countTwins,
+      countTwinsBySearchId,
+      withOptionNames,
+      searchTwins,
+      searchTwinBySearchId,
+      resolveTwinFilters,
+    ]
   );
 
   const form = useForm<TwinFormValues>({
@@ -594,8 +793,11 @@ export function TwinsTable({
       }
       chartGroupings={chartGroupings}
       grouping={grouping}
+      defaultGroupFieldKeys={defaultGroupFieldKeys}
       filters={{
-        filtersInfo: buildFilterFields(enabledFilters),
+        filtersInfo: filterPanel
+          ? filterPanel.filtersInfo
+          : buildFilterFields(enabledFilters),
       }}
       defaultVisibleColumns={defaultVisibleColumns}
       dialogForm={form}

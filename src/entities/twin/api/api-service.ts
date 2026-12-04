@@ -5,6 +5,7 @@ import {
   TwinFilters,
   TwinFiltersBySearchId,
   TwinSimpleFilters,
+  TwinSortBySearchId,
   TwinUpdateRq,
 } from "@/entities/twin/server";
 import {
@@ -87,7 +88,7 @@ export function createTwinApi(settings: ApiSettings) {
     limit?: number;
     sortAsc?: boolean;
   }) {
-    return settings.client.POST("/private/twin/count/v1", {
+    return settings.client.POST("/private/twin/group/v1", {
       params: {
         header: getApiDomainHeaders(settings),
         query: {
@@ -114,7 +115,8 @@ export function createTwinApi(settings: ApiSettings) {
     path,
     query,
     body,
-  }: HttpPostSpec<TwinFiltersBySearchId>) {
+    sorts,
+  }: HttpPostSpec<TwinFiltersBySearchId> & { sorts?: TwinSortBySearchId[] }) {
     return settings.client.POST("/private/twin/search/{searchId}/v1", {
       params: {
         header: getApiDomainHeaders(settings),
@@ -145,7 +147,49 @@ export function createTwinApi(settings: ApiSettings) {
         },
         path,
       },
-      body,
+      body: { ...body, sorts },
+    });
+  }
+
+  // Grouped counts over a configured search — the rows `searchBySearchId`
+  // returns for the same params and narrow, split by `groupFields`.
+  function groupBySearchId({
+    searchId,
+    params,
+    narrow,
+    groupFields,
+    offset,
+    limit,
+  }: {
+    searchId: string;
+    params?: Record<string, string>;
+    narrow?: TwinFiltersBySearchId;
+    groupFields: string[];
+    offset?: number;
+    limit?: number;
+  }) {
+    return settings.client.POST("/private/twin/group/{searchId}/v1", {
+      params: {
+        header: getApiDomainHeaders(settings),
+        path: { searchId },
+        query: {
+          lazyRelation: false,
+          showTwinMode: "SHORT",
+          showTwinClassMode: "SHORT",
+          showTwin2TwinClassMode: "DETAILED",
+          showTwin2UserMode: "DETAILED",
+          showTwin2StatusMode: "DETAILED",
+          showTwinByHeadMode: "YELLOW",
+          // The options, users and twins a class-field group's value points
+          // to, related by id (the backend leaves them out by default).
+          showTwinField2DataListOptionMode: "SHORT",
+          showTwinField2UserMode: "SHORT",
+          showTwinByFieldMode: "YELLOW",
+          offset,
+          limit,
+        },
+      },
+      body: { params, narrow, groupFields },
     });
   }
 
@@ -251,6 +295,7 @@ export function createTwinApi(settings: ApiSettings) {
   return {
     search,
     count,
+    groupBySearchId,
     searchBySearchId,
     create,
     update,

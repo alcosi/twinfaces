@@ -80,6 +80,12 @@ export async function fetchWT001Face(
     twinId,
     query: {
       showModalFace2FaceMode: "DETAILED",
+      // The class fields of the columns, filters and groupings: the table
+      // renders and filters by them without fetching a twin class — the
+      // configured search may return twins of several classes.
+      showFaceWT001Column2TwinClassFieldMode: "DETAILED",
+      showFaceWT001Filter2TwinClassFieldMode: "DETAILED",
+      showFaceWT001Grouping2TwinClassFieldMode: "DETAILED",
     },
   });
 }

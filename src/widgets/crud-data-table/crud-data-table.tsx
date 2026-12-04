@@ -85,6 +85,8 @@ type CrudDataTableProps<
      * by group, loading rows as it scrolls instead of by page.
      */
     grouping?: TableGrouping<TData>;
+    /** Keys of `grouping.fields` the table is grouped by until the user changes it. */
+    defaultGroupFieldKeys?: string[];
     dialogForm?: UseFormReturn<any>;
     onCreateSubmit?: (values: any) => Promise<void>;
     renderFormFields?: () => ReactNode;
@@ -129,6 +131,7 @@ function CrudDataTableInternal<TData extends DataTableRow<TData>, TValue>(
     permissionSegment,
     disableRowClick,
     grouping,
+    defaultGroupFieldKeys,
     ...props
   }: CrudDataTableProps<TData, TValue>,
   ref: ForwardedRef<DataTableHandle>
@@ -146,6 +149,7 @@ function CrudDataTableInternal<TData extends DataTableRow<TData>, TValue>(
     columns: props.columns,
     defaultLayoutMode: props.defaultLayoutMode,
     title: props.title,
+    defaultGroupFieldKeys,
   });
 
   // Stable identity: the header pushes its state through this on every change,

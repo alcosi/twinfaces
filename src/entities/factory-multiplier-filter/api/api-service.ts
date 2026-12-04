@@ -61,7 +61,7 @@ export function createFactoryMultiplierFilterApi(settings: ApiSettings) {
     limit?: number;
     sortAsc?: boolean;
   }) {
-    return settings.client.POST("/private/factory_multiplier_filter/count/v1", {
+    return settings.client.POST("/private/factory_multiplier_filter/group/v1", {
       params: {
         header: getApiDomainHeaders(settings),
         query: {

@@ -55,11 +55,13 @@ export const useTwinSearch = () => {
       searchParams,
       pagination = { pageIndex: 0, pageSize: 10 },
       filters,
+      sort,
     }: {
       searchId: string;
       searchParams: Record<string, string>;
       pagination?: PaginationState;
       filters?: TwinFiltersBySearchId;
+      sort?: SortV1;
     }): Promise<PagedResponse<Twin_DETAILED>> => {
       try {
         const { data, error } = await api.twin.searchBySearchId({
@@ -74,6 +76,16 @@ export const useTwinSearch = () => {
             params: searchParams,
             narrow: filters,
           },
+          // Same single active sort as the plain search; a field is named by
+          // its TwinClassFieldId.
+          sorts: sort?.field
+            ? [
+                {
+                  twinClassFieldId: sort.field,
+                  sortDirection: sort.direction ?? "ASC",
+                },
+              ]
+            : undefined,
         });
 
         if (error) {

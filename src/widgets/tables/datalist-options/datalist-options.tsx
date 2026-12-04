@@ -218,7 +218,7 @@ export function DatalistOptionsTable({ datalist }: { datalist?: DataList }) {
     });
   };
 
-  // Server-side breakdowns backed by /private/data_list_option/count/v1, bound
+  // Server-side breakdowns backed by /private/data_list_option/group/v1, bound
   // to the active filters: the pie charts, and the grouping of the table view,
   // whose groups open through the matching search filters. When the table is
   // scoped to a single datalist, grouping by datalist would yield a single

@@ -55,5 +55,5 @@ export type FactoryPipelineSortField = NonNullable<
 >;
 
 export type FactoryPipelineCountGroupField = NonNullable<
-  components["schemas"]["FactoryPipelineCountRqV1"]["groupFields"]
+  components["schemas"]["FactoryPipelineGroupRqV1"]["groupFields"]
 >[number];

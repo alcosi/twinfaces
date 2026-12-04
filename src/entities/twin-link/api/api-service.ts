@@ -64,7 +64,7 @@ export function createTwinLinkApi(settings: ApiSettings) {
     limit?: number;
     sortAsc?: boolean;
   }) {
-    return settings.client.POST("/private/twin_link/search/count/v1", {
+    return settings.client.POST("/private/twin_link/group/v1", {
       params: {
         header: getApiDomainHeaders(settings),
         query: {

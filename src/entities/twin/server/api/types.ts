@@ -94,7 +94,14 @@ export type TwinFilters = Partial<
   Pick<components["schemas"]["TwinSearchRqV1"], TwinFilterKeys>
 >;
 export type TwinSimpleFilters = components["schemas"]["TwinSearchSimpleV1"];
+/**
+ * The `narrow` of a configured twin search. It takes the whole extended search
+ * (e.g. `fieldsFilter`, `externalIdList`), not only the keys the plain twin
+ * table filters by.
+ */
 export type TwinFiltersBySearchId = Partial<
-  Pick<components["schemas"]["TwinSearchExtendedV1"], TwinFilterKeys>
+  components["schemas"]["TwinSearchExtendedV1"]
 >;
+/** A sort rule of a configured twin search. */
+export type TwinSortBySearchId = components["schemas"]["TwinSortV1"];
 // ===== Filters =====

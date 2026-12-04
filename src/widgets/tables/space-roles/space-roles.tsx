@@ -195,7 +195,7 @@ export function SpaceRolesTable({ title }: { title?: string }) {
     }
   }
 
-  // Server-side breakdowns backed by /private/space_role/count/v1, bound to
+  // Server-side breakdowns backed by /private/space_role/group/v1, bound to
   // the active filters: the pie charts, and the grouping of the table view,
   // whose groups open through the matching search filters.
   const { chartGroupings, grouping } = useMemo(

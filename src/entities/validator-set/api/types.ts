@@ -32,7 +32,7 @@ export type ValidatorSetSortField = NonNullable<
 >;
 
 export type ValidatorSetCountRq =
-  components["schemas"]["TwinValidatorSetCountRqV1"];
+  components["schemas"]["TwinValidatorSetGroupRqV1"];
 
 export type ValidatorSetCountGroupField = NonNullable<
   ValidatorSetCountRq["groupFields"]

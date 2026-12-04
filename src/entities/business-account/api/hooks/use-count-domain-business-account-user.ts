@@ -58,7 +58,7 @@ export function useBusinessAccountUserCount() {
         const userMap = data.relatedObjects?.userMap;
         const businessAccountMap = data.relatedObjects?.businessAccountMap;
 
-        const items = (data.counts ?? []).map((group) => ({
+        const items = (data.groups ?? []).map((group) => ({
           count: group.count ?? 0,
           userId: group.userId,
           businessAccountId: group.businessAccountId,

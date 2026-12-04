@@ -54,7 +54,7 @@ export function useTwinValidatorCount() {
         const twinValidatorSetMap = data.relatedObjects?.twinValidatorSetMap;
         const featurerMap = data.relatedObjects?.featurerMap;
 
-        const items = (data.counts ?? []).map((group) => ({
+        const items = (data.groups ?? []).map((group) => ({
           count: group.count ?? 0,
           twinValidatorSetId: group.twinValidatorSetId,
           validatorFeaturerId: group.validatorFeaturerId,

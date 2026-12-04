@@ -50,11 +50,11 @@ export type FactoryEraserSortField = NonNullable<
 >;
 
 export type FactoryEraserCountRq =
-  components["schemas"]["FactoryEraserCountRqV1"];
+  components["schemas"]["FactoryEraserGroupRqV1"];
 
 export type FactoryEraserCountGroupField = NonNullable<
   FactoryEraserCountRq["groupFields"]
 >[number];
 
 export type FactoryEraserAction =
-  components["schemas"]["FactoryEraserCountV1"]["action"];
+  components["schemas"]["FactoryEraserGroupV1"]["action"];

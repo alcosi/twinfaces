@@ -60,7 +60,7 @@ export function createFactoryTriggerApi(settings: ApiSettings) {
     limit?: number;
     sortAsc?: boolean;
   }) {
-    return settings.client.POST("/private/twin_factory/trigger/count/v1", {
+    return settings.client.POST("/private/twin_factory/trigger/group/v1", {
       params: {
         header: getApiDomainHeaders(settings),
         query: {

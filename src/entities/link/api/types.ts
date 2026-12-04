@@ -46,10 +46,10 @@ export type LinkSortField = NonNullable<
 >;
 
 export type LinkCountGroupField = NonNullable<
-  components["schemas"]["LinkCountRqV1"]["groupFields"]
+  components["schemas"]["LinkGroupRqV1"]["groupFields"]
 >[number];
 
-export type LinkCountItem = components["schemas"]["LinkCountV1"] & {
+export type LinkCountItem = components["schemas"]["LinkGroupV1"] & {
   srcTwinClass?: TwinClass_DETAILED;
   dstTwinClass?: TwinClass_DETAILED;
 };

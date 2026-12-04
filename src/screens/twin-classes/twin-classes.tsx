@@ -504,7 +504,7 @@ export function TwinClasses({ type }: { type?: string }) {
     }
   }
 
-  // Server-side breakdowns backed by /private/twin_class/count/v1, bound to
+  // Server-side breakdowns backed by /private/twin_class/group/v1, bound to
   // the active filters and the (optional) head/extends hierarchy scope of this
   // view: the pie charts, and the grouping of the table view, whose groups
   // open through the matching search filters.

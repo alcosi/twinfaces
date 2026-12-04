@@ -188,7 +188,7 @@ export function BusinessAccountUsersTable({ userId }: { userId?: string }) {
   }
 
   // Server-side breakdowns backed by
-  // /private/domain/business_account_user/count/v1, bound to active filters:
+  // /private/domain/business_account_user/group/v1, bound to active filters:
   // the pie charts, and the grouping of the table view, whose groups open
   // through the matching search filters.
   const { chartGroupings: countChartGroupings, grouping } = useMemo(
