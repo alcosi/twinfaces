@@ -58,7 +58,7 @@ export function useFactoryConditionSetCount() {
         const factoryMap = data.relatedObjects?.factoryMap;
         const userMap = data.relatedObjects?.userMap;
 
-        const items = (data.counts ?? []).map((group) => ({
+        const items = (data.groups ?? []).map((group) => ({
           count: group.count ?? 0,
           twinFactoryId: group.twinFactoryId,
           cachable: group.cachable,

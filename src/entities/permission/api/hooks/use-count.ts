@@ -48,7 +48,7 @@ export function usePermissionCount() {
 
         const permissionGroupMap = data.relatedObjects?.permissionGroupMap;
 
-        const items = (data.counts ?? []).map((group) => ({
+        const items = (data.groups ?? []).map((group) => ({
           count: group.count ?? 0,
           groupId: group.groupId,
           group:

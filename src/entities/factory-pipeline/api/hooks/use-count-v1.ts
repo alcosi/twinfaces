@@ -69,7 +69,7 @@ export function useFactoryPipelineCount() {
           data.relatedObjects?.factoryConditionSetMap;
         const statusMap = data.relatedObjects?.statusMap;
 
-        const items = (data.counts ?? []).map((group) => ({
+        const items = (data.groups ?? []).map((group) => ({
           count: group.count ?? 0,
           factoryId: group.factoryId,
           inputTwinClassId: group.inputTwinClassId,

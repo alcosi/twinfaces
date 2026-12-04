@@ -55,7 +55,7 @@ export function createDatalistOptionApi(settings: ApiSettings) {
     limit?: number;
     sortAsc?: boolean;
   }) {
-    return settings.client.POST("/private/data_list_option/count/v1", {
+    return settings.client.POST("/private/data_list_option/group/v1", {
       params: {
         header: getApiDomainHeaders(settings),
         query: {
@@ -121,7 +121,36 @@ export function createDatalistOptionApi(settings: ApiSettings) {
     );
   }
 
-  return { search, count, getById, create, update };
+  // A backend-configured option search: the search itself decides which
+  // options match, `narrow` only cuts its result further.
+  function searchConfigured({
+    searchId,
+    narrow,
+    pagination,
+  }: {
+    searchId: string;
+    narrow?: DataListOptionFilters;
+    pagination: PaginationState;
+  }) {
+    return settings.client.POST(
+      "/private/data_list_option/search/{searchId}/v1",
+      {
+        params: {
+          header: getApiDomainHeaders(settings),
+          path: { searchId },
+          query: {
+            lazyRelation: false,
+            showDataListOptionMode: "DETAILED",
+            offset: pagination.pageIndex * pagination.pageSize,
+            limit: pagination.pageSize,
+          },
+        },
+        body: { narrow },
+      }
+    );
+  }
+
+  return { search, searchConfigured, count, getById, create, update };
 }
 
 export type DatalistOptionApi = ReturnType<typeof createDatalistOptionApi>;

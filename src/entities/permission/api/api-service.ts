@@ -61,7 +61,7 @@ export function createPermissionApi(settings: ApiSettings) {
     limit?: number;
     sortAsc?: boolean;
   }) {
-    return settings.client.POST("/private/permission/count/v1", {
+    return settings.client.POST("/private/permission/group/v1", {
       params: {
         header: getApiDomainHeaders(settings),
         query: {

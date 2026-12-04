@@ -46,7 +46,7 @@ export type DomainBusinessAccountFilterFormKeys =
   | "businessAccountIdComboboxList";
 
 export type DomainBusinessAccountCountRq =
-  components["schemas"]["DomainBusinessAccountCountRqV1"];
+  components["schemas"]["DomainBusinessAccountGroupRqV1"];
 
 export type DomainBusinessAccountCountGroupField = NonNullable<
   DomainBusinessAccountCountRq["groupFields"]
@@ -76,11 +76,11 @@ export type DomainBusinessAccountUserFilters = Partial<
 >;
 
 export type DomainBusinessAccountUserCountRq =
-  components["schemas"]["DomainBusinessAccountUserCountRqV1"];
+  components["schemas"]["DomainBusinessAccountUserGroupRqV1"];
 
 export type DomainBusinessAccountUserCountGroupField = NonNullable<
   DomainBusinessAccountUserCountRq["groupFields"]
 >[number];
 
 export type DomainBusinessAccountUserCount =
-  components["schemas"]["DomainBusinessAccountUserCountV1"];
+  components["schemas"]["DomainBusinessAccountUserGroupV1"];

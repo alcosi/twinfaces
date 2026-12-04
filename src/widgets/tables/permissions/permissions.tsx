@@ -152,7 +152,7 @@ export function PermissionsTable({
     }
   }
 
-  // Server-side pie-chart breakdown backed by /private/permission/count/v1,
+  // Server-side pie-chart breakdown backed by /private/permission/group/v1,
   // bound to the active filters. Permissions can only be grouped by their
   // permission group.
   const buildChartGroupings = useCallback(

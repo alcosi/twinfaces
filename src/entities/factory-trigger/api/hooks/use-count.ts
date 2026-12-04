@@ -60,7 +60,7 @@ export function useFactoryTriggerCount() {
         // Twin triggers arrive under `triggerMap`, not `twinTriggerMap`.
         const triggerMap = data.relatedObjects?.triggerMap;
 
-        const items = (data.counts ?? []).map((group) => ({
+        const items = (data.groups ?? []).map((group) => ({
           count: group.count ?? 0,
           twinFactoryId: group.twinFactoryId,
           inputTwinClassId: group.inputTwinClassId,

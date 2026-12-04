@@ -44,7 +44,7 @@ export function useValidatorSetCount() {
           throw new Error("Response has no data");
         }
 
-        const items = (data.counts ?? []).map((group) => ({
+        const items = (data.groups ?? []).map((group) => ({
           count: group.count ?? 0,
           invert: group.invert,
         }));

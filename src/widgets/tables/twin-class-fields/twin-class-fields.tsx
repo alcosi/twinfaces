@@ -351,7 +351,7 @@ export function TwinClassFieldsTable({
     }
   }
 
-  // Server-side breakdowns backed by /private/twin_class_fields/count/v1,
+  // Server-side breakdowns backed by /private/twin_class_fields/group/v1,
   // bound to the active filters and the (optional) scoping twin class: the pie
   // charts, and the grouping of the table view, whose groups open through the
   // matching search filters.

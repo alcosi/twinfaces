@@ -218,7 +218,7 @@ export function ConditionSetsScreen() {
     }
   }
 
-  // Server-side breakdowns backed by /private/factory_condition_set/count/v1,
+  // Server-side breakdowns backed by /private/factory_condition_set/group/v1,
   // bound to the active filters: the pie charts, and the grouping of the table
   // view, whose groups open through the matching search filters. The search
   // has no creator filter, so "Created by" stays a pie chart only.

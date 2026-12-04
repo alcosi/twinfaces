@@ -57,7 +57,7 @@ export function useTwinClassFieldCount() {
         }
 
         const related = data.relatedObjects;
-        const counts = data.counts ?? [];
+        const counts = data.groups ?? [];
         const featurerMap = related?.featurerMap;
 
         const items = counts.map((group) => ({

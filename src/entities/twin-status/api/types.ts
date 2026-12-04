@@ -39,5 +39,5 @@ export type TwinStatusSortField = NonNullable<
 
 /** Fields the count endpoint can group by. */
 export type TwinStatusCountGroupField = NonNullable<
-  components["schemas"]["TwinStatusCountRqV1"]["groupFields"]
+  components["schemas"]["TwinStatusGroupRqV1"]["groupFields"]
 >[number];

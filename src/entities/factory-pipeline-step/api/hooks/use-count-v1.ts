@@ -60,7 +60,7 @@ export function usePipelineStepCount() {
           data.relatedObjects?.factoryConditionSetMap;
         const featurerMap = data.relatedObjects?.featurerMap;
 
-        const items = (data.counts ?? []).map((group) => ({
+        const items = (data.groups ?? []).map((group) => ({
           count: group.count ?? 0,
           factoryPipelineId: group.factoryPipelineId,
           factoryConditionSetId: group.factoryConditionSetId,

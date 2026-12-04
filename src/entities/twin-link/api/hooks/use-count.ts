@@ -56,7 +56,7 @@ export function useTwinLinkCount() {
 
         const related = data.relatedObjects;
 
-        const items = (data.counts ?? []).map((group) => ({
+        const items = (data.groups ?? []).map((group) => ({
           count: group.count ?? 0,
           srcTwinId: group.srcTwinId,
           dstTwinId: group.dstTwinId,

@@ -87,7 +87,7 @@ export function createTwinStatusApi(settings: ApiSettings) {
     limit?: number;
     sortAsc?: boolean;
   }) {
-    return settings.client.POST("/private/twin_status/count/v1", {
+    return settings.client.POST("/private/twin_status/group/v1", {
       params: {
         header: getApiDomainHeaders(settings),
         query: {
@@ -126,7 +126,42 @@ export function createTwinStatusApi(settings: ApiSettings) {
     });
   }
 
-  return { create, update, getById, search, count, duplicate, exportSql };
+  // A backend-configured status search: the search itself decides which
+  // statuses match, `narrow` only cuts its result further.
+  function searchConfigured({
+    searchId,
+    narrow,
+    pagination,
+  }: {
+    searchId: string;
+    narrow?: TwinStatusFilters;
+    pagination: PaginationState;
+  }) {
+    return settings.client.POST("/private/twin_status/search/{searchId}/v1", {
+      params: {
+        header: getApiDomainHeaders(settings),
+        path: { searchId },
+        query: {
+          lazyRelation: false,
+          showStatusMode: "DETAILED",
+          offset: pagination.pageIndex * pagination.pageSize,
+          limit: pagination.pageSize,
+        },
+      },
+      body: { narrow },
+    });
+  }
+
+  return {
+    create,
+    update,
+    getById,
+    search,
+    searchConfigured,
+    count,
+    duplicate,
+    exportSql,
+  };
 }
 
 export type TwinStatusApi = ReturnType<typeof createTwinStatusApi>;

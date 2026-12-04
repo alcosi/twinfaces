@@ -52,7 +52,7 @@ export function useSpaceRoleCount() {
         const twinClassMap = data.relatedObjects?.twinClassMap;
         const businessAccountMap = data.relatedObjects?.businessAccountMap;
 
-        const items = (data.counts ?? []).map((group) => ({
+        const items = (data.groups ?? []).map((group) => ({
           count: group.count ?? 0,
           twinClassId: group.twinClassId,
           businessAccountId: group.businessAccountId,

@@ -35,7 +35,7 @@ export type FactoryConditionSetSortField = NonNullable<
 >;
 
 export type FactoryConditionSetCountRq =
-  components["schemas"]["FactoryConditionSetCountRqV1"];
+  components["schemas"]["FactoryConditionSetGroupRqV1"];
 
 export type FactoryConditionSetCountGroupField = NonNullable<
   FactoryConditionSetCountRq["groupFields"]

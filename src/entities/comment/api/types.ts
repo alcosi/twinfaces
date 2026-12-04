@@ -14,17 +14,20 @@ export type Comment_DETAILED = RequireFields<
 
 export type CommentSearchRqV2 = components["schemas"]["CommentSearchRqV2"];
 
+/** A sort rule for `/private/comment/search/{searchId}/v1`. */
+export type CommentSort = components["schemas"]["CommentSortV1"];
+
 /** Server-supported sort fields for `/private/comment/search/v2`. */
 export type CommentSortField = NonNullable<CommentSearchRqV2["sortField"]>;
 
-export type CommentCountRqV1 = components["schemas"]["CommentCountRqV1"];
+export type CommentCountRqV1 = components["schemas"]["CommentGroupRqV1"];
 
-/** Server-supported group-by fields for `/private/comment/count/v1`. */
+/** Server-supported group-by fields for `/private/comment/group/v1`. */
 export type CommentCountGroupField = NonNullable<
   CommentCountRqV1["groupFields"]
 >[number];
 
-export type CommentCount = components["schemas"]["CommentCountV1"];
+export type CommentCount = components["schemas"]["CommentGroupV1"];
 
 export type CommentFilterKeys =
   | "idList"

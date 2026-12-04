@@ -58,7 +58,7 @@ export type PipelineStepSortField = NonNullable<
 >;
 
 export type PipelineStepCountRq =
-  components["schemas"]["FactoryPipelineStepCountRqV1"];
+  components["schemas"]["FactoryPipelineStepGroupRqV1"];
 
 export type PipelineStepCountGroupField = NonNullable<
   PipelineStepCountRq["groupFields"]

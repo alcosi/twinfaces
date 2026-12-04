@@ -40,7 +40,7 @@ export type SpaceRoleFilter = Partial<
 
 export type SpaceRoleSortField = NonNullable<SpaceRoleSearchRq["sortField"]>;
 
-export type SpaceRoleCountRq = components["schemas"]["SpaceRoleCountRqV1"];
+export type SpaceRoleCountRq = components["schemas"]["SpaceRoleGroupRqV1"];
 
 export type SpaceRoleCountGroupField = NonNullable<
   SpaceRoleCountRq["groupFields"]

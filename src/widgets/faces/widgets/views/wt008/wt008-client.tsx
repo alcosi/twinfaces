@@ -60,6 +60,9 @@ export function WT008Client({ title, searchId, twinId, canComment }: Props) {
         const result = await searchCommentsConfigured({
           searchId,
           params: { twinId },
+          // The timeline groups by day newest first, so the pages must come
+          // in that order too.
+          sorts: [{ sortField: "createdAt", sortDirection: "DESC" }],
           pagination: { pageIndex: page, pageSize: PAGE_SIZE },
         });
         setComments((prev) =>

@@ -32,7 +32,7 @@ export type DatalistFilters = Partial<Pick<DataListSearch, DatalistFilterKeys>>;
 
 export type DataListSortField = NonNullable<DataListSearchRq["sortField"]>;
 
-export type DataListCountRq = components["schemas"]["DataListCountRqV1"];
+export type DataListCountRq = components["schemas"]["DataListGroupRqV1"];
 
 export type DataListCountGroupField = NonNullable<
   DataListCountRq["groupFields"]

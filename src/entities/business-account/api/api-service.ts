@@ -112,7 +112,7 @@ export function createBusinessAccountApi(settings: ApiSettings) {
     sortAsc?: boolean;
   }) {
     return settings.client.POST(
-      `/private/domain/business_account_user/count/v1`,
+      `/private/domain/business_account_user/group/v1`,
       {
         params: {
           header: getApiDomainHeaders(settings),
@@ -151,7 +151,7 @@ export function createBusinessAccountApi(settings: ApiSettings) {
     limit?: number;
     sortAsc?: boolean;
   }) {
-    return settings.client.POST(`/private/domain/business_account/count/v1`, {
+    return settings.client.POST(`/private/domain/business_account/group/v1`, {
       params: {
         header: getApiDomainHeaders(settings),
         query: {

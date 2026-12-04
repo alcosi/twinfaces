@@ -6,7 +6,7 @@ import { components } from "@/shared/api/generated/schema";
 
 import { TwinStatusCountGroupField, TwinStatusFilters } from "../types";
 
-type RawTwinStatusCount = components["schemas"]["TwinStatusCountV1"];
+type RawTwinStatusCount = components["schemas"]["TwinStatusGroupV1"];
 
 /** A single server-aggregated group, hydrated with its related entity. */
 export type TwinStatusCountGroup = RawTwinStatusCount & {
@@ -48,7 +48,7 @@ export function useTwinStatusCount() {
       }
 
       const related = data.relatedObjects;
-      const counts = data.counts ?? [];
+      const counts = data.groups ?? [];
 
       const items = counts.map((group) => ({
         ...group,

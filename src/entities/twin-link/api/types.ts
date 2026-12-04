@@ -17,14 +17,14 @@ export type TwinLinkSearchRq = components["schemas"]["TwinLinkSearchRqV1"];
 /** Server-supported sort fields for `/private/twin_link/search/v1`. */
 export type TwinLinkSortField = NonNullable<TwinLinkSearchRq["sortField"]>;
 
-export type TwinLinkCountRq = components["schemas"]["TwinLinkCountRqV1"];
+export type TwinLinkCountRq = components["schemas"]["TwinLinkGroupRqV1"];
 
-/** Server-supported group-by fields for `/private/twin_link/search/count/v1`. */
+/** Server-supported group-by fields for `/private/twin_link/group/v1`. */
 export type TwinLinkCountGroupField = NonNullable<
   TwinLinkCountRq["groupFields"]
 >[number];
 
-export type TwinLinkCount = components["schemas"]["TwinLinkCountV1"];
+export type TwinLinkCount = components["schemas"]["TwinLinkGroupV1"];
 
 export type TwinLinkFilterKeys =
   | "idList"

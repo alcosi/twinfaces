@@ -137,9 +137,9 @@ export type TwinClassSortField = NonNullable<
   components["schemas"]["TwinClassSearchRqV2"]["sortField"]
 >;
 
-export type TwinClassCountRq = components["schemas"]["TwinClassCountRqV1"];
-export type TwinClassCountRsV1 = components["schemas"]["TwinClassCountRsV1"];
-export type TwinClassCountV1 = components["schemas"]["TwinClassCountV1"];
+export type TwinClassCountRq = components["schemas"]["TwinClassGroupRqV1"];
+export type TwinClassCountRsV1 = components["schemas"]["TwinClassGroupRsV1"];
+export type TwinClassCountV1 = components["schemas"]["TwinClassGroupV1"];
 export type TwinClassCountGroupField = NonNullable<
   TwinClassCountRq["groupFields"]
 >[number];

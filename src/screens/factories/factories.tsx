@@ -216,7 +216,7 @@ export function Factories() {
     }
   }
 
-  // Server-side breakdown backed by /private/factory/count/v1, bound to the
+  // Server-side breakdown backed by /private/factory/group/v1, bound to the
   // active filters. The count endpoint only supports grouping by
   // createdByUserId, and the factory search has no filter by creator, so the
   // breakdown is offered by the pie chart only — the table view can't open its

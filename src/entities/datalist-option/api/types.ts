@@ -30,11 +30,11 @@ export type DataListOptionSortField = NonNullable<
 >;
 
 export type DataListOptionCountRq =
-  components["schemas"]["DataListOptionCountRqV1"];
+  components["schemas"]["DataListOptionGroupRqV1"];
 
 export type DataListOptionCountGroupField = NonNullable<
   DataListOptionCountRq["groupFields"]
 >[number];
 
 export type DataListOptionCount =
-  components["schemas"]["DataListOptionCountV1"];
+  components["schemas"]["DataListOptionGroupV1"];

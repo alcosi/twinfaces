@@ -63,7 +63,8 @@ function getInitialState<TData extends DataTableRow<TData>, TValue>(
   hasNavigatedToNewPage: boolean,
   defaultVisibleColumns: DataTableProps<TData, TValue>["columns"],
   orderedColumns: DataTableProps<TData, TValue>["columns"],
-  defaultLayoutMode: "grid" | "list"
+  defaultLayoutMode: "grid" | "list",
+  defaultGroupFieldKeys?: string[]
 ): TableViewState {
   const defaultVisibleKeys = defaultVisibleColumns?.map(getColumnKey) ?? [];
   const defaultOrderKeys = orderedColumns?.map(getColumnKey) ?? [];
@@ -78,9 +79,10 @@ function getInitialState<TData extends DataTableRow<TData>, TValue>(
       ? defaultOrderKeys
       : (savedState?.orderKeys ?? defaultOrderKeys),
     groupByKey: hasNavigatedToNewPage ? undefined : savedState?.groupByKey,
+    // A grouping the user picked (or cleared) wins over the table's default.
     groupFieldKeys: hasNavigatedToNewPage
-      ? undefined
-      : savedState?.groupFieldKeys,
+      ? defaultGroupFieldKeys
+      : (savedState?.groupFieldKeys ?? defaultGroupFieldKeys),
     layoutMode: hasNavigatedToNewPage
       ? defaultLayoutMode
       : (savedState?.layoutMode ?? defaultLayoutMode),
@@ -99,6 +101,8 @@ type ViewSettingsOptions<TData extends DataTableRow<TData>, TValue> = {
   defaultLayoutMode?: "grid" | "list";
   /** The table's heading — part of its storage identity, see above. */
   title?: string;
+  /** Group levels applied until the user picks their own. */
+  defaultGroupFieldKeys?: string[];
 };
 
 export function useViewSettings<TData extends DataTableRow<TData>, TValue>({
@@ -107,6 +111,7 @@ export function useViewSettings<TData extends DataTableRow<TData>, TValue>({
   columns = [],
   defaultLayoutMode = "grid",
   title,
+  defaultGroupFieldKeys,
 }: ViewSettingsOptions<TData, TValue> = {}) {
   const store = useCrudDataTableStore();
   const pathname = usePathname();
@@ -143,7 +148,8 @@ export function useViewSettings<TData extends DataTableRow<TData>, TValue>({
       hasNavigatedToNewPage,
       defaultVisibleColumns,
       orderedColumns,
-      defaultLayoutMode
+      defaultLayoutMode,
+      defaultGroupFieldKeys
     )
   );
 
@@ -169,7 +175,8 @@ export function useViewSettings<TData extends DataTableRow<TData>, TValue>({
         hasNavigatedToNewPage,
         defaultVisibleColumns,
         orderedColumns,
-        defaultLayoutMode
+        defaultLayoutMode,
+        defaultGroupFieldKeys
       ),
     });
   }, [tableStorageKey]);

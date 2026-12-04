@@ -238,7 +238,7 @@ export function BusinessAccountsTable() {
     }
   }
 
-  // Server-side breakdowns backed by /private/domain/business_account/count/v1,
+  // Server-side breakdowns backed by /private/domain/business_account/group/v1,
   // bound to the active filters: the pie charts, and the grouping of the table
   // view, whose groups open through the matching search filters. Only the
   // fields the endpoint can group by are offered — business account itself is

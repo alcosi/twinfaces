@@ -5,6 +5,7 @@ import { ApiSettings, getApiDomainHeaders } from "@/shared/api";
 import {
   CommentCountGroupField,
   CommentFilters,
+  CommentSort,
   CommentSortField,
 } from "./types";
 
@@ -57,10 +58,12 @@ export function createCommentApi(settings: ApiSettings) {
   function searchConfigured({
     searchId,
     params,
+    sorts,
     pagination,
   }: {
     searchId: string;
     params?: Record<string, string>;
+    sorts?: CommentSort[];
     pagination: PaginationState;
   }) {
     return settings.client.POST("/private/comment/search/{searchId}/v1", {
@@ -73,7 +76,7 @@ export function createCommentApi(settings: ApiSettings) {
           limit: pagination.pageSize,
         },
       },
-      body: { params },
+      body: { params, sorts },
     });
   }
 
@@ -90,7 +93,7 @@ export function createCommentApi(settings: ApiSettings) {
     limit?: number;
     sortAsc?: boolean;
   }) {
-    return settings.client.POST("/private/comment/count/v1", {
+    return settings.client.POST("/private/comment/group/v1", {
       params: {
         header: getApiDomainHeaders(settings),
         query: {

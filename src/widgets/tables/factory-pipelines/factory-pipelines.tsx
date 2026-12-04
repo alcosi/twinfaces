@@ -377,7 +377,7 @@ export function FactoryPipelinesTable({
   const showFactoryColumn = isFalsy(factoryId);
   const showOutputTwinStatusColumn = isFalsy(outputTwinStatusId);
 
-  // Server-side breakdowns backed by /private/factory_pipeline/count/v1, bound
+  // Server-side breakdowns backed by /private/factory_pipeline/group/v1, bound
   // to the active filters: the pie charts, and the grouping of the table view,
   // whose groups open through the matching search filters.
   const { chartGroupings, grouping } = useMemo(

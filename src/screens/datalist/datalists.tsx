@@ -93,7 +93,7 @@ const colDefs: Record<
   },
 };
 
-export const DatalistsScreen = () => {
+export function DatalistsScreen() {
   const tableRef = useRef<DataTableHandle>(null);
   const { buildFilterFields, mapFiltersToPayload } = useDatalistFilters();
   const { searchDatalist } = useDatalistSearchV1();
@@ -113,7 +113,7 @@ export const DatalistsScreen = () => {
   }
 
   // Builds the pie-chart breakdown from the server-side count endpoint
-  // (/private/data_list/count/v1), bound to the active filters. `createdByUserId`
+  // (/private/data_list/group/v1), bound to the active filters. `createdByUserId`
   // is the only field the endpoint groups by — it has no column of its own, the
   // chart is the only place it surfaces. The search has no creator filter, so
   // the table view can't be grouped by it.
@@ -197,4 +197,4 @@ export const DatalistsScreen = () => {
       )}
     />
   );
-};
+}

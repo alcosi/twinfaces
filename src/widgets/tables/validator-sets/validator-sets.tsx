@@ -95,7 +95,7 @@ export function ValidatorSetsTable() {
     }
   }
 
-  // Server-side breakdowns backed by /private/twin_validator_set/count/v1,
+  // Server-side breakdowns backed by /private/twin_validator_set/group/v1,
   // bound to the active filters: the pie chart, and the grouping of the table
   // view, whose groups open through the matching search filters. `invert` is
   // the only field the endpoint groups by.

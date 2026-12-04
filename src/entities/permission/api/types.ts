@@ -30,7 +30,7 @@ export type PermissionSortField = NonNullable<
   components["schemas"]["PermissionSearchRqV1"]["sortField"]
 >;
 
-export type PermissionCountRq = components["schemas"]["PermissionCountRqV1"];
+export type PermissionCountRq = components["schemas"]["PermissionGroupingRqV1"];
 
 export type PermissionCountGroupField = NonNullable<
   PermissionCountRq["groupFields"]

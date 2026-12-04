@@ -53,7 +53,7 @@ export function createDatalistApi(settings: ApiSettings) {
     limit?: number;
     sortAsc?: boolean;
   }) {
-    return settings.client.POST("/private/data_list/count/v1", {
+    return settings.client.POST("/private/data_list/group/v1", {
       params: {
         header: getApiDomainHeaders(settings),
         query: {

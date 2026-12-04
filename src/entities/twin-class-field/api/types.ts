@@ -72,11 +72,11 @@ export type TwinClassFieldSortField = NonNullable<
 >;
 
 export type TwinClassFieldCountRq =
-  components["schemas"]["TwinClassFieldCountRqV1"];
+  components["schemas"]["TwinClassFieldGroupRqV1"];
 export type TwinClassFieldCountRsV1 =
-  components["schemas"]["TwinClassFieldCountRsV1"];
+  components["schemas"]["TwinClassFieldGroupRsV1"];
 export type TwinClassFieldCountV1 =
-  components["schemas"]["TwinClassFieldCountV1"];
+  components["schemas"]["TwinClassFieldGroupV1"];
 export type TwinClassFieldCountGroupField = NonNullable<
   TwinClassFieldCountRq["groupFields"]
 >[number];

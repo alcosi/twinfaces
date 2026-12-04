@@ -29,10 +29,10 @@ export type DomainBusinessAccountCountGroup = {
 
 /**
  * The raw grouped-count rows the endpoint returns at runtime. The generated
- * OpenAPI types model `/private/domain/business_account/count/v1` with the
+ * OpenAPI types model `/private/domain/business_account/group/v1` with the
  * search response DTO (a backend annotation shortcut — there is no dedicated
  * count response schema), so we describe the actual `counts` payload here. It
- * mirrors the sibling `business_account_user/count/v1` endpoint.
+ * mirrors the sibling `business_account_user/group/v1` endpoint.
  */
 type RawCount = {
   count?: number;
@@ -80,7 +80,7 @@ export function useBusinessAccountCount() {
 
         const related = data.relatedObjects;
         const counts =
-          (data as unknown as { counts?: RawCount[] }).counts ?? [];
+          (data as unknown as { groups?: RawCount[] }).groups ?? [];
 
         const items = counts.map((group) => ({
           count: group.count ?? 0,

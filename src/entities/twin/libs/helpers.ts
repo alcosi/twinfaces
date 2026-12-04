@@ -1,5 +1,6 @@
 import { DataListOptionV1 } from "@/entities/datalist-option";
 import { Twin, TwinTagManageV1 } from "@/entities/twin/server";
+import type { components } from "@/shared/api/generated/schema";
 import {
   isFalsy,
   isObject,
@@ -66,4 +67,21 @@ export function transformToTwinTags(
     },
     { existingTags: [], newTags: [] }
   );
+}
+
+/**
+ * One `fieldsFilter` clause: its conditions are ORed, clauses are ANDed. The
+ * backend takes `conditions` as `[{ twinClassFieldId, twinFieldSearch }]`;
+ * swagger types it as a string (and its example as a map), so the clause is
+ * cast to the generated type.
+ */
+export function buildTwinFieldClause(
+  conditions: {
+    twinClassFieldId: string;
+    twinFieldSearch: { type: string } & Record<string, unknown>;
+  }[]
+): components["schemas"]["TwinFieldClauseV1"] {
+  return {
+    conditions,
+  } as unknown as components["schemas"]["TwinFieldClauseV1"];
 }

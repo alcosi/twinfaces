@@ -69,7 +69,7 @@ export function createFactoryApi(settings: ApiSettings) {
     limit?: number;
     sortAsc?: boolean;
   }) {
-    return settings.client.POST("/private/factory/count/v1", {
+    return settings.client.POST("/private/factory/group/v1", {
       params: {
         header: getApiDomainHeaders(settings),
         query: {

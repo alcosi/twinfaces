@@ -186,7 +186,7 @@ export function TwinValidatorsTable({
     }
   }
 
-  // Server-side breakdowns backed by /private/twin_validator/count/v1, bound
+  // Server-side breakdowns backed by /private/twin_validator/group/v1, bound
   // to the active filters: the pie charts, and the grouping of the table view,
   // whose groups open through the matching search filters.
   const { chartGroupings, grouping } = useMemo(

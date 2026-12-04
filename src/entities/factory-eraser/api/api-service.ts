@@ -57,7 +57,7 @@ export function createFactoryEraserApi(settings: ApiSettings) {
     limit?: number;
     sortAsc?: boolean;
   }) {
-    return settings.client.POST("/private/factory_eraser/count/v1", {
+    return settings.client.POST("/private/factory_eraser/group/v1", {
       params: {
         header: getApiDomainHeaders(settings),
         query: {
