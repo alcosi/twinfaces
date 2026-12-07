@@ -455,6 +455,7 @@ function CrudDataTableInternal<TData extends DataTableRow<TData>, TValue>(
           defaultLayoutMode={props.defaultLayoutMode}
           disableGridView={props.disableGridView}
           groupFields={grouping?.fields}
+          defaultGroupFieldKeys={defaultGroupFieldKeys}
         />
       </div>
 

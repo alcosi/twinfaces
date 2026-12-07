@@ -1,5 +1,7 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+
 import { formatTwinDisplay } from "@/entities/twin";
 import { Twin } from "@/entities/twin/server";
 import { PlatformArea } from "@/shared/config";
@@ -15,7 +17,12 @@ type Props = {
 };
 
 export function TwinResourceLink({ data, disabled, withTooltip }: Props) {
-  const link = `/${PlatformArea.core}/twins/${data.id}`;
+  // Outside the admin area (/core) a twin opens on its user-facing page.
+  const pathname = usePathname();
+  const isAdminArea = pathname?.startsWith(`/${PlatformArea.core}`);
+  const link = isAdminArea
+    ? `/${PlatformArea.core}/twins/${data.id}`
+    : `/${PlatformArea.browse}/${data.id}`;
 
   return (
     <ResourceLink

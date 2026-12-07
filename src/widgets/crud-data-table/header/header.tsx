@@ -69,6 +69,12 @@ export type CrudDataTableHeaderProps = {
    * "Group" control of the table view.
    */
   groupFields?: TableGroupField[];
+  /**
+   * Group levels applied until the user picks their own. Must match the
+   * table's: the header pushes its state to the table on mount, so without it
+   * the default grouping is overwritten with none.
+   */
+  defaultGroupFieldKeys?: string[];
 };
 
 type Props<
@@ -104,6 +110,7 @@ function CrudDataTableHeaderComponent<
     defaultLayoutMode,
     disableGridView,
     groupFields,
+    defaultGroupFieldKeys,
   }: Props<TData, TValue>,
   tableRef: ForwardedRef<DataTableHandle>
 ) {
@@ -115,6 +122,7 @@ function CrudDataTableHeaderComponent<
     columns,
     defaultLayoutMode,
     title,
+    defaultGroupFieldKeys,
   });
 
   const debouncedUpdate = useCallback(
