@@ -6,10 +6,10 @@ import {
   HttpError,
   NotFoundError,
   UnauthorizedError,
+  isNumber,
+  isObject,
   isString,
 } from "@/shared/libs";
-
-import { isApiErrorResponse } from "../../utils";
 
 // NOTE: Error‐normalization middleware
 export const errorMiddleware: Middleware = {
@@ -42,7 +42,7 @@ export const errorMiddleware: Middleware = {
  * @param payload    Parsed JSON body or raw error payload
  */
 
-function toError({
+export function toError({
   httpStatus,
   payload,
 }: {
@@ -61,7 +61,9 @@ function toError({
   }
 
   // 2) API‐level
-  if (isApiErrorResponse(payload)) {
+  // Classified by the API error code alone: some errors (e.g. 10801
+  // TWIN_ALIAS_UNKNOWN) come without `statusDetails`.
+  if (hasApiErrorCode(payload)) {
     const apiErrorCode = payload.status;
 
     switch (apiErrorCode) {
@@ -96,4 +98,12 @@ function toError({
   // 4) Fallback: stringify anything else
   const message = isString(payload) ? payload : JSON.stringify(payload);
   return new HttpError(httpStatus, message);
+}
+
+function hasApiErrorCode(payload: unknown): payload is { status: number } {
+  return (
+    !(payload instanceof Error) &&
+    isObject<{ status?: unknown }>(payload) &&
+    isNumber(payload.status)
+  );
 }

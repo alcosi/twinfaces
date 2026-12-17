@@ -1,9 +1,6 @@
-import { notFound } from "next/navigation";
+import { redirect } from "next/navigation";
 
-import { FaceNB001MenuItem, fetchSidebarFace } from "@/entities/face";
-import { withRedirectOnUnauthorized } from "@/features/auth";
-import { isUndefined, safe, slugify } from "@/shared/libs";
-import { TwinPageRenderer } from "@/widgets/faces/layouts";
+import { PERSONNEL_MENU_KEY } from "@/shared/config";
 import { PersonnelUsersTable } from "@/widgets/tables/users/personnel-users-table";
 
 type Props = {
@@ -12,51 +9,16 @@ type Props = {
   }>;
 };
 
+/**
+ * Legacy `/workspace/{menu slug}` links: user-area pages now live at the short
+ * route `/{menu slug}` (resolved by alias, then through the menu).
+ */
 export default async function Page(props: Props) {
-  const params = await props.params;
-
-  const { pageKey } = params;
+  const { pageKey } = await props.params;
 
   // Personnel is a real-user-accounts screen backed by the domain users
-  // endpoint, not a face-configured twins table.
-  if (pageKey === "personnel") return <PersonnelUsersTable />;
+  // endpoint, not a twin page (until the backend models it as a PAGE twin).
+  if (pageKey === PERSONNEL_MENU_KEY) return <PersonnelUsersTable />;
 
-  const page = await resolvePageMenuItem(pageKey);
-
-  // A disabled item is not selectable in the menu, so its page is not
-  // reachable by a typed-in URL either.
-  if (isUndefined(page?.targetTwinId) || page.disabled) return notFound();
-
-  // The menu item points to a FACE_PAGE twin; the page face is the one that
-  // twin resolves to.
-  return <TwinPageRenderer twinId={page.targetTwinId} />;
-}
-
-async function resolvePageMenuItem(pageKey: string) {
-  const result = await safe(
-    withRedirectOnUnauthorized(() => fetchSidebarFace())
-  );
-
-  if (!result.ok) return;
-
-  return findMenuItem(result.data.userAreaMenuItems, pageKey);
-}
-
-// The sidebar links every menu item — nested ones included — as
-// `/workspace/{slugify(key)}`, so the lookup descends into children and
-// matches either the raw key or its slug.
-function findMenuItem(
-  items: FaceNB001MenuItem[] | undefined,
-  pageKey: string
-): FaceNB001MenuItem | undefined {
-  for (const item of items ?? []) {
-    if (item.key === pageKey || slugify(item.key) === pageKey) {
-      return item;
-    }
-
-    const nested = findMenuItem(item.children, pageKey);
-    if (nested) return nested;
-  }
-
-  return undefined;
+  redirect(`/${encodeURIComponent(pageKey)}`);
 }

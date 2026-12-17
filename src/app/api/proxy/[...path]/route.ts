@@ -1,5 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 
+import {
+  ADMIN_AREA_HEADER,
+  PLATFORM_AREA_HEADER,
+  isAdminAreaPath,
+} from "@/shared/config/constants";
+
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
@@ -137,6 +143,25 @@ async function refreshTokens(req: NextRequest, refresh?: string) {
   return p;
 }
 
+/**
+ * Whether the call comes from the admin area. Server-side calls carry the
+ * page's area in `PLATFORM_AREA_HEADER` (see `apiFromRequest`); browser calls
+ * are attributed by their `Referer`, the page that made them.
+ */
+function isAdminAreaRequest(req: NextRequest): boolean {
+  const area = req.headers.get(PLATFORM_AREA_HEADER);
+  if (area) return area === "admin";
+
+  const referer = req.headers.get("referer");
+  if (!referer) return false;
+
+  try {
+    return isAdminAreaPath(new URL(referer).pathname);
+  } catch {
+    return false;
+  }
+}
+
 function sanitizeHeaders(req: NextRequest, access?: string | null) {
   console.log("🧹 sanitizeHeaders START access=", access);
 
@@ -198,6 +223,10 @@ function sanitizeHeaders(req: NextRequest, access?: string | null) {
   }
 
   if (!h.has("Channel")) h.set("Channel", "WEB");
+
+  h.delete(PLATFORM_AREA_HEADER);
+  h.delete(ADMIN_AREA_HEADER);
+  if (isAdminAreaRequest(req)) h.set(ADMIN_AREA_HEADER, "true");
 
   console.log("🧹 sanitizeHeaders FINAL headers =", Object.fromEntries(h));
 

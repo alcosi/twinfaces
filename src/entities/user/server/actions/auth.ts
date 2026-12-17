@@ -9,6 +9,7 @@ import { isAuthUserGranted } from "@/entities/user/server";
 import { Result } from "@/shared/api";
 import { createTwinsClient } from "@/shared/api";
 import { paths } from "@/shared/api/generated/schema";
+import { PLATFORM_AREA_HEADER } from "@/shared/config/constants";
 import { errorToResult, isPopulatedArray, isUndefined } from "@/shared/libs";
 
 import { DomainUser_DETAILED } from "../../api";
@@ -44,8 +45,12 @@ export async function apiFromRequest(): Promise<Client<paths>> {
     .filter(Boolean)
     .join("; ");
 
+  // Area of the page being rendered (stamped by `src/proxy.ts`): server-side
+  // calls have no `Referer`, so `/api/proxy` learns it from this header.
+  const area = h.get(PLATFORM_AREA_HEADER);
+
   const fetchWithCookies: typeof fetch = (input, init) => {
-    if (!cookieHeader) return fetch(input as any, init);
+    if (!cookieHeader && !area) return fetch(input as any, init);
 
     const merged = new Headers(
       input instanceof Request ? input.headers : undefined
@@ -55,7 +60,8 @@ export async function apiFromRequest(): Promise<Client<paths>> {
         merged.set(k, v);
       }
     }
-    merged.set("cookie", cookieHeader);
+    if (cookieHeader) merged.set("cookie", cookieHeader);
+    if (area) merged.set(PLATFORM_AREA_HEADER, area);
 
     const nextInit: RequestInit & { duplex?: "half" } = {
       ...init,
