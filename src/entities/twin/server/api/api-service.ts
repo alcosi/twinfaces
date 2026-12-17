@@ -1,47 +1,36 @@
 import { getAuthHeaders } from "@/entities/face";
 import { apiFromRequest } from "@/entities/user/server";
-import { RelatedObjects } from "@/shared/api";
+import { RelatedObjects, toApiError } from "@/shared/api";
 import { isUndefined } from "@/shared/libs";
 
 import { hydrateTwinFromMap } from "../libs";
-import { TwinAttachmentCreateRq, TwinViewQuery, Twin_HYDRATED } from "./types";
+import {
+  Twin,
+  TwinAttachmentCreateRq,
+  TwinViewQuery,
+  Twin_HYDRATED,
+} from "./types";
 
-export async function fetchTwinById<T extends Twin_HYDRATED>(
-  twinId: string,
-  options: {
-    header: {
-      DomainId: string;
-      AuthToken: string;
-      Channel: "WEB";
-    };
-    query?: TwinViewQuery;
-  }
-): Promise<{ twin: T; relatedObjects: RelatedObjects }> {
-  const api = await apiFromRequest();
+type TwinRequestHeader = {
+  DomainId: string;
+  AuthToken: string;
+  Channel: "WEB";
+};
 
-  const { data, error } = await api.GET("/private/twin/{twinId}/v2", {
-    params: {
-      header: options.header,
-      path: { twinId },
-      query: {
-        lazyRelation: false,
-        ...options.query,
-      },
-    },
-  });
+type TwinViewRs = {
+  twin?: Twin;
+  relatedObjects?: RelatedObjects;
+};
 
-  if (error) {
-    throw new Error("Failed to fetch twin due to API error", error);
-  }
-
+function hydrateTwinViewRs<T extends Twin_HYDRATED>(
+  data: TwinViewRs | undefined
+): { twin: T; relatedObjects: RelatedObjects } {
   if (!data) {
     throw new Error("Response has no data");
   }
 
   if (isUndefined(data.twin)) {
-    throw new Error("Invalid response data while fetching twin", {
-      cause: error,
-    });
+    throw new Error("Invalid response data while fetching twin");
   }
 
   const relatedObjects = data.relatedObjects ?? {};
@@ -54,6 +43,67 @@ export async function fetchTwinById<T extends Twin_HYDRATED>(
     twin: hydratedTwin,
     relatedObjects,
   };
+}
+
+export async function fetchTwinById<T extends Twin_HYDRATED>(
+  twinId: string,
+  options: {
+    header: TwinRequestHeader;
+    query?: TwinViewQuery;
+  }
+): Promise<{ twin: T; relatedObjects: RelatedObjects }> {
+  const api = await apiFromRequest();
+
+  const { data, error, response } = await api.GET("/private/twin/{twinId}/v2", {
+    params: {
+      header: options.header,
+      path: { twinId },
+      query: {
+        lazyRelation: false,
+        ...options.query,
+      },
+    },
+  });
+
+  // The server client has no error middleware: normalize here, so an unknown
+  // id surfaces as NotFoundError (→ 404 page) instead of a generic error.
+  if (error) {
+    throw toApiError({ httpStatus: response.status, payload: error });
+  }
+
+  return hydrateTwinViewRs<T>(data as TwinViewRs | undefined);
+}
+
+/** Unknown alias → TWIN_ALIAS_UNKNOWN, thrown as `NotFoundError`. */
+export async function fetchTwinByAlias<T extends Twin_HYDRATED>(
+  twinAlias: string,
+  options: {
+    header: TwinRequestHeader;
+    query?: TwinViewQuery;
+  }
+): Promise<{ twin: T; relatedObjects: RelatedObjects }> {
+  const api = await apiFromRequest();
+
+  const { data, error, response } = await api.GET(
+    "/private/twin_by_alias/{twinAlias}/v2",
+    {
+      params: {
+        header: options.header,
+        path: { twinAlias },
+        query: {
+          lazyRelation: false,
+          ...options.query,
+        },
+      },
+    }
+  );
+
+  // TWIN_ALIAS_UNKNOWN (10801) comes as HTTP 400 — normalized to NotFoundError.
+  if (error) {
+    throw toApiError({ httpStatus: response.status, payload: error });
+  }
+
+  return hydrateTwinViewRs<T>(data as TwinViewRs | undefined);
 }
 
 export async function uploadTwinAttachment(

@@ -20,7 +20,12 @@ import { RenderOnClient, SidebarProvider } from "@/shared/ui";
 import { SidebarLayoutContent } from "./content";
 import { AppSidebar } from "./sidebar";
 
-type Props = PropsWithChildren<{}>;
+type Props = PropsWithChildren<{
+  /** Navbar a twin page already loaded with its twin; the domain default otherwise. */
+  navbar?: FaceNB001;
+  /** User-area menu item to highlight (resolved by the twin page). */
+  activeMenuItemId?: string;
+}>;
 
 async function filterAccessibleMenuItems(
   items: FaceNB001MenuItem[],
@@ -56,7 +61,11 @@ function byMenuOrder(a: FaceNB001MenuItem, b: FaceNB001MenuItem): number {
   );
 }
 
-export async function SidebarLayout({ children }: Props) {
+export async function SidebarLayout({
+  children,
+  navbar,
+  activeMenuItemId,
+}: Props) {
   //? NOTE Auth cookies may be missing (e.g. after session expiry) — the
   // wrapped helpers turn that into a redirect to the login flow instead of
   // crashing the whole layout with a 500.
@@ -73,11 +82,12 @@ export async function SidebarLayout({ children }: Props) {
     permission: KEY_TO_ID_PERMISSION_MAP.DOMAIN_MANAGE,
   });
 
-  const faceResult = await safe(withRedirectOnUnauthorized(fetchSidebarFace));
+  let sidebarFace: FaceNB001 | undefined = navbar;
 
-  let sidebarFace: FaceNB001 | undefined = faceResult.ok
-    ? faceResult.data
-    : undefined;
+  if (!sidebarFace) {
+    const faceResult = await safe(withRedirectOnUnauthorized(fetchSidebarFace));
+    sidebarFace = faceResult.ok ? faceResult.data : undefined;
+  }
 
   if (sidebarFace?.userAreaMenuItems) {
     sidebarFace = {
@@ -100,6 +110,7 @@ export async function SidebarLayout({ children }: Props) {
         <RenderOnClient>
           <AppSidebar
             face={sidebarFace}
+            activeMenuItemId={activeMenuItemId}
             mode={isAdmin ? "admin" : undefined}
             currentAuthUser={authUser}
             domainsList={domains?.map((dto) => hydrateDomainView(dto)) ?? []}

@@ -18,6 +18,8 @@ export type FaceNB001 = Redefine<
     userAreaMenuItems?: FaceNB001MenuItem[];
   }
 >;
+export type FaceNB001BreadcrumbsItem =
+  components["schemas"]["FaceNB001BreadcrumbsItemV1"];
 export type FaceNB001MenuItem = Redefine<
   components["schemas"]["FaceNB001MenuItemV1"],
   {
@@ -64,6 +66,3 @@ export type FaceWT008ViewRs = components["schemas"]["FaceWT008ViewRsV1"];
 export type FaceWT010ViewRs = components["schemas"]["FaceWT010ViewRsV1"];
 export type FaceWT011ViewRs = components["schemas"]["FaceWT011ViewRsV1"];
 export type FaceTC001ViewRs = components["schemas"]["FaceTC001ViewRsV1"];
-// NOTE error it type BE team need to fix
-export type FaceBC001ViewRs = components["schemas"]["FaceBC001ViewRsV1"];
-export type FaceBC001Item = components["schemas"]["FaceBC001ItemV1"];

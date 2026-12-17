@@ -35,6 +35,8 @@ import { CoreAreaSidebarMenu, WorkspaceAreaSidebarMenu } from "./menu";
 
 type Props = {
   face?: FaceNB001;
+  /** User-area menu item of the current twin page. */
+  activeMenuItemId?: string;
   mode?: "user" | "admin";
   currentAuthUser?: DomainUser;
   domainsList?: DomainView_SHORT[];
@@ -42,6 +44,7 @@ type Props = {
 
 export function AppSidebar({
   face,
+  activeMenuItemId,
   mode = "user",
   currentAuthUser,
   domainsList,
@@ -91,6 +94,7 @@ export function AppSidebar({
               <nav key={PlatformArea.workspace}>
                 <WorkspaceAreaSidebarMenu
                   items={face.userAreaMenuItems ?? []}
+                  activeItemId={activeMenuItemId}
                 />
               </nav>
               <nav key={PlatformArea.core}>
@@ -109,7 +113,12 @@ export function AppSidebar({
       );
     }
 
-    return <WorkspaceAreaSidebarMenu items={face.userAreaMenuItems ?? []} />;
+    return (
+      <WorkspaceAreaSidebarMenu
+        items={face.userAreaMenuItems ?? []}
+        activeItemId={activeMenuItemId}
+      />
+    );
   }
 
   return (

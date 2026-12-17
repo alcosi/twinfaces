@@ -37,6 +37,8 @@ type MenuItemBase = {
   disabled?: boolean;
   /** Badge number next to the label; not rendered when empty or 0. */
   counter?: number | null;
+  /** Highlight state; when omitted it is derived from the URL. */
+  isActive?: boolean;
   className?: string;
   buttonClassName?: string;
 };

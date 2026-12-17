@@ -25,13 +25,15 @@ export function MenuItem({
   hidden,
   disabled,
   counter,
+  isActive: isActiveProp,
   className,
   buttonClassName,
 }: MenuItemProps) {
   const { open } = useSidebar();
   const pathname = usePathname() || "";
   const href = disabled ? undefined : url;
-  const isActive = href ? isItemActive(slugify(href), pathname) : false;
+  const isActive =
+    isActiveProp ?? (href ? isItemActive(slugify(href), pathname) : false);
   const counterLabel = counter && counter > 0 ? formatCounter(counter) : null;
 
   function renderIcon() {
