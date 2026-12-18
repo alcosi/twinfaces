@@ -139,10 +139,10 @@ export function AppSidebar({
                         <Globe className="text-logo h-5 w-5" />
                       )}
                     </span>
-                    <span className="text-muted-foreground truncate text-sm font-medium">
+                    <span className="text-muted-foreground truncate text-sm font-medium group-data-[collapsible=icon]:hidden">
                       {currentDomain?.name ?? "Select Domain"}
                     </span>
-                    <ChevronDown className="text-muted-foreground ml-auto size-4!" />
+                    <ChevronDown className="text-muted-foreground ml-auto size-4! group-data-[collapsible=icon]:hidden" />
                   </SidebarMenuButton>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-(--radix-popper-anchor-width)">

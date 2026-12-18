@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef } from "react";
+import { useCallback, useMemo } from "react";
 import { z } from "zod";
 
 import { AutoFormValueInfo, AutoFormValueType } from "@/components/auto-field";
@@ -11,7 +11,7 @@ import {
   buildTwinFieldClause,
   useTwinConfiguredSelectAdapterFactory,
 } from "@/entities/twin";
-import { useTwinClassSelectAdapter } from "@/entities/twin-class";
+import { useTwinClassConfiguredSelectAdapterFactory } from "@/entities/twin-class";
 import { TwinClassField } from "@/entities/twin-class-field";
 import { useTwinStatusConfiguredSelectAdapterFactory } from "@/entities/twin-status";
 import { TwinFiltersBySearchId } from "@/entities/twin/server";
@@ -63,10 +63,7 @@ export function useWT001Filters({
   const statusAdapter = useTwinStatusConfiguredSelectAdapterFactory();
   const optionAdapter = useDatalistOptionConfiguredSelectAdapterFactory();
   const twinAdapter = useTwinConfiguredSelectAdapterFactory();
-  // Rebuilt by its hook every render; read through a ref so the panel is not.
-  const twinClassAdapter = useTwinClassSelectAdapter();
-  const twinClassAdapterRef = useRef(twinClassAdapter);
-  twinClassAdapterRef.current = twinClassAdapter;
+  const twinClassAdapter = useTwinClassConfiguredSelectAdapterFactory();
 
   const bindings = useMemo(() => {
     const result = new Map<string, FilterBinding>();
@@ -213,14 +210,9 @@ export function useWT001Filters({
           };
         }
         case "twinClassId": {
-          const adapter: SelectAdapter<unknown> = {
-            getById: (id) => twinClassAdapterRef.current.getById(id),
-            getItems: (query, options) =>
-              twinClassAdapterRef.current.getItems(query, options),
-            getItemKey: (item) => (item as { id?: string }).id ?? "",
-            renderItem: (item) =>
-              twinClassAdapterRef.current.renderItem(item as never),
-          };
+          // The configured twin-class search narrows the options (e.g. to
+          // document types); without one, or when it fails, every class.
+          const adapter = twinClassAdapter(searchId) as SelectAdapter<unknown>;
           return {
             info: picker(label, adapter),
             apply: setList("twinClassIdList", adapter),
@@ -366,6 +358,7 @@ export function useWT001Filters({
     statusAdapter,
     optionAdapter,
     twinAdapter,
+    twinClassAdapter,
   ]);
 
   const filtersInfo = useMemo(
