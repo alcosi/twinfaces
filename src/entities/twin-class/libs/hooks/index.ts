@@ -1,3 +1,4 @@
+export * from "./use-configured-select-adapter";
 export * from "./use-filters";
 export * from "./use-filters-dynamic-marker";
 export * from "./use-filters-rules";

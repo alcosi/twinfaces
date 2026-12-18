@@ -61,7 +61,7 @@ export function CoreAreaSidebarMenu() {
   }
 
   return (
-    <SidebarMenu className={cn(!open && "p-2")}>
+    <SidebarMenu className={cn(!open && "items-center gap-1")}>
       {open ? (
         <AccordionMenu
           pathname={pathname}

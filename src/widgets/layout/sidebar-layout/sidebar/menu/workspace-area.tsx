@@ -48,7 +48,7 @@ export function WorkspaceAreaSidebarMenu({ items, activeItemId }: Props) {
   const { open } = useSidebar();
 
   return (
-    <SidebarMenu className={cn(!open && "p-2")}>
+    <SidebarMenu className={cn(!open && "items-center gap-1")}>
       {open ? (
         <AccordionMenu items={items} activeItemId={activeItemId} />
       ) : (

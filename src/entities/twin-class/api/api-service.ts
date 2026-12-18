@@ -151,15 +151,22 @@ export function createTwinClassApi(settings: ApiSettings) {
     searchId,
     narrow,
     params = {},
+    pagination,
   }: {
     searchId: string;
     narrow: TwinClassFilters;
     params?: Record<string, string>;
+    /** Omitted: the backend's default page. */
+    pagination?: { pageIndex: number; pageSize: number };
   }) {
     return settings.client.POST("/private/twin_class/search/{searchId}/v1", {
       params: {
         header: getApiDomainHeaders(settings),
         query: {
+          ...(pagination && {
+            offset: pagination.pageIndex * pagination.pageSize,
+            limit: pagination.pageSize,
+          }),
           lazyRelation: false,
           showTwinClassMode: "DETAILED",
           showTwinClassHead2TwinClassMode: "DETAILED",

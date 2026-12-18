@@ -21,4 +21,4 @@ export function HeaderActions() {
  * content width (cancels the page's horizontal padding).
  */
 export const HEADER_CLASS =
-  "border-border bg-background sticky top-0 z-30 -mx-8 flex h-(--header-height) shrink-0 items-center justify-between gap-4 border-b px-4";
+  "border-border bg-background sticky top-0 z-30 -mx-8 flex h-(--header-height) shrink-0 items-center justify-between gap-4 border-b px-8";
