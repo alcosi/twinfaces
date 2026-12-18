@@ -8,7 +8,6 @@ import {
 import { buildTwinUrl, getReadableTwinAlias } from "@/entities/twin/libs/url";
 import { Twin_DETAILED, resolveTwinPage } from "@/entities/twin/server";
 import { withRedirectOnUnauthorized } from "@/features/auth";
-import { TwinBreadcrumbHeader } from "@/features/ui/headers";
 import {
   isNotFoundError,
   isPopulatedString,
@@ -17,6 +16,7 @@ import {
 } from "@/shared/libs";
 import { StatusAlert } from "@/widgets/faces/components";
 import { LayoutRenderer } from "@/widgets/faces/layouts";
+import { TwinBreadcrumbHeader } from "@/widgets/headers";
 import { PrivateLayoutProviders } from "@/widgets/layout";
 
 import { TwinUrlNormalizer } from "./url-normalizer";

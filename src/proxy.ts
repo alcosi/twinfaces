@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 import {
+  PAGE_URL_HEADER,
   PLATFORM_AREA_HEADER,
   isAdminAreaPath,
 } from "@/shared/config/constants";
@@ -20,6 +21,12 @@ export async function proxy(req: NextRequest) {
     PLATFORM_AREA_HEADER,
     isAdminAreaPath(pathname) ? "admin" : "user"
   );
+
+  // Where to come back after a token refresh (minus Next's RSC cache-buster).
+  const search = new URLSearchParams(req.nextUrl.search);
+  search.delete("_rsc");
+  const query = search.toString();
+  headers.set(PAGE_URL_HEADER, query ? `${pathname}?${query}` : pathname);
 
   return NextResponse.next({ request: { headers } });
 }

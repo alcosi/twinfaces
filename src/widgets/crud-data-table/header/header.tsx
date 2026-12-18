@@ -1,13 +1,12 @@
-import { ChartPie, Plus, RefreshCw, Search } from "lucide-react";
+import { ChartPie, Grid3x3, Plus, RefreshCw, Search } from "lucide-react";
 import { ForwardedRef, useCallback, useEffect } from "react";
 
 import { AutoFormValueInfo } from "@/components/auto-field";
 
 import { SortV1 } from "@/shared/api";
 import { debounce, fixedForwardRef, isPopulatedArray } from "@/shared/libs";
-import { GridIcon, Input, RowsIcon } from "@/shared/ui";
+import { Input, RowsIcon } from "@/shared/ui";
 import { Button } from "@/shared/ui/button";
-import { Separator } from "@/shared/ui/separator";
 
 import { DataTableHandle, DataTableProps, DataTableRow } from "../data-table";
 import { TableGroupField } from "../grouped-table";
@@ -147,7 +146,7 @@ function CrudDataTableHeaderComponent<
   const viewModeOptions: ViewModeOption[] = [
     ...(disableGridView
       ? []
-      : [{ value: "grid" as const, label: "Table view", icon: GridIcon }]),
+      : [{ value: "grid" as const, label: "Table view", icon: Grid3x3 }]),
     { value: "list", label: "Card view", icon: RowsIcon },
     ...(chartViewEnabled
       ? [{ value: "chart" as const, label: "Pie charts", icon: ChartPie }]
@@ -168,28 +167,33 @@ function CrudDataTableHeaderComponent<
   };
 
   return (
-    <div className="mb-2 flex justify-between">
-      <div className="flex items-center">
-        {title && <div className="text-lg">{title}</div>}
+    <div className="mb-4 flex items-center justify-between gap-4">
+      <div className="flex min-w-0 items-center gap-4">
+        {title && (
+          <h2 className="text-muted-foreground truncate text-2xl leading-9 font-normal">
+            {title}
+          </h2>
+        )}
         {search?.enabled && (
-          <form className="flex flex-row space-x-1" onSubmit={handleSearch}>
+          <form className="flex flex-row gap-1" onSubmit={handleSearch}>
             <Input
               placeholder={search.placeholder ?? "Search..."}
               value={viewSettings.query}
               onChange={(e) => debouncedUpdate({ query: e.target.value })}
-              className="max-w-sm"
+              className="h-10 max-w-sm"
             />
-            <Button variant="ghost" type="submit">
+            <Button variant="outline" size="toolbar" type="submit">
               <Search />
             </Button>
           </form>
         )}
       </div>
-      <div className="flex space-x-1">
+      <div className="flex shrink-0 items-center gap-4">
         {!hideRefresh && (
           <Button
-            variant="ghost"
-            size="icon"
+            variant="outline"
+            size="toolbar"
+            title="Refresh"
             onClick={() =>
               chartMode ? onChartRefresh?.() : safeRefresh(tableRef)
             }
@@ -246,12 +250,14 @@ function CrudDataTableHeaderComponent<
         />
 
         {onCreateClick && (
-          <>
-            <Separator orientation="vertical" />
-            <Button variant="default" onClick={onCreateClick}>
-              <Plus />
-            </Button>
-          </>
+          <Button
+            variant="default"
+            size="toolbar"
+            title="Create"
+            onClick={onCreateClick}
+          >
+            <Plus />
+          </Button>
         )}
       </div>
     </div>

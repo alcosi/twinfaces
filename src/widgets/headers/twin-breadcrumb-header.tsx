@@ -16,8 +16,7 @@ import {
   BreadcrumbSeparator,
 } from "@/shared/ui";
 
-import { DropCacheButton } from "../drop-cache-button";
-import { ThemeToggle } from "../theme-toggle";
+import { HEADER_CLASS, HeaderActions } from "./header-actions";
 
 type Props = {
   /** NB001 breadcrumbs of the current twin, already in `order`. */
@@ -28,13 +27,13 @@ type Props = {
 
 export function TwinBreadcrumbHeader({ items, currentLabel }: Props) {
   return (
-    <header className="border-border bg-background sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b pr-0 pl-4 md:pl-6">
-      <div className="flex items-center">
+    <header className={HEADER_CLASS}>
+      <div className="flex min-w-0 items-center">
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
               <Link href="/">
-                <House className="h-4 w-4" />
+                <House className="h-[18px] w-[18px]" />
               </Link>
             </BreadcrumbItem>
 
@@ -51,7 +50,7 @@ export function TwinBreadcrumbHeader({ items, currentLabel }: Props) {
             <BreadcrumbItem>
               <BreadcrumbPage
                 title={currentLabel}
-                className="max-w-48 truncate font-semibold"
+                className="max-w-48 truncate"
               >
                 {currentLabel}
               </BreadcrumbPage>
@@ -60,10 +59,7 @@ export function TwinBreadcrumbHeader({ items, currentLabel }: Props) {
         </Breadcrumb>
       </div>
 
-      <div className="flex gap-6">
-        <DropCacheButton />
-        <ThemeToggle />
-      </div>
+      <HeaderActions />
     </header>
   );
 }

@@ -105,12 +105,7 @@ function AccordionMenu({ items, activeItemId }: Props) {
             disabled={item.disabled}
             counter={item.counter}
             isActive={isActive(item)}
-            // Same text style as the group items, which get it from
-            // SidebarGroupLabel + AccordionTrigger.
-            className={cn(
-              "text-sidebar-foreground/70 px-2 font-medium",
-              `ml-${level * 2}`
-            )}
+            className={cn(`ml-${level * 2}`)}
           />
         );
       }
@@ -129,7 +124,7 @@ function AccordionMenu({ items, activeItemId }: Props) {
               `ml-${level * 2}`
             )}
           >
-            <SidebarGroupLabel className="w-full">
+            <SidebarGroupLabel className="h-auto w-full px-0">
               <MenuItem
                 label={item.label ?? "N/A"}
                 url={url}
@@ -148,7 +143,7 @@ function AccordionMenu({ items, activeItemId }: Props) {
             <AccordionContent
               className={cn("mt-1 py-1", `ml-${(level + 1) * 2}`)}
             >
-              <div className="border-border ml-2 border-l">
+              <div className="border-border ml-2 border-l pl-2">
                 {renderItems(item.children!, level, keyPath)}
               </div>
             </AccordionContent>

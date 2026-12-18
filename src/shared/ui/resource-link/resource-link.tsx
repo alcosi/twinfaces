@@ -22,6 +22,8 @@ type ResourceLinkContentProps = {
   backgroundColor?: string;
   fontColor?: string;
   hideIcon?: boolean;
+  /** Status-style pill: rounded, accent text, small icon (Figma status badge). */
+  pill?: boolean;
 };
 
 type ResourceLinkProps<T> = {
@@ -31,7 +33,12 @@ type ResourceLinkProps<T> = {
   link: string;
 } & Pick<
   ResourceLinkContentProps,
-  "IconComponent" | "disabled" | "backgroundColor" | "fontColor" | "hideIcon"
+  | "IconComponent"
+  | "disabled"
+  | "backgroundColor"
+  | "fontColor"
+  | "hideIcon"
+  | "pill"
 >;
 
 function ResourceLinkContent({
@@ -41,15 +48,23 @@ function ResourceLinkContent({
   backgroundColor = "transparent",
   fontColor,
   hideIcon,
+  pill,
 }: ResourceLinkContentProps) {
-  const styles = {
-    base: "inline-flex items-center h-6 max-w-full border border-border rounded-lg px-2 transition-colors",
-    borderColor: disabled ? "border-link-disabled" : "",
-    hover: disabled
-      ? "hover:border-link-disabled"
-      : "hover:border-link-enabled",
-    text: disabled ? "text-link-disabled" : "text-link-enabled",
-  };
+  const styles = pill
+    ? {
+        base: "inline-flex items-center h-6 max-w-full border border-border rounded-[14px] bg-background pl-2 pr-2.5 transition-colors",
+        borderColor: "",
+        hover: disabled ? "" : "hover:border-link-enabled",
+        text: "text-brand-500",
+      }
+    : {
+        base: "inline-flex items-center h-6 max-w-full border border-border rounded-lg px-2 transition-colors",
+        borderColor: disabled ? "border-link-disabled" : "",
+        hover: disabled
+          ? "hover:border-link-disabled"
+          : "hover:border-link-enabled",
+        text: disabled ? "text-link-disabled" : "text-link-enabled",
+      };
 
   return (
     <div
@@ -70,7 +85,8 @@ function ResourceLinkContent({
       {isFalsy(hideIcon) && (
         <i
           className={cn(
-            "flex h-4 w-4 items-center",
+            "flex items-center",
+            pill ? "h-3 w-3 [&_svg]:h-3 [&_svg]:w-3" : "h-4 w-4",
             css`
               color: ${fontColor};
             `
@@ -82,7 +98,9 @@ function ResourceLinkContent({
 
       <span
         className={cn(
-          `${hideIcon ? "truncate text-sm font-medium" : "ml-2 truncate text-sm font-medium"}`,
+          "truncate font-medium",
+          pill ? "text-[13px]" : "text-sm",
+          !hideIcon && (pill ? "ml-1.5" : "ml-2"),
           css`
             color: ${fontColor};
           `
@@ -104,6 +122,7 @@ export function ResourceLink<T>({
   backgroundColor,
   fontColor,
   hideIcon,
+  pill,
 }: ResourceLinkProps<T>) {
   const { canForRoute } = usePermissionsAccess();
   const displayName = getDisplayName(data);
@@ -133,6 +152,7 @@ export function ResourceLink<T>({
       backgroundColor={backgroundColor}
       fontColor={fontColor}
       hideIcon={hideIcon}
+      pill={pill}
     />
   ) : (
     <Link
@@ -148,6 +168,7 @@ export function ResourceLink<T>({
         backgroundColor={backgroundColor}
         fontColor={fontColor}
         hideIcon={hideIcon}
+        pill={pill}
       />
     </Link>
   );

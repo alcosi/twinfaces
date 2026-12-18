@@ -33,6 +33,8 @@ export function useAuthUser(): UseAuthUser {
     clientCookies.remove("authToken");
     clientCookies.remove("domainId");
     clientCookies.remove("userId");
+    // Without this a later 401 would refresh the session straight back.
+    clientCookies.remove("refreshToken");
   }, []);
 
   return {

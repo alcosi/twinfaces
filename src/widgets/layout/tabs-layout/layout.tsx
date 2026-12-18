@@ -1,7 +1,6 @@
 "use client";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@radix-ui/react-tabs";
-import Link from "next/link";
 import { ReactNode, useEffect, useState } from "react";
 
 import { cn, isPopulatedString } from "@/shared/libs";
@@ -60,7 +59,11 @@ export function TabsLayout({ tabs, rightSlot }: Props) {
         <div className="min-w-0 flex-1 overflow-x-auto">
           <TabsList className="flex min-w-max items-center gap-1 p-2">
             {tabs.map((tab) => (
-              <Link href={`#${tab.key}`} key={tab.key}>
+              // A plain anchor, not next/link: switching a tab is a hash change
+              // only. Through the router it became a navigation — and on a
+              // twin page whose URL was swapped to its alias by
+              // TwinUrlNormalizer, a server round-trip resolving that alias.
+              <a href={`#${tab.key}`} key={tab.key}>
                 <TabsTrigger
                   value={tab.key}
                   className={cn(
@@ -71,7 +74,7 @@ export function TabsLayout({ tabs, rightSlot }: Props) {
                 >
                   {tab.label}
                 </TabsTrigger>
-              </Link>
+              </a>
             ))}
           </TabsList>
         </div>

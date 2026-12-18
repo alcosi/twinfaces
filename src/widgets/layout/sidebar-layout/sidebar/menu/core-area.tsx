@@ -145,8 +145,6 @@ function AccordionMenu({
   );
 }
 
-const LEAF_ITEM_CLASS = "text-sidebar-foreground/70 px-2 font-medium";
-
 function AccordionGroup({ title, items }: Group) {
   const pathname = usePathname() || "";
   // The collapsed sidebar represents a group by its first item, so the
@@ -156,7 +154,7 @@ function AccordionGroup({ title, items }: Group) {
   return (
     <AccordionItem value={title.toLowerCase()} className="border-b-0 px-0">
       <AccordionTrigger className="relative py-0 text-sm hover:no-underline">
-        <SidebarGroupLabel className="w-full">
+        <SidebarGroupLabel className="h-auto w-full px-0">
           {GroupIcon ? (
             <MenuItem label={title} Icon={GroupIcon} />
           ) : (
@@ -165,7 +163,7 @@ function AccordionGroup({ title, items }: Group) {
         </SidebarGroupLabel>
       </AccordionTrigger>
       <AccordionContent className="mt-1 ml-2 py-1">
-        <div className="border-border ml-2 border-l">
+        <div className="border-border ml-2 border-l pl-2">
           {items.map((item) =>
             item.children ? (
               <NestedItem key={item.url} item={item} pathname={pathname} />
@@ -175,7 +173,6 @@ function AccordionGroup({ title, items }: Group) {
                 label={item.title}
                 url={item.url}
                 Icon={item.icon}
-                className={LEAF_ITEM_CLASS}
               />
             )
           )}
@@ -199,22 +196,16 @@ function NestedItem({ item, pathname }: { item: GroupItem; pathname: string }) {
     >
       <AccordionItem value={item.url} className="border-b-0 px-0">
         <AccordionTrigger className="relative py-0 text-sm hover:no-underline">
-          <MenuItem
-            label={item.title}
-            url={item.url}
-            Icon={item.icon}
-            className={LEAF_ITEM_CLASS}
-          />
+          <MenuItem label={item.title} url={item.url} Icon={item.icon} />
         </AccordionTrigger>
         <AccordionContent className="mt-1 ml-2 py-1">
-          <div className="border-border ml-2 border-l">
+          <div className="border-border ml-2 border-l pl-2">
             {item.children!.map((child) => (
               <MenuItem
                 key={child.url}
                 label={child.title}
                 url={child.url}
                 Icon={child.icon}
-                className={LEAF_ITEM_CLASS}
               />
             ))}
           </div>

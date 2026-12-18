@@ -1,6 +1,6 @@
 import React from "react";
 
-import { UrlBreadcrumbHeader } from "@/features/ui/headers";
+import { UrlBreadcrumbHeader } from "@/widgets/headers";
 import { PrivateLayoutProviders } from "@/widgets/layout";
 
 export default function Layout({

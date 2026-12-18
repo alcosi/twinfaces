@@ -5,7 +5,7 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { GripVertical, Layers } from "lucide-react";
+import { GripVertical, Layers3 } from "lucide-react";
 
 import { CheckboxFormItem } from "@/components/form-fields";
 
@@ -20,6 +20,7 @@ import {
 } from "@/shared/ui/popover";
 
 import { TableGroupField } from "../grouped-table";
+import { CounterBadge } from "./counter-badge";
 
 type Props = {
   fields: TableGroupField[];
@@ -76,12 +77,12 @@ export function GroupFieldsPopover({ fields, value, onChange }: Props) {
       <PopoverTrigger asChild>
         <Button
           type="button"
-          variant="ghost"
-          className="max-w-72 gap-[5px]"
-          title="Group rows by fields"
+          variant="outline"
+          size="toolbar"
+          title={`Group: ${triggerLabel}`}
         >
-          <span className="truncate">Group: {triggerLabel}</span>
-          <Layers />
+          <Layers3 />
+          <CounterBadge value={selected.length} />
         </Button>
       </PopoverTrigger>
 

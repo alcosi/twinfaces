@@ -8,6 +8,7 @@ import {
   getAuthHeaders,
 } from "@/entities/face";
 import { KEY_TO_ID_PERMISSION_MAP } from "@/entities/permission/server";
+import { CurrentUserProvider } from "@/entities/user/libs/context";
 import {
   getAuthPermissionSnapshot,
   getAuthenticatedUser,
@@ -107,18 +108,19 @@ export async function SidebarLayout({
   return (
     <SidebarProvider>
       <PermissionsAccessProvider permissionKeys={[...permissionSnapshot.keys]}>
-        <RenderOnClient>
-          <AppSidebar
-            face={sidebarFace}
-            activeMenuItemId={activeMenuItemId}
-            mode={isAdmin ? "admin" : undefined}
-            currentAuthUser={authUser}
-            domainsList={domains?.map((dto) => hydrateDomainView(dto)) ?? []}
-          />
-          <div className="w-full">
-            <SidebarLayoutContent>{children}</SidebarLayoutContent>
-          </div>
-        </RenderOnClient>
+        <CurrentUserProvider user={authUser}>
+          <RenderOnClient>
+            <AppSidebar
+              face={sidebarFace}
+              activeMenuItemId={activeMenuItemId}
+              mode={isAdmin ? "admin" : undefined}
+              domainsList={domains?.map((dto) => hydrateDomainView(dto)) ?? []}
+            />
+            <div className="w-full">
+              <SidebarLayoutContent>{children}</SidebarLayoutContent>
+            </div>
+          </RenderOnClient>
+        </CurrentUserProvider>
       </PermissionsAccessProvider>
     </SidebarProvider>
   );
