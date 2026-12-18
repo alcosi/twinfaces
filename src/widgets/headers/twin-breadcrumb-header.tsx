@@ -23,9 +23,20 @@ type Props = {
   items: FaceNB001BreadcrumbsItem[];
   /** The current twin, appended as the last, non-clickable crumb. */
   currentLabel: string;
+  /** Id of the current twin: when the NB001 trail already ends at it, that
+   * crumb is the current page and the name is not appended again. */
+  currentTwinId?: string;
 };
 
-export function TwinBreadcrumbHeader({ items, currentLabel }: Props) {
+export function TwinBreadcrumbHeader({
+  items,
+  currentLabel,
+  currentTwinId,
+}: Props) {
+  const endsAtCurrent =
+    isPopulatedString(currentTwinId) &&
+    items.at(-1)?.targetTwinId === currentTwinId;
+
   return (
     <header className={HEADER_CLASS}>
       <div className="flex min-w-0 items-center">
@@ -37,24 +48,37 @@ export function TwinBreadcrumbHeader({ items, currentLabel }: Props) {
               </Link>
             </BreadcrumbItem>
 
-            {items.map((item) => (
+            {items.map((item, index) => (
               <Fragment key={item.id}>
                 <BreadcrumbSeparator />
                 <BreadcrumbItem>
-                  <CrumbContent item={item} />
+                  {endsAtCurrent && index === items.length - 1 ? (
+                    <BreadcrumbPage
+                      title={item.label}
+                      className="max-w-48 truncate"
+                    >
+                      {item.label}
+                    </BreadcrumbPage>
+                  ) : (
+                    <CrumbContent item={item} />
+                  )}
                 </BreadcrumbItem>
               </Fragment>
             ))}
 
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage
-                title={currentLabel}
-                className="max-w-48 truncate"
-              >
-                {currentLabel}
-              </BreadcrumbPage>
-            </BreadcrumbItem>
+            {!endsAtCurrent && (
+              <>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbPage
+                    title={currentLabel}
+                    className="max-w-48 truncate"
+                  >
+                    {currentLabel}
+                  </BreadcrumbPage>
+                </BreadcrumbItem>
+              </>
+            )}
           </BreadcrumbList>
         </Breadcrumb>
       </div>

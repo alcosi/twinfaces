@@ -61,6 +61,7 @@ export async function TwinPageScreen({ twinRef }: Props) {
         <TwinBreadcrumbHeader
           items={navbar?.breadcrumbs ?? []}
           currentLabel={getCurrentTwinLabel(twin)}
+          currentTwinId={twin.id}
         />
         {twin.pageFaceId ? (
           <LayoutRenderer pageFaceId={twin.pageFaceId} twinId={twin.id} />
