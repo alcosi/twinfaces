@@ -1,5 +1,5 @@
 import { ColumnDef } from "@tanstack/react-table";
-import { AlignJustify } from "lucide-react";
+import { Layers3 } from "lucide-react";
 
 import { isNotFunction } from "@/shared/libs";
 import { Label, RadioGroup, RadioGroupItem } from "@/shared/ui";
@@ -20,8 +20,8 @@ export function GroupByButton<TData, TValue>({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button type="button" variant="ghost">
-          <AlignJustify />
+        <Button type="button" variant="outline" size="toolbar" title="Group by">
+          <Layers3 />
         </Button>
       </PopoverTrigger>
       <PopoverContent className="space-y-4">

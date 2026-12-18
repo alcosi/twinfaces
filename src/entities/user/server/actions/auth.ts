@@ -9,7 +9,18 @@ import { isAuthUserGranted } from "@/entities/user/server";
 import { Result } from "@/shared/api";
 import { createTwinsClient } from "@/shared/api";
 import { paths } from "@/shared/api/generated/schema";
-import { PLATFORM_AREA_HEADER } from "@/shared/config/constants";
+import {
+  AUTH_COOKIE_OPTIONS,
+  AUTH_TOKEN_COOKIE,
+  AuthTokens,
+  DOMAIN_ID_COOKIE,
+  REFRESH_TOKEN_COOKIE,
+  refreshAuthTokens,
+} from "@/shared/api/server/token-refresh";
+import {
+  PLATFORM_AREA_HEADER,
+  SERVER_CALL_HEADER,
+} from "@/shared/config/constants";
 import { errorToResult, isPopulatedArray, isUndefined } from "@/shared/libs";
 
 import { DomainUser_DETAILED } from "../../api";
@@ -37,21 +48,20 @@ export async function apiFromRequest(): Promise<Client<paths>> {
   const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
   const origin = process.env.APP_URL ?? `${proto}://${host}`;
 
-  const cookieHeader = ["authToken", "refreshToken", "domainId", "userId"]
-    .map((n) => {
+  const cookieValues = new Map(
+    ["authToken", "refreshToken", "domainId", "userId"].flatMap((n) => {
       const v = c.get(n)?.value;
-      return v ? `${n}=${v}` : null;
+      return v ? [[n, v] as const] : [];
     })
-    .filter(Boolean)
-    .join("; ");
+  );
+  const cookieHeader = () =>
+    [...cookieValues].map(([n, v]) => `${n}=${v}`).join("; ");
 
   // Area of the page being rendered (stamped by `src/proxy.ts`): server-side
   // calls have no `Referer`, so `/api/proxy` learns it from this header.
   const area = h.get(PLATFORM_AREA_HEADER);
 
-  const fetchWithCookies: typeof fetch = (input, init) => {
-    if (!cookieHeader && !area) return fetch(input as any, init);
-
+  const fetchWithCookies: typeof fetch = async (input, init) => {
     const merged = new Headers(
       input instanceof Request ? input.headers : undefined
     );
@@ -60,31 +70,77 @@ export async function apiFromRequest(): Promise<Client<paths>> {
         merged.set(k, v);
       }
     }
-    if (cookieHeader) merged.set("cookie", cookieHeader);
     if (area) merged.set(PLATFORM_AREA_HEADER, area);
-
-    const nextInit: RequestInit & { duplex?: "half" } = {
-      ...init,
-      headers: merged,
-    };
-
-    if (
-      !nextInit.duplex &&
-      (nextInit.body || (input instanceof Request && input.body))
-    ) {
-      nextInit.duplex = "half";
-    }
+    // The proxy must not refresh for us: its cookies would stop here.
+    merged.set(SERVER_CALL_HEADER, "1");
 
     const url = input instanceof Request ? input.url : (input as any);
-    if (input instanceof Request) {
-      if (!nextInit.method) nextInit.method = input.method;
-      if (!nextInit.body) nextInit.body = input.body;
+    const method =
+      init?.method ?? (input instanceof Request ? input.method : undefined);
+    // Buffered so the call can be repeated after a token refresh.
+    const body =
+      init?.body ??
+      (input instanceof Request && input.body
+        ? await input.arrayBuffer()
+        : undefined);
+
+    const send = () => {
+      if (cookieValues.size > 0) merged.set("cookie", cookieHeader());
+      return fetch(url, { ...init, method, body, headers: merged });
+    };
+
+    const sentAt = Date.now();
+    const res = await send();
+    if (res.status !== 401) return res;
+
+    const tokens = await refreshTokensIntoCookies(c, sentAt);
+    if (!tokens) return res;
+
+    cookieValues.set(AUTH_TOKEN_COOKIE, tokens.accessToken);
+    if (tokens.refreshToken) {
+      cookieValues.set(REFRESH_TOKEN_COOKIE, tokens.refreshToken);
     }
 
-    return fetch(url, nextInit);
+    return send();
   };
 
   return createTwinsClient(`${origin}/api/proxy`, fetchWithCookies);
+}
+
+/**
+ * Refreshes the tokens on a 401, but only where the new cookies can be stored
+ * (server actions, route handlers): the backend rotates refresh tokens, and a
+ * pair that doesn't reach the browser burns the session. During a render the
+ * cookies are read-only — `null`, and `withRedirectOnUnauthorized` sends the
+ * browser through `/api/auth/refresh` instead.
+ */
+async function refreshTokensIntoCookies(
+  store: Awaited<ReturnType<typeof nextCookies>>,
+  rejectedAt: number
+): Promise<AuthTokens | null> {
+  const refresh = store.get(REFRESH_TOKEN_COOKIE)?.value;
+  if (!refresh) return null;
+
+  try {
+    // Probe: throws when cookies are read-only (Server Component render).
+    store.set(REFRESH_TOKEN_COOKIE, refresh, AUTH_COOKIE_OPTIONS);
+  } catch {
+    return null;
+  }
+
+  const tokens = await refreshAuthTokens(
+    refresh,
+    store.get(DOMAIN_ID_COOKIE)?.value,
+    { at: rejectedAt }
+  );
+  if (!tokens) return null;
+
+  store.set(AUTH_TOKEN_COOKIE, tokens.accessToken, AUTH_COOKIE_OPTIONS);
+  if (tokens.refreshToken) {
+    store.set(REFRESH_TOKEN_COOKIE, tokens.refreshToken, AUTH_COOKIE_OPTIONS);
+  }
+
+  return tokens;
 }
 
 export async function fetchAuthConfig(domainId: string): Promise<AuthConfig> {

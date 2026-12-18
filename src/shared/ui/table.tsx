@@ -64,7 +64,7 @@ const TableRow = React.forwardRef<
   <tr
     ref={ref}
     className={cn(
-      "border-border data-[state=selected]:bg-muted border-b transition-colors",
+      "border-divider data-[state=selected]:bg-muted border-b transition-colors",
       props.onClick && "hover:bg-muted/50",
       className
     )}
@@ -80,7 +80,7 @@ const TableHead = React.forwardRef<
   <th
     ref={ref}
     className={cn(
-      "text-muted-foreground h-12 px-2 text-left align-middle font-medium [&:has([role=checkbox])]:pr-0",
+      "text-brand-500 border-divider h-12 border-r px-2 text-left align-middle text-base font-normal last:border-r-0 [&:has([role=checkbox])]:pr-0",
       className
     )}
     {...props}
@@ -106,7 +106,7 @@ const TableCell = React.forwardRef<
     <td
       ref={ref}
       className={cn(
-        "p-2 align-middle [&:has([role=checkbox])]:pr-0",
+        "text-foreground border-divider h-12 border-r p-2 align-middle text-base last:border-r-0 [&:has([role=checkbox])]:pr-0",
         className
       )}
       {...props}

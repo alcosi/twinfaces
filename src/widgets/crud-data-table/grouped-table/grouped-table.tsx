@@ -26,6 +26,7 @@ import { cn, fixedForwardRef } from "@/shared/libs";
 import { Badge } from "@/shared/ui/badge";
 import { TableBody, TableCell, TableRow } from "@/shared/ui/table";
 
+import { TABLE_SCROLL_MAX_H_CLASS } from "../constans";
 import { DataTableHandle, DataTableRow, SortProvider } from "../data-table";
 import { DataTableGridHeader, DataTableGridRow } from "../data-table/views";
 import {
@@ -262,7 +263,10 @@ function GroupedTableInternal<TData extends DataTableRow<TData>, TValue>(
     <SortProvider sort={sort} onSortChange={onSortChange ?? (() => {})}>
       <div
         ref={setScrollRoot}
-        className="force-scrollbar-x border-border relative isolate mb-2 min-h-0 flex-initial overflow-auto rounded-md border"
+        className={cn(
+          "force-scrollbar-x border-border bg-background relative isolate mb-2 min-h-0 flex-initial overflow-auto rounded-2xl border",
+          TABLE_SCROLL_MAX_H_CLASS
+        )}
       >
         {scrollRoot && (
           <StickyGroupPath
@@ -272,7 +276,7 @@ function GroupedTableInternal<TData extends DataTableRow<TData>, TValue>(
           />
         )}
 
-        <table className="w-full caption-bottom text-sm">
+        <table className="w-full caption-bottom text-base">
           <DataTableGridHeader
             table={headerTable}
             columnManager={columnManager}

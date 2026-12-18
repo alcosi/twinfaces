@@ -19,6 +19,22 @@ import {
   SheetTitle,
 } from "@/shared/ui";
 
+import { CounterBadge } from "./counter-badge";
+
+/** Number of filters holding a value (empty strings and lists don't count). */
+function countActiveFilters(filters?: Record<string, unknown>): number {
+  if (!filters) return 0;
+  return Object.values(filters).filter(hasFilterValue).length;
+}
+
+function hasFilterValue(value: unknown): boolean {
+  if (value === undefined || value === null || value === "") return false;
+  if (Array.isArray(value)) return value.some(hasFilterValue);
+  if (typeof value === "object")
+    return Object.values(value).some(hasFilterValue);
+  return true;
+}
+
 interface FiltersSidebarProps {
   filtersInfo: Record<string, AutoFormValueInfo>;
   filters: Record<string, unknown>;
@@ -73,8 +89,14 @@ export function FiltersSidebar({
 
   return (
     <>
-      <Button variant="ghost" size="icon" onClick={() => setOpen(true)}>
+      <Button
+        variant="outline"
+        size="toolbar"
+        title="Filters"
+        onClick={() => setOpen(true)}
+      >
         <FilterIcon />
+        <CounterBadge value={countActiveFilters(filters)} />
       </Button>
 
       <Sheet open={open} onOpenChange={handleOpenChange}>

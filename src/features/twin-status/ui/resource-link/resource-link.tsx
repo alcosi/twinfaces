@@ -39,6 +39,7 @@ export function TwinClassStatusResourceLink({
       IconComponent={() => Icon}
       data={data}
       disabled={disabled}
+      pill
       renderTooltip={
         withTooltip
           ? (data) => (

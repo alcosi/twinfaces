@@ -1,6 +1,14 @@
+import { ChevronDown } from "lucide-react";
 import { ElementType } from "react";
 
 import { cn } from "@/shared/libs";
+import {
+  Button,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/shared/ui";
 
 export type ViewMode = "grid" | "list" | "chart";
 
@@ -16,39 +24,44 @@ interface ViewModeToggleProps {
   onChange: (value: ViewMode) => void;
 }
 
-/** Segmented control switching between table, card and pie-chart views. */
+/** Dropdown switching between table, card and pie-chart views. */
 export function ViewModeToggle({
   value,
   options,
   onChange,
 }: ViewModeToggleProps) {
+  const current = options.find((option) => option.value === value);
+  const CurrentIcon = (current ?? options[0])?.icon;
+
   return (
-    <div
-      role="tablist"
-      className="border-input inline-flex items-center gap-0.5 rounded-md border p-0.5"
-    >
-      {options.map((option) => {
-        const active = option.value === value;
-        const Icon = option.icon;
-        return (
-          <button
-            key={option.value}
-            type="button"
-            role="tab"
-            aria-selected={active}
-            title={option.label}
-            onClick={() => onChange(option.value)}
-            className={cn(
-              "inline-flex h-8 items-center justify-center rounded-sm px-2.5 transition-colors",
-              active
-                ? "bg-secondary text-secondary-foreground"
-                : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
-            )}
-          >
-            <Icon className="h-5 w-5" />
-          </button>
-        );
-      })}
-    </div>
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button
+          type="button"
+          variant="outline"
+          className="h-10 w-[62px] gap-1 px-0 [&_svg]:shrink-0"
+          title={current?.label ?? "View"}
+        >
+          {CurrentIcon && <CurrentIcon className="size-5" />}
+          <ChevronDown className="size-4" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="min-w-40">
+        {options.map((option) => {
+          const Icon = option.icon;
+          const active = option.value === value;
+          return (
+            <DropdownMenuItem
+              key={option.value}
+              onSelect={() => onChange(option.value)}
+              className={cn("gap-2", active && "text-brand-500")}
+            >
+              <Icon className="size-4" />
+              {option.label}
+            </DropdownMenuItem>
+          );
+        })}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }

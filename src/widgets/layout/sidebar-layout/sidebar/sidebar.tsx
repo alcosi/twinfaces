@@ -1,12 +1,11 @@
 "use client";
 
-import { ChevronUp, ChevronsUpDown, Globe, Pencil, User2 } from "lucide-react";
+import { ChevronDown, Globe, Pencil } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 
 import { DomainView_SHORT } from "@/entities/domain";
 import { FaceNB001 } from "@/entities/face";
-import { DomainUser } from "@/entities/user";
 import { useAuthUser } from "@/features/auth";
 import { CreateDomainButton } from "@/features/domain";
 import { PlatformArea } from "@/shared/config";
@@ -19,7 +18,6 @@ import {
   DropdownMenuTrigger,
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
@@ -38,7 +36,6 @@ type Props = {
   /** User-area menu item of the current twin page. */
   activeMenuItemId?: string;
   mode?: "user" | "admin";
-  currentAuthUser?: DomainUser;
   domainsList?: DomainView_SHORT[];
 };
 
@@ -46,10 +43,9 @@ export function AppSidebar({
   face,
   activeMenuItemId,
   mode = "user",
-  currentAuthUser,
   domainsList,
 }: Props) {
-  const { authUser, setAuthUser, logout } = useAuthUser();
+  const { authUser, setAuthUser } = useAuthUser();
   const currentDomain = domainsList?.find((i) => i.id === authUser?.domainId);
 
   const router = useRouter();
@@ -76,11 +72,6 @@ export function AppSidebar({
     window.location.reload();
   }
 
-  function onLogout() {
-    logout();
-    router.replace("/");
-  }
-
   function renderSidebarContent() {
     if (isUndefined(face)) {
       return mode === "admin" && <CoreAreaSidebarMenu />;
@@ -88,7 +79,7 @@ export function AppSidebar({
 
     if (mode === "admin") {
       return (
-        <Tabs value={area} className="flex h-full flex-col gap-2">
+        <Tabs value={area} className="flex h-full flex-col gap-4">
           <section className="grow overflow-y-auto pb-2">
             <SlideView activeIndex={area === PlatformArea.workspace ? 0 : 1}>
               <nav key={PlatformArea.workspace}>
@@ -123,29 +114,35 @@ export function AppSidebar({
 
   return (
     <nav className="relative">
-      <Sidebar collapsible="icon">
-        <SidebarTrigger className="border-border/50 bg-sidebar absolute top-12 -right-4 z-20 border shadow-sm" />
+      {/* z-40: the collapse button straddles the sticky page header (z-30). */}
+      <Sidebar collapsible="icon" className="z-40">
+        {/* Straddles the sidebar's right border just below the header rule. */}
+        <SidebarTrigger className="border-border bg-brand-soft text-muted-foreground hover:bg-brand-soft hover:text-brand-500 absolute top-[52px] -right-4 z-20 size-8 rounded-[13px] border [&_svg]:size-[15px]" />
 
-        <SidebarHeader className="border-border/50 h-16 items-center justify-center border-b">
+        <SidebarHeader className="border-sidebar-border h-(--header-height) justify-center border-b p-3">
           <SidebarMenu>
             <SidebarMenuItem>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <SidebarMenuButton>
-                    {currentDomain?.iconLight && currentDomain?.iconDark ? (
-                      <ThemeImage
-                        className="h-4 w-4 rounded-full"
-                        lightSrc={currentDomain?.iconLight}
-                        darkSrc={currentDomain?.iconDark}
-                        width={56}
-                        height={56}
-                        alt="Domain logo icon"
-                      />
-                    ) : (
-                      <Globe className="h-4 w-4" />
-                    )}
-                    {currentDomain?.name ?? "Select Domain"}
-                    <ChevronsUpDown className="ml-auto" />
+                  <SidebarMenuButton className="h-11 gap-3 px-1 group-data-[collapsible=icon]:p-1! hover:bg-transparent data-[state=open]:hover:bg-transparent">
+                    <span className="border-border bg-background flex size-9 shrink-0 items-center justify-center rounded-lg border">
+                      {currentDomain?.iconLight && currentDomain?.iconDark ? (
+                        <ThemeImage
+                          className="h-5 w-5 rounded-full"
+                          lightSrc={currentDomain?.iconLight}
+                          darkSrc={currentDomain?.iconDark}
+                          width={56}
+                          height={56}
+                          alt="Domain logo icon"
+                        />
+                      ) : (
+                        <Globe className="text-logo h-5 w-5" />
+                      )}
+                    </span>
+                    <span className="text-muted-foreground truncate text-sm font-medium">
+                      {currentDomain?.name ?? "Select Domain"}
+                    </span>
+                    <ChevronDown className="text-muted-foreground ml-auto size-4!" />
                   </SidebarMenuButton>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-(--radix-popper-anchor-width)">
@@ -198,38 +195,9 @@ export function AppSidebar({
           </SidebarMenu>
         </SidebarHeader>
 
-        <SidebarContent>{renderSidebarContent()}</SidebarContent>
-
-        <SidebarFooter className="border-border/50 border-t">
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <SidebarMenuButton>
-                    <User2 />
-                    {currentAuthUser?.user?.fullName}
-                    <ChevronUp className="ml-auto" />
-                  </SidebarMenuButton>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  side="top"
-                  className="w-(--radix-popper-anchor-width)"
-                >
-                  <DropdownMenuItem>
-                    <SidebarMenuButton onClick={() => router.push("/profile")}>
-                      Profile
-                    </SidebarMenuButton>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <SidebarMenuButton onClick={onLogout}>
-                      Log out
-                    </SidebarMenuButton>
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarFooter>
+        <SidebarContent className="px-4 pt-4 pb-4 group-data-[collapsible=icon]:px-3">
+          {renderSidebarContent()}
+        </SidebarContent>
       </Sidebar>
     </nav>
   );

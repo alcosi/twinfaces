@@ -27,6 +27,7 @@ import {
   isPopulatedArray,
 } from "@/shared/libs";
 
+import { TABLE_SCROLL_MAX_H_CLASS } from "../constans";
 import { DataTablePagination } from "./data-table-pagination";
 import { SortProvider } from "./sort-context";
 import { DataTableHandle, DataTableProps, DataTableRow } from "./types";
@@ -161,7 +162,9 @@ function DataTableInternal<TData extends DataTableRow<TData>, TValue>(
           // `isolate` contains the table's sticky header/actions z-index stack
           // so it can't paint over the page breadcrumb/tabs headers.
           "force-scrollbar-x relative isolate mb-2 min-h-0 flex-initial overflow-auto",
-          layoutMode === "grid" && "border-border rounded-md border"
+          TABLE_SCROLL_MAX_H_CLASS,
+          layoutMode === "grid" &&
+            "border-border bg-background rounded-2xl border"
         )}
       >
         {layoutMode === "grid" ? (

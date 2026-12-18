@@ -3,7 +3,7 @@ import React from "react";
 import { KEY_TO_ID_PERMISSION_MAP } from "@/entities/permission/server";
 import { requirePermissionsOr404 } from "@/entities/user/server";
 import { withRedirectOnUnauthorized } from "@/features/auth";
-import { UrlBreadcrumbHeader } from "@/features/ui/headers";
+import { UrlBreadcrumbHeader } from "@/widgets/headers";
 import { PrivateLayoutProviders } from "@/widgets/layout";
 
 export default async function Layout({

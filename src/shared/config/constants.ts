@@ -32,3 +32,16 @@ export function isAdminAreaPath(pathname: string | null | undefined): boolean {
 
   return pathname === prefix || pathname.startsWith(`${prefix}/`);
 }
+
+/**
+ * Internal header: marks calls the server makes through `/api/proxy`. Cookies
+ * the proxy sets on such a response never reach the browser, so the proxy
+ * does not refresh tokens for them.
+ */
+export const SERVER_CALL_HEADER = "x-server-call";
+
+/** Internal header: path + query of the page being rendered (`src/proxy.ts`). */
+export const PAGE_URL_HEADER = "x-page-url";
+
+/** Route that refreshes the tokens into browser cookies, then returns to `returnTo`. */
+export const AUTH_REFRESH_ROUTE = "/api/auth/refresh";

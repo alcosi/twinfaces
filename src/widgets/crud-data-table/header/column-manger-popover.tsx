@@ -5,7 +5,7 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { Columns3, GripVertical } from "lucide-react";
+import { GripVertical, LibraryBig } from "lucide-react";
 
 import { CheckboxFormItem } from "@/components/form-fields";
 
@@ -85,7 +85,7 @@ export function ColumnManagerPopover({
               aria-label="Configure columns"
               onClick={(event) => event.stopPropagation()}
             >
-              <Columns3 className="h-4 w-4" />
+              <LibraryBig className="text-brand-500 h-4 w-4" />
             </Button>
           </PopoverTrigger>
         </TooltipTrigger>

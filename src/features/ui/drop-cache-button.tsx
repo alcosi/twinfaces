@@ -24,6 +24,7 @@ export function DropCacheButton() {
   return (
     <Button
       variant="outline"
+      size="toolbar"
       onClick={dropCacheHandler}
       IconComponent={DatabaseZap}
       title="Drop all caches"

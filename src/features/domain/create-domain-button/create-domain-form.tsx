@@ -144,7 +144,7 @@ export function CreateDomainForm() {
                           <SelectTrigger>
                             <SelectValue placeholder="Select account type" />
                           </SelectTrigger>
-                          <SelectContent className="z-40">
+                          <SelectContent>
                             <SelectItem value="basic">Basic</SelectItem>
                             <SelectItem value="b2b">B2B</SelectItem>
                           </SelectContent>
@@ -170,7 +170,7 @@ export function CreateDomainForm() {
                           <SelectTrigger>
                             <SelectValue placeholder="Select language" />
                           </SelectTrigger>
-                          <SelectContent className="z-40">
+                          <SelectContent>
                             <SelectItem value="en">English</SelectItem>
                             <SelectItem value="ru">Russian</SelectItem>
                           </SelectContent>

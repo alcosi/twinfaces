@@ -38,7 +38,7 @@ export function MenuItem({
 
   function renderIcon() {
     if (Icon) {
-      return <Icon className="h-4 w-4" />;
+      return <Icon className="h-5 w-5" />;
     }
 
     if (iconSource) {
@@ -46,9 +46,9 @@ export function MenuItem({
         <Image
           src={iconSource}
           alt={label || "icon"}
-          width={16}
-          height={16}
-          className="dark:invert"
+          width={20}
+          height={20}
+          className="h-5 w-5 shrink-0 dark:invert"
         />
       );
     }
@@ -58,7 +58,7 @@ export function MenuItem({
     // visible and clickable.
     if (open) return null;
 
-    return <div className="border-primary h-4 w-4 rounded-md border" />;
+    return <div className="border-primary h-5 w-5 rounded-md border" />;
   }
 
   const iconAndLabel = (
@@ -77,7 +77,7 @@ export function MenuItem({
       {open && counterLabel && (
         <span
           aria-label={`${counter} items`}
-          className="bg-brand-500/10 text-brand-600 ml-auto shrink-0 rounded-full px-1.5 py-0.5 text-xs leading-none font-semibold tabular-nums"
+          className="bg-brand-500 ml-auto shrink-0 rounded-full px-1.5 py-0.5 text-xs leading-none font-semibold text-white tabular-nums"
         >
           {counterLabel}
         </span>
@@ -89,8 +89,9 @@ export function MenuItem({
     <SidebarMenuButton
       asChild
       className={cn(
-        "rounded-lg border border-transparent transition-colors",
-        isActive && "bg-brand-500/10 text-brand-600 font-semibold",
+        "text-sidebar-foreground rounded-lg border border-transparent font-normal transition-colors",
+        isActive &&
+          "border-sidebar-border bg-sidebar-accent text-sidebar-accent-foreground hover:bg-sidebar-accent",
         disabled && "pointer-events-none opacity-50",
         buttonClassName
       )}

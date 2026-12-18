@@ -27,8 +27,8 @@ function getStickyActionsClass(columnId: string, type: "head" | "cell") {
     // at z-30 (above the z-20 <thead>), while body action cells stay at z-10
     // — below the header row so table content can't scroll over the
     // column-manager control, but above the non-sticky body cells.
-    "sticky right-0 w-14 min-w-14 max-w-14 bg-background",
-    type === "head" ? "top-0 z-30" : "z-10"
+    "sticky right-0 w-14 min-w-14 max-w-14",
+    type === "head" ? "top-0 z-30 bg-brand-soft" : "z-10 bg-background"
   );
 }
 
@@ -44,7 +44,7 @@ export function DataTableGridHeader<TData extends DataTableRow<TData>>({
   columnManager?: ReactNode;
 }) {
   return (
-    <TableHeader className="[&_tr]:bg-background sticky top-0 z-20">
+    <TableHeader className="[&_tr]:bg-brand-soft sticky top-0 z-20 [&_tr]:border-b-0">
       {table.getHeaderGroups().map((headerGroup) => (
         <TableRow key={headerGroup.id}>
           {headerGroup.headers.map((header) => {
@@ -206,7 +206,7 @@ export function DataTableGrid<TData extends DataTableRow<TData>>({
   }
 
   return (
-    <table className="w-full caption-bottom text-sm">
+    <table className="w-full caption-bottom text-base">
       <DataTableGridHeader table={table} columnManager={columnManager} />
       <TableBody>{renderTableBodyRows()}</TableBody>
     </table>

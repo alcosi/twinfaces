@@ -52,7 +52,7 @@ export function SortControl({ fields, sort, onSortChange }: SortControlProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" className="gap-1.5">
+        <Button variant="outline" className="h-10 gap-1.5 px-3">
           {active ? (
             <DirectionIcon className="h-4 w-4" />
           ) : (

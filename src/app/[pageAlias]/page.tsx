@@ -20,6 +20,10 @@ type Props = {
 export default async function Page(props: Props) {
   const { pageAlias } = await props.params;
 
+  // File requests (`/favicon.ico`, `/robots.txt`…) land here too: aliases
+  // have no dots, so don't spend backend calls on them.
+  if (pageAlias.includes(".")) notFound();
+
   const twinResult = await safe(
     withRedirectOnUnauthorized(() => resolveTwinPage(pageAlias))
   );
