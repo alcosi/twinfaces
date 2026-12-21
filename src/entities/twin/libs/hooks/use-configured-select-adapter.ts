@@ -1,8 +1,12 @@
 import { useCallback } from "react";
 
-import { Twin_DETAILED } from "@/entities/twin/server";
 import {
-  SelectAdapter,
+  TwinFilters,
+  TwinFiltersBySearchId,
+  Twin_DETAILED,
+} from "@/entities/twin/server";
+import {
+  SelectAdapterWithFilters,
   createConfiguredSelectAdapter,
   isPopulatedString,
   shortenUUID,
@@ -14,20 +18,35 @@ import { useTwinFetchByIdV2, useTwinSearch } from "../../api/hooks";
 /**
  * Builds twin pickers backed by a configured twin search (`searchId`), or by
  * the plain twin search when there is none or it fails.
+ *
+ * The picker also takes an extra `narrow` through `setFilters` (e.g. from a
+ * cascading filter), ANDed with the configured search.
  */
 export function useTwinConfiguredSelectAdapterFactory(): (args: {
   searchId?: string;
   searchParams?: Record<string, string>;
-}) => SelectAdapter<Twin_DETAILED> {
+}) => SelectAdapterWithFilters<Twin_DETAILED, TwinFiltersBySearchId> {
   const { searchTwins, searchTwinBySearchId } = useTwinSearch();
   const { fetchTwinById } = useTwinFetchByIdV2();
 
   return useCallback(
     ({ searchId, searchParams = {} }) => {
-      const nameLike = (query: string) =>
-        isPopulatedString(query) ? [wrapWithPercent(query)] : undefined;
+      let extra: TwinFiltersBySearchId = {};
 
-      return createConfiguredSelectAdapter<Twin_DETAILED>({
+      const narrowFor = (query: string): TwinFiltersBySearchId => {
+        const twinNameLikeList = [
+          ...(isPopulatedString(query) ? [wrapWithPercent(query)] : []),
+          ...(extra.twinNameLikeList ?? []),
+        ];
+        return {
+          ...extra,
+          twinNameLikeList: twinNameLikeList.length
+            ? twinNameLikeList
+            : undefined,
+        };
+      };
+
+      const adapter = createConfiguredSelectAdapter<Twin_DETAILED>({
         configured: searchId
           ? async (query, pagination) =>
               (
@@ -35,7 +54,7 @@ export function useTwinConfiguredSelectAdapterFactory(): (args: {
                   searchId,
                   searchParams,
                   pagination,
-                  filters: { twinNameLikeList: nameLike(query) },
+                  filters: narrowFor(query),
                 })
               ).data
           : undefined,
@@ -43,7 +62,8 @@ export function useTwinConfiguredSelectAdapterFactory(): (args: {
           (
             await searchTwins({
               pagination,
-              filters: { twinNameLikeList: nameLike(query) },
+              // The plain search takes the same keys a cascade narrows by.
+              filters: narrowFor(query) as TwinFilters,
             })
           ).data,
         getById: async (id) => (await fetchTwinById(id)) as Twin_DETAILED,
@@ -55,6 +75,25 @@ export function useTwinConfiguredSelectAdapterFactory(): (args: {
             : twinName;
         },
       });
+
+      const withFilters: SelectAdapterWithFilters<
+        Twin_DETAILED,
+        TwinFiltersBySearchId
+      > = {
+        ...adapter,
+        version: 0,
+        setFilters: (filters) => {
+          extra = filters ?? {};
+        },
+        getFilters: () => extra,
+        // Read as the combobox key: a new value remounts it, dropping the
+        // options it loaded under the previous narrow.
+        invalidate: () => {
+          withFilters.version = (withFilters.version ?? 0) + 1;
+        },
+      };
+
+      return withFilters;
     },
     [searchTwins, searchTwinBySearchId, fetchTwinById]
   );

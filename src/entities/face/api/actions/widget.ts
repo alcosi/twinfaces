@@ -86,6 +86,10 @@ export async function fetchWT001Face(
       // Create forms replaced the `showCreateButton` flag: a table offers
       // creation when it has at least one.
       showFaceWT001CreateFormCollectionMode: "SHOW",
+      // The class fields of the create forms (inputs by their descriptor)
+      // and the created classes (label fallback).
+      showFaceWT001CreateFormField2TwinClassFieldMode: "DETAILED",
+      showFaceWT001CreateForm2TwinClassMode: "SHORT",
       showFaceWT001Grouping2TwinClassFieldMode: "DETAILED",
     },
   });

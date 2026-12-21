@@ -85,8 +85,13 @@ type CrudDataTableProps<
      * by group, loading rows as it scrolls instead of by page.
      */
     grouping?: TableGrouping<TData>;
-    /** Keys of `grouping.fields` the table is grouped by until the user changes it. */
+    /**
+     * Keys of `grouping.fields` the table is grouped by until the user changes
+     * it; also the charts the pie-chart view opens with.
+     */
     defaultGroupFieldKeys?: string[];
+    /** Opens on the pie-chart view (when a chart breakdown is available). */
+    defaultChartMode?: boolean;
     dialogForm?: UseFormReturn<any>;
     onCreateSubmit?: (values: any) => Promise<void>;
     renderFormFields?: () => ReactNode;
@@ -177,7 +182,7 @@ function CrudDataTableInternal<TData extends DataTableRow<TData>, TValue>(
   const isFirstGroupBySync = useRef(true);
   const isFirstSortSync = useRef(true);
 
-  const [chartMode, setChartMode] = useState(false);
+  const [chartMode, setChartMode] = useState(props.defaultChartMode ?? false);
   const [chartRefreshSignal, setChartRefreshSignal] = useState(0);
 
   // Loads the full filtered dataset once and shares the in-flight promise
@@ -464,6 +469,7 @@ function CrudDataTableInternal<TData extends DataTableRow<TData>, TValue>(
           <TableChartView
             groupings={chartGroupings}
             refreshSignal={chartRefreshSignal}
+            defaultSelectedKeys={defaultGroupFieldKeys}
           />
         </div>
       ) : isGrouped && grouping ? (

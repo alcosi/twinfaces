@@ -42,8 +42,15 @@ export type FacePG002Widget = components["schemas"]["FacePG002WidgetV1"];
 
 export type FaceWT001 = components["schemas"]["FaceWT001v1"];
 export type FaceWT001Column = components["schemas"]["FaceWT001ColumnV1"];
-export type FaceWT001Filter = components["schemas"]["FaceWT001FilterV1"];
+export type FaceWT001FilterForm =
+  components["schemas"]["FaceWT001FilterFormV1"];
+export type FaceWT001FilterFormField =
+  components["schemas"]["FaceWT001FilterFormFieldV1"];
 export type FaceWT001Grouping = components["schemas"]["FaceWT001GroupingV1"];
+export type FaceWT001CreateForm =
+  components["schemas"]["FaceWT001CreateFormV1"];
+export type FaceWT001CreateFormField =
+  components["schemas"]["FaceWT001CreateFormFieldV1"];
 export type FaceWT002 = components["schemas"]["FaceWT002v1"];
 export type FaceWT003 = components["schemas"]["FaceWT003DTOv1"];
 export type FaceWT004 = components["schemas"]["FaceWT004v1"];

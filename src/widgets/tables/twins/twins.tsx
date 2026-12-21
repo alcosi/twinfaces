@@ -1,8 +1,15 @@
 "use client";
 
 import { ColumnDef, PaginationState } from "@tanstack/react-table";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useForm } from "react-hook-form";
+import {
+  ReactNode,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { FieldValues, UseFormReturn, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 import { AutoFormValueInfo } from "@/components/auto-field";
@@ -139,6 +146,17 @@ export type TwinsTableGroupField = {
   field?: TwinClassField;
 };
 
+/**
+ * A create sheet supplied by the caller (e.g. WT001 create forms) instead of
+ * the class-picking one built here.
+ */
+export type TwinsTableCreateSheet = {
+  form: UseFormReturn<FieldValues>;
+  title?: string;
+  renderFields: () => ReactNode;
+  onSubmit: (values: FieldValues) => Promise<void>;
+};
+
 /** A filter panel that replaces the one built from the columns. */
 export type TwinsTableFilterPanel = {
   filtersInfo: Record<string, AutoFormValueInfo>;
@@ -162,6 +180,10 @@ type Props = {
   groupFields?: TwinsTableGroupField[];
   /** Field ids the table is grouped by until the user picks their own. */
   defaultGroupFieldIds?: string[];
+  /** View the table opens with: table (default), cards or pie charts. */
+  defaultViewMode?: FaceWT001["defaultViewMode"];
+  /** Replaces the built-in create sheet; also turns creation on. */
+  createSheet?: TwinsTableCreateSheet;
   showCreateButton?: boolean;
   resourceNavigationEnabled?: boolean;
   // === start === NOTE: Filtering criteria for retrieving related twins
@@ -195,6 +217,8 @@ export function TwinsTable({
   filterPanel,
   groupFields,
   defaultGroupFieldIds,
+  defaultViewMode,
+  createSheet,
 }: Props) {
   const tableRef = useRef<DataTableHandle>(null);
   const [twinClassFields, setTwinClassFields] = useState<
@@ -825,18 +849,28 @@ export function TwinsTable({
       chartGroupings={chartGroupings}
       grouping={grouping}
       defaultGroupFieldKeys={defaultGroupFieldKeys}
+      defaultLayoutMode={defaultViewMode === "CARD" ? "list" : "grid"}
+      defaultChartMode={defaultViewMode === "PIE_CHART"}
       filters={{
         filtersInfo: filterPanel
           ? filterPanel.filtersInfo
           : buildFilterFields(enabledFilters),
       }}
       defaultVisibleColumns={defaultVisibleColumns}
-      dialogForm={form}
-      onCreateSubmit={showCreateButton ? handleOnCreateSubmit : undefined}
+      dialogForm={createSheet?.form ?? form}
+      onCreateSubmit={
+        createSheet
+          ? createSheet.onSubmit
+          : showCreateButton
+            ? handleOnCreateSubmit
+            : undefined
+      }
       onRowClick={onRowClick}
       getRowHref={getRowHref}
       renderFormFields={() =>
-        modalCreateData ? (
+        createSheet ? (
+          createSheet.renderFields()
+        ) : modalCreateData ? (
           <TC001Form payload={modalCreateData} />
         ) : (
           <TwinFormFields
@@ -845,7 +879,11 @@ export function TwinsTable({
           />
         )
       }
-      modalTitle={modalCreateData?.faceTwinCreate?.headerLabel}
+      modalTitle={
+        createSheet
+          ? createSheet.title
+          : modalCreateData?.faceTwinCreate?.headerLabel
+      }
       submitButtonLabel={modalCreateData?.faceTwinCreate?.saveButtonLabel}
     />
   );

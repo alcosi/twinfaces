@@ -17695,9 +17695,9 @@ export interface components {
             type: "TwinFieldSearchDateV1";
         };
         TwinFieldSearchIdV1: Omit<components["schemas"]["TwinFieldSearchDTOv1"], "type"> & {
-            /** @description User id list */
+            /** @description Id list. For link-typed fields (fieldTyper 1310): dst twin ids the searched twin is linked to via the field's link. The NULLIFY_MARKER uuid (ffffffff-ffff-ffff-ffff-ffffffffffff) means "no link of this field's link at all"; it must be passed alone — combining it with other twin ids is rejected */
             idList?: string[];
-            /** @description User id exclude list */
+            /** @description Id exclude list. For link-typed fields (fieldTyper 1310): twins the searched twin must NOT be linked to via the field's link. The NULLIFY_MARKER uuid (ffffffff-ffff-ffff-ffff-ffffffffffff) means "has at least one link of this field's link"; it must be passed alone, and not together with the marker in idList — both markers at once are rejected */
             idExcludeList?: string[];
         } & {
             /**
@@ -33571,7 +33571,7 @@ export interface components {
              */
             headTwinPointerId?: string;
         };
-        FaceWT001FilterV1: {
+        FaceWT001FilterFormFieldV1: {
             /**
              * Format: uuid
              * @description id
@@ -33594,6 +33594,34 @@ export interface components {
              * @description pre-configured search id, narrowing the filter dropdown options (abstract reference: twin_search / user_search / data_list_option_search — resolved by the field type; null for scalar fields). No server-side integrity check is possible: if the referenced search was deleted or its type does not match the field, the client MUST degrade gracefully (fall back to an unrestricted search), not fail
              */
             searchId?: string;
+            /** @description chain filter form bound to this field: the panel that narrows the dropdown of a link field. A full form config (fields of the linked twin class). A chain, not a tree: a field of the chain form can carry a chainFilterForm of its own. A chain form whose variant rule is not valid for the twin is not sent. Null when the field has no chain form bound */
+            chainFilterForm?: components["schemas"]["FaceWT001FilterFormV1"];
+            /**
+             * Format: uuid
+             * @description parent filter form config id (mapped only in MANAGED face mode)
+             */
+            faceWT001FilterFormId?: string;
+            /**
+             * Format: uuid
+             * @description twin pointer validator rule id, selecting this filter among variants (mapped only in MANAGED face mode)
+             */
+            twinPointerValidatorRuleId?: string;
+        };
+        FaceWT001FilterFormV1: {
+            /**
+             * Format: uuid
+             * @description id
+             */
+            id?: string;
+            /** @description label (i18n) */
+            label?: string;
+            /**
+             * Format: int32
+             * @description order
+             */
+            order?: number;
+            /** @description fields of the filter form: the variants valid for the twin, sorted by order. A field bound to a chain filter form carries it as its chainFilterForm, except when the bound form's variant rule is not valid for the twin */
+            fields?: components["schemas"]["FaceWT001FilterFormFieldV1"][];
             /**
              * Format: uuid
              * @description parent widget config id (mapped only in MANAGED face mode)
@@ -33601,14 +33629,12 @@ export interface components {
             faceWT001Id?: string;
             /**
              * Format: uuid
-             * @description parent face filter id - a filter can be nested in another filter to narrow its dropdown options (only correct when the parent filter's twinClassField points to a twin via a link; mapped only in MANAGED face mode - rendered clients read the nesting from chainFilter)
+             * @description the filter form field this form is the chain filter form of (the advanced-filter affordance of a link field; the binding is stored on the form). Null => a top-level filter form of the widget (mapped only in MANAGED face mode)
              */
-            parentFaceFilterId?: string;
-            /** @description nested filter narrowing this filter's dropdown options (a cascade is a chain, not a tree: at most one nested filter per filter; chains may be arbitrarily deep) */
-            chainFilter?: components["schemas"]["FaceWT001FilterV1"];
+            chainFaceWT001FilterFormFieldId?: string;
             /**
              * Format: uuid
-             * @description twin pointer validator rule id, selecting this filter among variants (mapped only in MANAGED face mode)
+             * @description twin pointer validator rule id, selecting this form among variants (mapped only in MANAGED face mode)
              */
             twinPointerValidatorRuleId?: string;
         };
@@ -33734,8 +33760,8 @@ export interface components {
             columns?: components["schemas"]["FaceWT001ColumnV1"][];
             /** @description twin class fields, available for row grouping */
             groupings?: components["schemas"]["FaceWT001GroupingV1"][];
-            /** @description twin class fields, available in the filter panel */
-            filters?: components["schemas"]["FaceWT001FilterV1"][];
+            /** @description top-level filter forms of this table (chain roots). Chain filter forms (a form chained to a field through its chain_face_wt001_filter_form_field_id) are not listed here - they arrive only nested as the chainFilterForm of the field they are bound to */
+            filterForms?: components["schemas"]["FaceWT001FilterFormV1"][];
             /** @description top-level twin create forms of this table (one per creatable twin class): fields with required / preset flags. Chain create forms (a form chained to a field through its chain_face_wt001_create_form_field_id) are not listed here - they arrive only nested as the chainCreateForm of the field they are bound to */
             createForms?: components["schemas"]["FaceWT001CreateFormV1"][];
             /**
