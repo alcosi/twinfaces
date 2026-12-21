@@ -171,7 +171,7 @@ export function TwinGeneral() {
 
           <TableRow>
             <TableCell>Alias</TableCell>
-            <TableCell>{twin.aliases}</TableCell>
+            <TableCell>{twin.mainAlias}</TableCell>
           </TableRow>
 
           <TableRow>

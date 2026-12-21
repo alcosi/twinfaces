@@ -1,8 +1,15 @@
 "use client";
 
 import { ColumnDef, PaginationState } from "@tanstack/react-table";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useForm } from "react-hook-form";
+import {
+  ReactNode,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { FieldValues, UseFormReturn, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 import { AutoFormValueInfo } from "@/components/auto-field";
@@ -77,7 +84,11 @@ import {
 const STATIC_FIELD_TITLES: Record<string, string> = {
   [TWIN_SELF_FIELD_KEY_TO_ID_MAP.id]: "ID",
   [TWIN_SELF_FIELD_KEY_TO_ID_MAP.twinClassId]: "Twin class",
-  [TWIN_SELF_FIELD_KEY_TO_ID_MAP.aliases]: "Alias",
+  [TWIN_SELF_FIELD_KEY_TO_ID_MAP.mainAlias]: "Alias",
+  [TWIN_SELF_FIELD_KEY_TO_ID_MAP.externalId]: "External ID",
+  [TWIN_SELF_FIELD_KEY_TO_ID_MAP.ownerUserId]: "Owner",
+  [TWIN_SELF_FIELD_KEY_TO_ID_MAP.flavorDataListOptionId]: "Flavor",
+  [TWIN_SELF_FIELD_KEY_TO_ID_MAP.sortOrder]: "Sort order",
   [TWIN_SELF_FIELD_KEY_TO_ID_MAP.name]: "Name",
   [TWIN_SELF_FIELD_KEY_TO_ID_MAP.statusId]: "Status",
   [TWIN_SELF_FIELD_KEY_TO_ID_MAP.description]: "Description",
@@ -99,6 +110,15 @@ const SORTABLE_STATIC_FIELD_IDS = new Set<string>([
   TWIN_SELF_FIELD_KEY_TO_ID_MAP.authorUserId,
   TWIN_SELF_FIELD_KEY_TO_ID_MAP.assignerUserId,
   TWIN_SELF_FIELD_KEY_TO_ID_MAP.createdAt,
+  TWIN_SELF_FIELD_KEY_TO_ID_MAP.mainAlias,
+  TWIN_SELF_FIELD_KEY_TO_ID_MAP.sortOrder,
+]);
+
+// Static columns added for the base fields that tables without a configured
+// column list keep out of the default view (still available in the manager).
+const HIDDEN_BY_DEFAULT_STATIC_FIELD_IDS = new Set<string>([
+  TWIN_SELF_FIELD_KEY_TO_ID_MAP.externalId,
+  TWIN_SELF_FIELD_KEY_TO_ID_MAP.sortOrder,
 ]);
 
 /**
@@ -126,6 +146,17 @@ export type TwinsTableGroupField = {
   field?: TwinClassField;
 };
 
+/**
+ * A create sheet supplied by the caller (e.g. WT001 create forms) instead of
+ * the class-picking one built here.
+ */
+export type TwinsTableCreateSheet = {
+  form: UseFormReturn<FieldValues>;
+  title?: string;
+  renderFields: () => ReactNode;
+  onSubmit: (values: FieldValues) => Promise<void>;
+};
+
 /** A filter panel that replaces the one built from the columns. */
 export type TwinsTableFilterPanel = {
   filtersInfo: Record<string, AutoFormValueInfo>;
@@ -149,6 +180,10 @@ type Props = {
   groupFields?: TwinsTableGroupField[];
   /** Field ids the table is grouped by until the user picks their own. */
   defaultGroupFieldIds?: string[];
+  /** View the table opens with: table (default), cards or pie charts. */
+  defaultViewMode?: FaceWT001["defaultViewMode"];
+  /** Replaces the built-in create sheet; also turns creation on. */
+  createSheet?: TwinsTableCreateSheet;
   showCreateButton?: boolean;
   resourceNavigationEnabled?: boolean;
   // === start === NOTE: Filtering criteria for retrieving related twins
@@ -182,6 +217,8 @@ export function TwinsTable({
   filterPanel,
   groupFields,
   defaultGroupFieldIds,
+  defaultViewMode,
+  createSheet,
 }: Props) {
   const tableRef = useRef<DataTableHandle>(null);
   const [twinClassFields, setTwinClassFields] = useState<
@@ -238,10 +275,26 @@ export function TwinsTable({
           </div>
         ),
     },
-    [TWIN_SELF_FIELD_KEY_TO_ID_MAP.aliases]: {
-      id: TWIN_SELF_FIELD_KEY_TO_ID_MAP.aliases,
-      accessorKey: "aliases",
-      header: "Alias",
+    [TWIN_SELF_FIELD_KEY_TO_ID_MAP.mainAlias]: {
+      id: TWIN_SELF_FIELD_KEY_TO_ID_MAP.mainAlias,
+      accessorKey: "mainAlias",
+      header: renderTwinHeader(
+        TWIN_SELF_FIELD_KEY_TO_ID_MAP.mainAlias,
+        "Alias"
+      ),
+    },
+    [TWIN_SELF_FIELD_KEY_TO_ID_MAP.externalId]: {
+      id: TWIN_SELF_FIELD_KEY_TO_ID_MAP.externalId,
+      accessorKey: "externalId",
+      header: "External ID",
+    },
+    [TWIN_SELF_FIELD_KEY_TO_ID_MAP.sortOrder]: {
+      id: TWIN_SELF_FIELD_KEY_TO_ID_MAP.sortOrder,
+      accessorKey: "sortOrder",
+      header: renderTwinHeader(
+        TWIN_SELF_FIELD_KEY_TO_ID_MAP.sortOrder,
+        "Sort order"
+      ),
     },
     [TWIN_SELF_FIELD_KEY_TO_ID_MAP.name]: {
       id: TWIN_SELF_FIELD_KEY_TO_ID_MAP.name,
@@ -481,7 +534,9 @@ export function TwinsTable({
         }
         return acc;
       }, [])
-    : Object.values(staticColDefs);
+    : Object.values(staticColDefs).filter(
+        (col) => !HIDDEN_BY_DEFAULT_STATIC_FIELD_IDS.has(col.id ?? "")
+      );
 
   useEffect(() => {
     if (!isPopulatedArray(enabledColumns)) return;
@@ -794,18 +849,28 @@ export function TwinsTable({
       chartGroupings={chartGroupings}
       grouping={grouping}
       defaultGroupFieldKeys={defaultGroupFieldKeys}
+      defaultLayoutMode={defaultViewMode === "CARD" ? "list" : "grid"}
+      defaultChartMode={defaultViewMode === "PIE_CHART"}
       filters={{
         filtersInfo: filterPanel
           ? filterPanel.filtersInfo
           : buildFilterFields(enabledFilters),
       }}
       defaultVisibleColumns={defaultVisibleColumns}
-      dialogForm={form}
-      onCreateSubmit={showCreateButton ? handleOnCreateSubmit : undefined}
+      dialogForm={createSheet?.form ?? form}
+      onCreateSubmit={
+        createSheet
+          ? createSheet.onSubmit
+          : showCreateButton
+            ? handleOnCreateSubmit
+            : undefined
+      }
       onRowClick={onRowClick}
       getRowHref={getRowHref}
       renderFormFields={() =>
-        modalCreateData ? (
+        createSheet ? (
+          createSheet.renderFields()
+        ) : modalCreateData ? (
           <TC001Form payload={modalCreateData} />
         ) : (
           <TwinFormFields
@@ -814,7 +879,11 @@ export function TwinsTable({
           />
         )
       }
-      modalTitle={modalCreateData?.faceTwinCreate?.headerLabel}
+      modalTitle={
+        createSheet
+          ? createSheet.title
+          : modalCreateData?.faceTwinCreate?.headerLabel
+      }
       submitButtonLabel={modalCreateData?.faceTwinCreate?.saveButtonLabel}
     />
   );

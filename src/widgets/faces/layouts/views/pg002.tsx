@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 
-import { fetchPG002Face } from "@/entities/face";
+import { FacePG002, fetchPG002Face } from "@/entities/face";
 import { withRedirectOnUnauthorized } from "@/features/auth";
 import { TabSkeleton } from "@/features/ui/skeletons";
 import { isNumber, isPopulatedArray, isUndefined, safe } from "@/shared/libs";
@@ -36,32 +36,59 @@ export async function PG002({ pageFaceId, twinId }: PGFaceProps) {
     );
   }
 
-  const { tabs = [] } = pageResult.data;
-  const orderedTabs = tabs.sort((a, b) => {
-    const aOrder = isNumber(a.order) ? a.order : Infinity;
-    const bOrder = isNumber(b.order) ? b.order : Infinity;
-    return aOrder - bOrder;
-  });
+  const tabsItems = toTabs(pageResult.data.tabs, twinId, false);
 
-  const tabsItems: Tab[] =
-    orderedTabs.map((tab) => ({
-      key: normalizeTabKey(tab.title!),
-      label: tab.title ?? "N/A",
-      content: isPopulatedArray<Widget>(tab.widgets) ? (
-        <WidgetsContainer
-          faceId={tab.id!}
-          widgets={tab.widgets}
-          twinId={twinId}
-          className={tab.styleClasses}
-        />
-      ) : null,
-    })) ?? [];
-
-  return isPopulatedArray(tabs) ? (
+  return isPopulatedArray(tabsItems) ? (
     <Suspense fallback={<TabSkeleton />}>
       <TabsLayout tabs={tabsItems} />
     </Suspense>
   ) : null;
+}
+
+type FacePG002Tab = NonNullable<FacePG002["tabs"]>[number];
+
+/**
+ * A tab level, by `order`. A tab shows its own widgets first and then its
+ * child tabs (the tree has no cycles — the backend guarantees it), each level
+ * with its own tab bar.
+ */
+function toTabs(
+  tabs: FacePG002Tab[] | undefined,
+  twinId: string,
+  nested: boolean
+): Tab[] {
+  return [...(tabs ?? [])].sort(byOrder).map((tab) => {
+    const children = toTabs(tab.children, twinId, true);
+
+    return {
+      // Top-level keys are the URL hash, so they stay readable (and keep the
+      // links that are already out there working); a nested key only has to
+      // be unique within its bar.
+      key: nested ? tab.id! : normalizeTabKey(tab.title ?? tab.id!),
+      label: tab.title ?? "N/A",
+      // Not sent when there is nothing to count.
+      counter: tab.counter,
+      content: (
+        <>
+          {isPopulatedArray<Widget>(tab.widgets) && (
+            <WidgetsContainer
+              faceId={tab.id!}
+              widgets={tab.widgets}
+              twinId={twinId}
+              className={tab.styleClasses}
+            />
+          )}
+          {isPopulatedArray(children) && <TabsLayout tabs={children} nested />}
+        </>
+      ),
+    };
+  });
+}
+
+function byOrder(a: FacePG002Tab, b: FacePG002Tab) {
+  const aOrder = isNumber(a.order) ? a.order : Infinity;
+  const bOrder = isNumber(b.order) ? b.order : Infinity;
+  return aOrder - bOrder;
 }
 
 function normalizeTabKey(title: string) {

@@ -19,7 +19,7 @@ const BreadcrumbList = React.forwardRef<
   <ol
     ref={ref}
     className={cn(
-      "text-muted-foreground flex flex-wrap items-center gap-2 text-sm tracking-[-0.02em] break-words",
+      "text-icon-disabled flex flex-wrap items-center gap-2 text-sm tracking-[-0.02em] break-words",
       className
     )}
     {...props}
@@ -66,7 +66,7 @@ const BreadcrumbPage = React.forwardRef<
     role="link"
     aria-disabled="true"
     aria-current="page"
-    className={cn("text-brand-500 font-normal", className)}
+    className={cn("text-muted-foreground font-normal", className)}
     {...props}
   />
 ));

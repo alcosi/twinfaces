@@ -65,19 +65,15 @@ import { LoadingSpinner } from "@/shared/ui";
 import { TWIN_CLASS_FIELD_SCHEMA } from "@/widgets/tables/twin-class-fields/constants";
 import { buildTwinClassFieldCreateRq } from "@/widgets/tables/twin-class-fields/helpers";
 
-import { CascadeCreateEntity } from "./create-entities";
+import {
+  CascadeCreateDefinition,
+  CascadeCreateEntity,
+} from "./create-entities";
 
-export interface CascadeCreateDefinition {
-  /** Panel heading, e.g. "Create pipeline". */
-  title: string;
+/** A registered entity always validates with a static zod schema. */
+export interface RegisteredCascadeCreateDefinition
+  extends CascadeCreateDefinition {
   schema: z.ZodType<any, any, any>;
-  defaultValues: Record<string, unknown>;
-  /**
-   * Hook returning the submit handler. It has to resolve to the id of what was
-   * just created — that is what gets selected back in the combobox.
-   */
-  useCreate: () => (values: any) => Promise<string | undefined>;
-  FormFields: ComponentType<{ control: Control<any> }>;
 }
 
 /**
@@ -102,7 +98,7 @@ function lazyFormFields<T extends Record<string, unknown>>(
  */
 export const CASCADE_CREATE_DEFINITIONS: Record<
   CascadeCreateEntity,
-  CascadeCreateDefinition
+  RegisteredCascadeCreateDefinition
 > = {
   datalist: {
     title: "Create datalist",

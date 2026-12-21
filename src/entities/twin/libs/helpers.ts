@@ -1,16 +1,10 @@
 import { DataListOptionV1 } from "@/entities/datalist-option";
 import { Twin, TwinTagManageV1 } from "@/entities/twin/server";
 import type { components } from "@/shared/api/generated/schema";
-import {
-  isFalsy,
-  isObject,
-  isPopulatedArray,
-  isPopulatedString,
-  isTruthy,
-} from "@/shared/libs";
+import { isFalsy, isObject, isPopulatedString, isTruthy } from "@/shared/libs";
 
-export function formatTwinDisplay({ aliases, name }: Twin): string {
-  const aliasText = isPopulatedArray(aliases) ? `${aliases[0]} | ` : "";
+export function formatTwinDisplay({ mainAlias, name }: Twin): string {
+  const aliasText = isPopulatedString(mainAlias) ? `${mainAlias} | ` : "";
   const twinName = isPopulatedString(name) ? `${name}` : "N/A";
   return `${aliasText}${twinName}`;
 }

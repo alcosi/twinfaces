@@ -1,6 +1,7 @@
 import {
   FaceWT001,
-  FaceWT001Filter,
+  FaceWT001FilterForm,
+  FaceWT001FilterFormField,
   FaceWT001Grouping,
   fetchWT001Face,
 } from "@/entities/face";
@@ -15,7 +16,7 @@ import { isPopulatedArray, isTruthy, safe } from "@/shared/libs";
 
 import { StatusAlert } from "../../../components";
 import { WidgetFaceProps } from "../../types";
-import { fetchModalCreateData } from "../tc001/fetch-modal-create-data";
+import { toCreateForms } from "./create-form/model";
 import type { WT001Filter } from "./use-wt001-filters";
 import { WT001Client } from "./wt001-client";
 
@@ -41,10 +42,10 @@ export async function WT001({ widget, twinId }: WidgetFaceProps) {
       label,
       twinClassId,
       columns,
-      filters,
+      filterForms,
       groupings,
-      showCreateButton,
-      modalFaceId,
+      defaultViewMode,
+      createForms,
       searchId,
       searchParams,
       pointedTwinId,
@@ -57,10 +58,16 @@ export async function WT001({ widget, twinId }: WidgetFaceProps) {
 
   const fieldMap = relatedObjects?.twinClassFieldMap ?? {};
 
-  const modalFace = relatedObjects?.faceMap?.[modalFaceId!];
-  const modalCreateData = isTruthy(modalFaceId)
-    ? await fetchModalCreateData(modalFace!, pointedTwinId ?? twinId)
-    : undefined;
+  // Create UI is there only when the widget has create forms (they replaced
+  // `showCreateButton`; `modalFaceId` no longer drives creation).
+  const createFormModels = toCreateForms(
+    createForms,
+    fieldMap,
+    (relatedObjects?.twinClassMap ?? {}) as Record<
+      string,
+      { name?: string; key?: string } | undefined
+    >
+  );
 
   // The face may list the same field more than once; a duplicated column
   // breaks the table (duplicate React keys, cells rendered twice), so keep the
@@ -101,7 +108,9 @@ export async function WT001({ widget, twinId }: WidgetFaceProps) {
       // keeps the table's own: the filters derived from its columns, and every
       // field the table can group by.
       filters={
-        isPopulatedArray(filters) ? toFilters(filters, fieldMap) : undefined
+        isPopulatedArray(filterForms)
+          ? toFilters(filterForms, fieldMap)
+          : undefined
       }
       groupFields={
         isPopulatedArray(groupings)
@@ -114,9 +123,9 @@ export async function WT001({ widget, twinId }: WidgetFaceProps) {
         .filter((grouping) => grouping.byDefault)
         .flatMap((grouping) => toGroupField(grouping, fieldMap))
         .map((grouping) => grouping.twinClassFieldId)}
-      showCreateButton={showCreateButton}
+      defaultViewMode={defaultViewMode}
+      createForms={createFormModels}
       isAdmin={isAdmin}
-      modalCreateData={modalCreateData}
       searchId={searchId}
       // Configured searches take the twin the widget points to as their
       // `twinId` param (same as WT008); an explicit config value wins.
@@ -125,28 +134,49 @@ export async function WT001({ widget, twinId }: WidgetFaceProps) {
   );
 }
 
+/**
+ * The filter panel: the fields of the top-level filter forms, form by form.
+ * A chain form comes nested in the link field it narrows.
+ */
 function toFilters(
-  filters: FaceWT001Filter[] | undefined,
+  forms: FaceWT001FilterForm[] | undefined,
   fieldMap: Record<string, unknown>
 ): WT001Filter[] {
-  return byOrder(filters).flatMap((filter) => {
-    const fieldId = filter.twinClassFieldId;
-    if (!fieldId) return [];
+  return byOrder(forms).flatMap((form) => toFormFilters(form, fieldMap));
+}
 
-    const field = isSelfField(fieldId)
-      ? undefined
-      : (fieldMap[fieldId] as TwinClassField | undefined);
-
-    return [
-      {
-        id: filter.id ?? fieldId,
-        label: filter.label || field?.name || field?.key || fieldId,
-        twinClassFieldId: fieldId,
-        searchId: filter.searchId,
-        field,
-      },
-    ];
+function toFormFilters(
+  form: FaceWT001FilterForm,
+  fieldMap: Record<string, unknown>
+): WT001Filter[] {
+  return byOrder(form.fields).flatMap((field) => {
+    const resolved = toFilter(field, fieldMap);
+    return resolved ? [resolved] : [];
   });
+}
+
+/** One filter row, with its chain form (`chainFilterForm`, any depth). */
+function toFilter(
+  filter: FaceWT001FilterFormField,
+  fieldMap: Record<string, unknown>
+): WT001Filter | undefined {
+  const fieldId = filter.twinClassFieldId;
+  if (!fieldId) return undefined;
+
+  const field = isSelfField(fieldId)
+    ? undefined
+    : (fieldMap[fieldId] as TwinClassField | undefined);
+
+  return {
+    id: filter.id ?? fieldId,
+    label: filter.label || field?.name || field?.key || fieldId,
+    twinClassFieldId: fieldId,
+    searchId: filter.searchId,
+    field,
+    chainFilters: filter.chainFilterForm
+      ? toFormFilters(filter.chainFilterForm, fieldMap)
+      : undefined,
+  };
 }
 
 function toGroupField(

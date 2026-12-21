@@ -139,7 +139,9 @@
     --card: hsl(240 10% 7.9%);
     --card-foreground: hsl(0 0% 98%);
 
-    --popover: hsl(240 10% 7.9%);
+    /* A step above the page: on dark the shadow is invisible, so floating
+       lists would otherwise blend into what lies under them. */
+    --popover: hsl(240 6% 11%);
     --popover-foreground: hsl(0 0% 98%);
 
     --muted: hsl(240 3.7% 15.9%);

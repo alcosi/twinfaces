@@ -4,8 +4,7 @@ import {
   findMenuItemAncestorIds,
 } from "@/entities/face";
 import { buildTwinBrowseUrl } from "@/entities/twin";
-import { PERSONNEL_MENU_KEY, PlatformArea } from "@/shared/config";
-import { cn, isEmptyArray, isPopulatedString, slugify } from "@/shared/libs";
+import { cn, isEmptyArray, isPopulatedString } from "@/shared/libs";
 import {
   Accordion,
   AccordionContent,
@@ -28,20 +27,13 @@ type Props = {
 const MAX_NESTING_LEVEL = 3;
 
 /**
- * A menu item opens its target twin as the short route. Until the backend
- * sends `targetTwinAlias`, the segment is the slug of `key` ("all tools" →
- * `/all-tools`), which the short route resolves through the menu. Without a
- * key the twin is opened by id.
+ * A menu item opens its target twin by the URL built from the twin's
+ * `mainAlias` when the navbar was loaded; without it, by id.
  */
 function buildMenuItemUrl(item: FaceNB001MenuItem): string | undefined {
   if (!item.targetTwinId) return undefined;
-  if (item.key === PERSONNEL_MENU_KEY) {
-    return `/${PlatformArea.workspace}/${PERSONNEL_MENU_KEY}`;
-  }
 
-  return isPopulatedString(item.key)
-    ? `/${slugify(item.key)}`
-    : buildTwinBrowseUrl(item.targetTwinId);
+  return item.targetUrl ?? buildTwinBrowseUrl(item.targetTwinId);
 }
 
 export function WorkspaceAreaSidebarMenu({ items, activeItemId }: Props) {
@@ -55,7 +47,7 @@ export function WorkspaceAreaSidebarMenu({ items, activeItemId }: Props) {
         <CollapsedMenu
           items={items}
           getItemProps={(item) => ({
-            key: item.id ?? item.key ?? "",
+            key: item.id ?? item.targetTwinId ?? item.label ?? "",
             label: item.label ?? "N/A",
             url: buildMenuItemUrl(item),
             // Collapsed, only top-level icons show: mark the one that is or
@@ -91,7 +83,7 @@ function AccordionMenu({ items, activeItemId }: Props) {
     parentKey = "root"
   ) => {
     return items.map((item) => {
-      const keyPath = `${parentKey}-${item.key}`;
+      const keyPath = `${parentKey}-${item.id ?? item.label}`;
       const accordionValue = item.id ?? keyPath;
       const url = buildMenuItemUrl(item);
 

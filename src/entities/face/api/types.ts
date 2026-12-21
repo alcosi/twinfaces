@@ -16,16 +16,24 @@ export type FaceNB001 = Redefine<
   components["schemas"]["FaceNB001v1"],
   {
     userAreaMenuItems?: FaceNB001MenuItem[];
+    breadcrumbs?: FaceNB001BreadcrumbsItem[];
   }
 >;
+/**
+ * `targetUrl` is not sent by the backend: the FE builds it from the target
+ * twin's `mainAlias` (`relatedObjects.twinMap`) when the navbar is loaded.
+ */
+type WithTargetUrl = { targetUrl?: string };
+
 export type FaceNB001BreadcrumbsItem =
-  components["schemas"]["FaceNB001BreadcrumbsItemV1"];
+  components["schemas"]["FaceNB001BreadcrumbsItemV1"] & WithTargetUrl;
 export type FaceNB001MenuItem = Redefine<
   components["schemas"]["FaceNB001MenuItemV1"],
   {
     children?: FaceNB001MenuItem[];
   }
->;
+> &
+  WithTargetUrl;
 
 export type FacePG001 = components["schemas"]["FacePG001v1"];
 export type FacePG001Widget = components["schemas"]["FacePG001WidgetV1"];
@@ -34,8 +42,15 @@ export type FacePG002Widget = components["schemas"]["FacePG002WidgetV1"];
 
 export type FaceWT001 = components["schemas"]["FaceWT001v1"];
 export type FaceWT001Column = components["schemas"]["FaceWT001ColumnV1"];
-export type FaceWT001Filter = components["schemas"]["FaceWT001FilterV1"];
+export type FaceWT001FilterForm =
+  components["schemas"]["FaceWT001FilterFormV1"];
+export type FaceWT001FilterFormField =
+  components["schemas"]["FaceWT001FilterFormFieldV1"];
 export type FaceWT001Grouping = components["schemas"]["FaceWT001GroupingV1"];
+export type FaceWT001CreateForm =
+  components["schemas"]["FaceWT001CreateFormV1"];
+export type FaceWT001CreateFormField =
+  components["schemas"]["FaceWT001CreateFormFieldV1"];
 export type FaceWT002 = components["schemas"]["FaceWT002v1"];
 export type FaceWT003 = components["schemas"]["FaceWT003DTOv1"];
 export type FaceWT004 = components["schemas"]["FaceWT004v1"];

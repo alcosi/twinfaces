@@ -80,8 +80,13 @@ export function AppSidebar({
     if (mode === "admin") {
       return (
         <Tabs value={area} className="flex h-full flex-col gap-4">
-          <section className="grow overflow-y-auto pb-2">
-            <SlideView activeIndex={area === PlatformArea.workspace ? 0 : 1}>
+          <section className="min-h-0 grow pb-2">
+            {/* Slides are absolutely positioned inside a clipping box: each one
+                scrolls on its own, or a long menu is cut off at the bottom. */}
+            <SlideView
+              activeIndex={area === PlatformArea.workspace ? 0 : 1}
+              slideClassName="overflow-x-hidden overflow-y-auto"
+            >
               <nav key={PlatformArea.workspace}>
                 <WorkspaceAreaSidebarMenu
                   items={face.userAreaMenuItems ?? []}

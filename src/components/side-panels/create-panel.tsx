@@ -50,10 +50,13 @@ export function CascadeCreatePanel({
   onOpenCreate: (key: string, args: OpenCascadeCreateArgs) => void;
   onClose: () => void;
 }) {
-  const definition = CASCADE_CREATE_DEFINITIONS[config.entity];
+  const definition =
+    config.definition ?? CASCADE_CREATE_DEFINITIONS[config.entity!];
 
   const form = useForm<FieldValues>({
-    resolver: zodResolver(definition.schema),
+    resolver:
+      definition.resolver ??
+      (definition.schema ? zodResolver(definition.schema) : undefined),
     defaultValues: { ...definition.defaultValues, ...config.defaultValues },
   });
 

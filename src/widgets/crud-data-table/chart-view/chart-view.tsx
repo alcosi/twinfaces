@@ -145,12 +145,26 @@ type ChartViewProps = {
   groupings: ChartGrouping[];
   /** Bumped externally (e.g. refresh button) to force a re-load. */
   refreshSignal?: number;
+  /**
+   * Charts shown when the view opens, e.g. the table's default grouping;
+   * the first grouping when none of them is available.
+   */
+  defaultSelectedKeys?: string[];
 };
 
-export function TableChartView({ groupings, refreshSignal }: ChartViewProps) {
-  const [selectedKeys, setSelectedKeys] = useState<string[]>(() =>
-    groupings[0] ? [groupings[0].key] : []
-  );
+export function TableChartView({
+  groupings,
+  refreshSignal,
+  defaultSelectedKeys,
+}: ChartViewProps) {
+  const [selectedKeys, setSelectedKeys] = useState<string[]>(() => {
+    const defaults = (defaultSelectedKeys ?? []).filter((key) =>
+      groupings.some((grouping) => grouping.key === key)
+    );
+    if (defaults.length) return defaults;
+
+    return groupings[0] ? [groupings[0].key] : [];
+  });
   const [totals, setTotals] = useState<Record<string, number>>({});
 
   function toggle(key: string) {

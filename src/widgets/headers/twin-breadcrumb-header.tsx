@@ -115,7 +115,7 @@ function CrumbContent({ item }: { item: FaceNB001BreadcrumbsItem }) {
 
   return (
     <Link
-      href={buildTwinBrowseUrl(item.targetTwinId)}
+      href={item.targetUrl ?? buildTwinBrowseUrl(item.targetTwinId)}
       title={item.label}
       className="flex items-center"
     >

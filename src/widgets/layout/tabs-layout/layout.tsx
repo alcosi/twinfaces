@@ -3,29 +3,41 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@radix-ui/react-tabs";
 import { ReactNode, useEffect, useState } from "react";
 
-import { cn, isPopulatedString } from "@/shared/libs";
+import { cn, isNumber, isPopulatedString } from "@/shared/libs";
 
 export type Tab = {
   key: string;
   label: string;
   content: ReactNode;
+  /** Badge next to the label; no badge when absent. */
+  counter?: number;
 };
 
 type Props = {
   tabs: Tab[];
   rightSlot?: ReactNode;
+  /**
+   * Tabs inside a tab's content. The URL hash belongs to the page's top tab
+   * bar, so these keep their own state, and their bar does not stick under
+   * the header over the one above.
+   */
+  nested?: boolean;
 };
 
-export function TabsLayout({ tabs, rightSlot }: Props) {
-  const hashKey = window.location.hash.slice(1);
-  const defaultActiveTab = isPopulatedString(hashKey) ? hashKey : tabs[0]?.key;
+export function TabsLayout({ tabs, rightSlot, nested = false }: Props) {
+  const hashKey = nested ? "" : window.location.hash.slice(1);
+  const defaultActiveTab =
+    isPopulatedString(hashKey) && tabs.some((tab) => tab.key === hashKey)
+      ? hashKey
+      : tabs[0]?.key;
 
   const [activeTab, setActiveTab] = useState(defaultActiveTab);
 
   useEffect(() => {
+    if (nested) return;
     window.addEventListener("hashchange", handleHashChange);
     return () => window.removeEventListener("hashchange", handleHashChange);
-  }, [tabs]);
+  }, [tabs, nested]);
 
   function handleHashChange() {
     const hashKey = window.location.hash.slice(1);
@@ -47,35 +59,44 @@ export function TabsLayout({ tabs, rightSlot }: Props) {
           scroll the tab content itself into view, which slides its top under
           the sticky header and tab bar. Anchoring to the top of the tab bar
           (offset by the header) keeps the page where it starts. */}
-      {tabs.map((tab) => (
-        <span
-          key={tab.key}
-          id={tab.key}
-          aria-hidden
-          className="block scroll-mt-[var(--header-height)]"
-        />
-      ))}
-      <nav className="border-border bg-background sticky top-[var(--header-height)] z-20 flex w-full border-b">
+      {!nested &&
+        tabs.map((tab) => (
+          <span
+            key={tab.key}
+            id={tab.key}
+            aria-hidden
+            className="block scroll-mt-[var(--header-height)]"
+          />
+        ))}
+      <nav
+        className={cn(
+          "border-border bg-background flex w-full border-b",
+          !nested && "sticky top-[var(--header-height)] z-20"
+        )}
+      >
         <div className="min-w-0 flex-1 overflow-x-auto">
           <TabsList className="flex min-w-max items-center gap-1 p-2">
-            {tabs.map((tab) => (
-              // A plain anchor, not next/link: switching a tab is a hash change
-              // only. Through the router it became a navigation — and on a
-              // twin page whose URL was swapped to its alias by
-              // TwinUrlNormalizer, a server round-trip resolving that alias.
-              <a href={`#${tab.key}`} key={tab.key}>
+            {tabs.map((tab) =>
+              nested ? (
                 <TabsTrigger
+                  key={tab.key}
                   value={tab.key}
-                  className={cn(
-                    "text-muted-foreground rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-200",
-                    "hover:bg-muted hover:text-foreground",
-                    "data-[state=active]:bg-brand-500/10 data-[state=active]:text-brand-600"
-                  )}
+                  className={TRIGGER_CLASS_NAME}
                 >
-                  {tab.label}
+                  <TabLabel tab={tab} />
                 </TabsTrigger>
-              </a>
-            ))}
+              ) : (
+                // A plain anchor, not next/link: switching a tab is a hash change
+                // only. Through the router it became a navigation — and on a
+                // twin page whose URL was swapped to its alias by
+                // TwinUrlNormalizer, a server round-trip resolving that alias.
+                <a href={`#${tab.key}`} key={tab.key}>
+                  <TabsTrigger value={tab.key} className={TRIGGER_CLASS_NAME}>
+                    <TabLabel tab={tab} />
+                  </TabsTrigger>
+                </a>
+              )
+            )}
           </TabsList>
         </div>
         {rightSlot ? (
@@ -90,5 +111,27 @@ export function TabsLayout({ tabs, rightSlot }: Props) {
         </TabsContent>
       ))}
     </Tabs>
+  );
+}
+
+const TRIGGER_CLASS_NAME = cn(
+  "text-muted-foreground inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors duration-200",
+  "hover:bg-muted hover:text-foreground",
+  "data-[state=active]:bg-brand-500/10 data-[state=active]:text-brand-600"
+);
+
+function TabLabel({ tab }: { tab: Tab }) {
+  return (
+    <>
+      {tab.label}
+      {isNumber(tab.counter) && (
+        <span
+          aria-label={`${tab.counter} items`}
+          className="bg-brand-500 rounded-full px-1.5 py-0.5 text-xs leading-none font-semibold text-white tabular-nums"
+        >
+          {tab.counter > 99 ? "99+" : tab.counter}
+        </span>
+      )}
+    </>
   );
 }

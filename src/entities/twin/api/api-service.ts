@@ -40,7 +40,6 @@ export function createTwinApi(settings: ApiSettings) {
           showTwinMarker2DataListOptionMode: "DETAILED",
           showTwinTag2DataListOptionMode: "DETAILED",
           showTwinByHeadMode: "YELLOW",
-          showTwinAliasMode: "C",
           showTwinFieldCollectionMode: "SHOW",
           showTwinFieldCollectionFilterEmptyMode: "ANY",
           showTwin2TransitionMode: "DETAILED",
@@ -64,7 +63,7 @@ export function createTwinApi(settings: ApiSettings) {
           ? [
               {
                 twinClassFieldId: sort.field,
-                direction: sort.direction ?? "ASC",
+                sortDirection: sort.direction ?? "ASC",
               },
             ]
           : undefined,
@@ -131,7 +130,6 @@ export function createTwinApi(settings: ApiSettings) {
           showTwinMarker2DataListOptionMode: "DETAILED",
           showTwinTag2DataListOptionMode: "DETAILED",
           showTwinByHeadMode: "YELLOW",
-          showTwinAliasMode: "C",
           showTwinFieldCollectionMode: "SHOW",
           showTwinFieldCollectionFilterEmptyMode: "ANY",
           showTwin2TransitionMode: "DETAILED",

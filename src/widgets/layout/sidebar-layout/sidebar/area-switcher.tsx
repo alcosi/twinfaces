@@ -34,7 +34,7 @@ export function SidebarAreaSwitcher({
       {open ? (
         <>
           <TabsTrigger
-            className="text-muted-foreground data-[state=active]:bg-brand-soft data-[state=active]:text-brand-500 h-9 flex-1 gap-1.5 rounded-md text-[13px] font-normal data-[state=active]:shadow-none [&_svg]:size-4"
+            className="text-muted-foreground data-[state=active]:bg-brand-soft data-[state=active]:text-brand-500 h-9 flex-1 gap-1.5 rounded-md text-xs font-normal data-[state=active]:shadow-none [&_svg]:size-4"
             value={PlatformArea.workspace}
             onClick={() => setArea("workspace")}
           >
@@ -42,7 +42,7 @@ export function SidebarAreaSwitcher({
             <span>{userLabel}</span>
           </TabsTrigger>
           <TabsTrigger
-            className="text-muted-foreground data-[state=active]:bg-brand-soft data-[state=active]:text-brand-500 h-9 flex-1 gap-1.5 rounded-md text-[13px] font-normal data-[state=active]:shadow-none [&_svg]:size-4"
+            className="text-muted-foreground data-[state=active]:bg-brand-soft data-[state=active]:text-brand-500 h-9 flex-1 gap-1.5 rounded-md text-xs font-normal data-[state=active]:shadow-none [&_svg]:size-4"
             value={PlatformArea.core}
             onClick={() => setArea("core")}
           >

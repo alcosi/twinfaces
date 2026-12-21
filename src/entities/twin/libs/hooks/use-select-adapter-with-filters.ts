@@ -3,7 +3,6 @@ import { useRef, useState } from "react";
 import { TwinFilters, Twin_DETAILED } from "@/entities/twin/server";
 import {
   SelectAdapterWithFilters,
-  isPopulatedArray,
   isPopulatedString,
   shortenUUID,
   wrapWithPercent,
@@ -60,11 +59,11 @@ export function useTwinSelectAdapterWithFilters(): SelectAdapterWithFilters<
     return getItemsPaginated(search, { pageIndex: 0, pageSize: 10 });
   }
 
-  function renderItem({ aliases, name, id }: Twin_DETAILED) {
+  function renderItem({ mainAlias, name, id }: Twin_DETAILED) {
     const twinName = isPopulatedString(name) ? name : shortenUUID(id);
 
-    if (isPopulatedArray(aliases)) {
-      return `${aliases?.slice(-1)} : ${twinName}`;
+    if (isPopulatedString(mainAlias)) {
+      return `${mainAlias} : ${twinName}`;
     }
 
     return twinName;

@@ -43,7 +43,7 @@ export function UrlBreadcrumbHeader() {
                     title={item.label}
                     className={cn(
                       "max-w-28 truncate capitalize",
-                      index === array.length - 1 && "text-brand-500"
+                      index === array.length - 1 && "text-muted-foreground"
                     )}
                   >
                     {item.label}

@@ -7,7 +7,7 @@ import { apiFromRequest } from "@/entities/user/server";
 import { toApiError } from "@/shared/api";
 import { HttpError, UnauthorizedError, isUndefined } from "@/shared/libs";
 
-import { getAuthHeaders } from "../../libs";
+import { attachNavbarTargetUrls, getAuthHeaders } from "../../libs";
 import { FaceNB001 } from "../types";
 
 /**
@@ -76,6 +76,10 @@ const fetchNavbarFaceCached = cache(
             showFaceNB001BreadcrumbsCollectionMode: withBreadcrumbs
               ? "SHOW"
               : "HIDE",
+            // DETAILED carries `twinClassId` next to `mainAlias`: PAGE twins
+            // get the short route `/{alias}`.
+            showFaceNB001MenuItem2TwinMode: "DETAILED",
+            showFaceNB001BreadcrumbsItem2TwinMode: "DETAILED",
           },
         },
       }
@@ -88,6 +92,9 @@ const fetchNavbarFaceCached = cache(
 
     if (!data?.navbar) throw new Error("Navigation Face is not found!");
 
-    return data.navbar as FaceNB001;
+    return attachNavbarTargetUrls(
+      data.navbar as FaceNB001,
+      data.relatedObjects?.twinMap
+    );
   }
 );

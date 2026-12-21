@@ -7625,7 +7625,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Returns WT001 widget config: table of twins of given class */
+        /** Returns WT001 widget config: table of twins of given class (create forms via showFaceWT001CreateFormCollectionMode, DETAILED/MANAGED face mode only) */
         get: operations["faceWT001ViewV1"];
         put?: never;
         post?: never;
@@ -10234,6 +10234,20 @@ export interface components {
             /** @description Restriction description */
             description?: string;
         };
+        TwinAliasV1: {
+            /**
+             * @description Alias type: D domain, C twin class, B business account + twin class, S alias space, M main alias produced by a custom alias generator
+             * @enum {string}
+             */
+            type?: "D" | "C" | "B" | "S" | "M";
+            /**
+             * @description Alias value
+             * @example TOOL-B224
+             */
+            key?: string;
+            /** @description Archived: replaced by a newer alias of the same type, still resolves to the twin */
+            archived?: boolean;
+        };
         /** @description One of values */
         TwinClassFieldConditionDescriptorDTO: {
             conditionType: string;
@@ -10993,6 +11007,15 @@ export interface components {
                 [key: string]: string;
             };
             /**
+             * Format: int32
+             * @description alias generator featurer id (mandatory, default = Default)
+             */
+            aliasGeneratorFeaturerId?: number;
+            /** @description alias generator featurer params */
+            aliasGeneratorParams?: {
+                [key: string]: string;
+            };
+            /**
              * Format: uuid
              * @description view permission id
              */
@@ -11422,8 +11445,10 @@ export interface components {
              * @example 270
              */
             worklogTotal?: number;
-            /** @description aliases */
-            aliases?: string[];
+            /** @description The alias produced by the twin class alias generator featurer (always filled, in SHORT mode as well) */
+            mainAlias?: string;
+            /** @description Twin aliases of all types. Shown with TwinAliasCollectionMode.SHOW; archived rows are filtered by TwinAliasCollectionFilterArchivedMode (non-archived only by default) */
+            aliases?: components["schemas"]["TwinAliasV1"][];
             /** @description user defined order key (lexicographic) */
             sortOrder?: string;
             /** @description Attachments */
@@ -13147,6 +13172,15 @@ export interface components {
                 [key: string]: string;
             };
             /**
+             * Format: int32
+             * @description [optional] an id of alias generator featurer (builds twin.main_alias). Default is used when empty
+             */
+            aliasGeneratorFeaturerId?: number;
+            /** @description [optional] alias generator featurer params */
+            aliasGeneratorParams?: {
+                [key: string]: string;
+            };
+            /**
              * @description [optional] if true, then not twin of given class can be created. Abstract classes must be extended
              * @example false
              */
@@ -13274,6 +13308,15 @@ export interface components {
             headHunterFeaturerId?: number;
             /** @description [optional] head hunter featurer params */
             headHunterParams?: {
+                [key: string]: string;
+            };
+            /**
+             * Format: int32
+             * @description [optional] an id of alias generator featurer (builds twin.main_alias). Default is used when empty
+             */
+            aliasGeneratorFeaturerId?: number;
+            /** @description [optional] alias generator featurer params */
+            aliasGeneratorParams?: {
                 [key: string]: string;
             };
             /**
@@ -17652,9 +17695,9 @@ export interface components {
             type: "TwinFieldSearchDateV1";
         };
         TwinFieldSearchIdV1: Omit<components["schemas"]["TwinFieldSearchDTOv1"], "type"> & {
-            /** @description User id list */
+            /** @description Id list. For link-typed fields (fieldTyper 1310): dst twin ids the searched twin is linked to via the field's link. The NULLIFY_MARKER uuid (ffffffff-ffff-ffff-ffff-ffffffffffff) means "no link of this field's link at all"; it must be passed alone — combining it with other twin ids is rejected */
             idList?: string[];
-            /** @description User id exclude list */
+            /** @description Id exclude list. For link-typed fields (fieldTyper 1310): twins the searched twin must NOT be linked to via the field's link. The NULLIFY_MARKER uuid (ffffffff-ffff-ffff-ffff-ffffffffffff) means "has at least one link of this field's link"; it must be passed alone, and not together with the marker in idList — both markers at once are rejected */
             idExcludeList?: string[];
         } & {
             /**
@@ -17830,6 +17873,8 @@ export interface components {
             externalIdList?: string[];
             /** @description External id exclude list */
             externalIdExcludeList?: string[];
+            /** @description Main alias list (case-insensitive, LIKE with % wildcards, exact match otherwise) */
+            mainAliasList?: string[];
             /** @description Include dst twins with given links. OR join */
             linksAnyOfList?: components["schemas"]["TwinSearchByLinkV1"][];
             /** @description Exclude dst twins with given links. OR join */
@@ -21634,6 +21679,15 @@ export interface components {
                 [key: string]: string;
             };
             /**
+             * Format: int32
+             * @description [optional] an id of alias generator featurer (builds twin.main_alias). Default is used when empty
+             */
+            aliasGeneratorFeaturerId?: number;
+            /** @description [optional] alias generator featurer params */
+            aliasGeneratorParams?: {
+                [key: string]: string;
+            };
+            /**
              * @description [optional] if true, then not twin of given class can be created. Abstract classes must be extended
              * @example false
              */
@@ -21774,6 +21828,15 @@ export interface components {
             headHunterFeaturerId?: number;
             /** @description [optional] head hunter featurer params */
             headHunterParams?: {
+                [key: string]: string;
+            };
+            /**
+             * Format: int32
+             * @description [optional] an id of alias generator featurer (builds twin.main_alias). Default is used when empty
+             */
+            aliasGeneratorFeaturerId?: number;
+            /** @description [optional] alias generator featurer params */
+            aliasGeneratorParams?: {
                 [key: string]: string;
             };
             /**
@@ -22926,6 +22989,8 @@ export interface components {
             externalIdList?: string[];
             /** @description External id exclude list */
             externalIdExcludeList?: string[];
+            /** @description Main alias list (case-insensitive, LIKE with % wildcards, exact match otherwise) */
+            mainAliasList?: string[];
             /** @description Include dst twins with given links. OR join */
             linksAnyOfList?: components["schemas"]["TwinSearchByLinkV1"][];
             /** @description Exclude dst twins with given links. OR join */
@@ -23079,6 +23144,8 @@ export interface components {
             externalIdList?: string[];
             /** @description External id exclude list */
             externalIdExcludeList?: string[];
+            /** @description Main alias list (case-insensitive, LIKE with % wildcards, exact match otherwise) */
+            mainAliasList?: string[];
             /** @description Include dst twins with given links. OR join */
             linksAnyOfList?: components["schemas"]["TwinSearchByLinkV1"][];
             /** @description Exclude dst twins with given links. OR join */
@@ -23196,6 +23263,8 @@ export interface components {
             externalIdList?: string[];
             /** @description External id exclude list */
             externalIdExcludeList?: string[];
+            /** @description Main alias list (case-insensitive, LIKE with % wildcards, exact match otherwise) */
+            mainAliasList?: string[];
             /** @description Include dst twins with given links. OR join */
             linksAnyOfList?: components["schemas"]["TwinSearchByLinkV1"][];
             /** @description Exclude dst twins with given links. OR join */
@@ -33407,7 +33476,102 @@ export interface components {
              */
             twinPointerValidatorRuleId?: string;
         };
-        FaceWT001FilterV1: {
+        FaceWT001CreateFormFieldV1: {
+            /**
+             * Format: uuid
+             * @description id
+             */
+            id?: string;
+            /** @description label (i18n); when null the client falls back to the twin class field name */
+            label?: string;
+            /**
+             * Format: int32
+             * @description order
+             */
+            order?: number;
+            /**
+             * Format: uuid
+             * @description twin class field id (key in the fields map of the create call)
+             */
+            twinClassFieldId?: string;
+            /** @description true when the twin class field is required or the form forces it to be required (static flag: class field required flag or force_required of the form; rule-based required is not evaluated) */
+            required?: boolean;
+            /** @description preset value in the same string format as twin field values (ids for reference types, ISO date string, true/false, i18n JSON). Null when the form defines no preset or the preset initializer failed (the server logs the error) */
+            presetValue?: string;
+            /**
+             * @description how the client uses the field on create. HIDDEN - not rendered, presetValue is sent as is; EDITABLE - rendered as an input, the value is sent (prefilled with presetValue when there is one); TRANSIENT - rendered read-only with its presetValue, not sent; IMMUTABLE - rendered read-only (locked) with its presetValue, which is sent as is. Effective value: whatever is configured, a field the current user has no right to edit arrives as TRANSIENT (a value sent for such a field would be rejected by the create API). Restricts the client only: the server does not enforce the mode on create
+             * @enum {string}
+             */
+            mode?: "HIDDEN" | "EDITABLE" | "TRANSIENT" | "IMMUTABLE";
+            /** @description chain create form bound to this field (the "+ create" affordance on the field): the twin created through the chain form is sent as the value of exactly this field, so no client-side matching of a form to a field is needed (e.g. creating a task, the needed project is missing - create the project through the chain form, then create the task). A full form config (fields with presets and effective modes, headTwinId); a chain, not a tree: a field of the chain form can carry a chainCreateForm of its own. A chain form whose variant rule is not valid for the twin is not sent. The binding is only correct when the twin class field points to a twin (works by a link) of the chain form's twin class. Null when the field has no chain form bound or the bound form's variant rule is not valid for the twin */
+            chainCreateForm?: components["schemas"]["FaceWT001CreateFormV1"];
+            /**
+             * Format: uuid
+             * @description parent create form config id (mapped only in MANAGED face mode)
+             */
+            faceWT001CreateFormId?: string;
+            /**
+             * Format: uuid
+             * @description twin pointer validator rule id, selecting this field among variants (mapped only in MANAGED face mode)
+             */
+            twinPointerValidatorRuleId?: string;
+            /**
+             * Format: int32
+             * @description field initializer featurer id defining the preset (raw config for the admin area, mapped only in MANAGED face mode)
+             */
+            fieldInitializerFeaturerId?: number;
+            /** @description field initializer params defining the preset (raw config for the admin area, mapped only in MANAGED face mode) */
+            fieldInitializerParams?: {
+                [key: string]: string;
+            };
+        };
+        FaceWT001CreateFormV1: {
+            /**
+             * Format: uuid
+             * @description id
+             */
+            id?: string;
+            /** @description label (i18n); when null the client falls back to the twin class name */
+            label?: string;
+            /**
+             * Format: int32
+             * @description order
+             */
+            order?: number;
+            /**
+             * Format: uuid
+             * @description twin class of the created twin (classId of the create call)
+             */
+            twinClassId?: string;
+            /**
+             * Format: uuid
+             * @description twin to send as headTwinId on create: the twin of the form head pointer. Null when the form has no head pointer, the pointer resolves to no twin or the twin class requires no head. In grouped mode the client sends the group twin instead
+             */
+            headTwinId?: string;
+            /** @description fields of the create form: the variants valid for the twin, sorted by order. Sent regardless of the rights of the current user on the fields — see mode of a field. A field bound to a chain create form carries it as its chainCreateForm, except when the bound form's variant rule is not valid for the twin (then chainCreateForm is null) */
+            fields?: components["schemas"]["FaceWT001CreateFormFieldV1"][];
+            /**
+             * Format: uuid
+             * @description parent widget config id (mapped only in MANAGED face mode)
+             */
+            faceWT001Id?: string;
+            /**
+             * Format: uuid
+             * @description the create form field this form is the chain create form of (the "+ create" affordance of the field; the binding is stored on the form). Null => a top-level create form of the widget (mapped only in MANAGED face mode)
+             */
+            chainFaceWT001CreateFormFieldId?: string;
+            /**
+             * Format: uuid
+             * @description twin pointer validator rule id, selecting this form among variants (mapped only in MANAGED face mode)
+             */
+            twinPointerValidatorRuleId?: string;
+            /**
+             * Format: uuid
+             * @description twin pointer id the head twin is taken from (mapped only in MANAGED face mode)
+             */
+            headTwinPointerId?: string;
+        };
+        FaceWT001FilterFormFieldV1: {
             /**
              * Format: uuid
              * @description id
@@ -33430,6 +33594,34 @@ export interface components {
              * @description pre-configured search id, narrowing the filter dropdown options (abstract reference: twin_search / user_search / data_list_option_search — resolved by the field type; null for scalar fields). No server-side integrity check is possible: if the referenced search was deleted or its type does not match the field, the client MUST degrade gracefully (fall back to an unrestricted search), not fail
              */
             searchId?: string;
+            /** @description chain filter form bound to this field: the panel that narrows the dropdown of a link field. A full form config (fields of the linked twin class). A chain, not a tree: a field of the chain form can carry a chainFilterForm of its own. A chain form whose variant rule is not valid for the twin is not sent. Null when the field has no chain form bound */
+            chainFilterForm?: components["schemas"]["FaceWT001FilterFormV1"];
+            /**
+             * Format: uuid
+             * @description parent filter form config id (mapped only in MANAGED face mode)
+             */
+            faceWT001FilterFormId?: string;
+            /**
+             * Format: uuid
+             * @description twin pointer validator rule id, selecting this filter among variants (mapped only in MANAGED face mode)
+             */
+            twinPointerValidatorRuleId?: string;
+        };
+        FaceWT001FilterFormV1: {
+            /**
+             * Format: uuid
+             * @description id
+             */
+            id?: string;
+            /** @description label (i18n) */
+            label?: string;
+            /**
+             * Format: int32
+             * @description order
+             */
+            order?: number;
+            /** @description fields of the filter form: the variants valid for the twin, sorted by order. A field bound to a chain filter form carries it as its chainFilterForm, except when the bound form's variant rule is not valid for the twin */
+            fields?: components["schemas"]["FaceWT001FilterFormFieldV1"][];
             /**
              * Format: uuid
              * @description parent widget config id (mapped only in MANAGED face mode)
@@ -33437,7 +33629,12 @@ export interface components {
             faceWT001Id?: string;
             /**
              * Format: uuid
-             * @description twin pointer validator rule id, selecting this filter among variants (mapped only in MANAGED face mode)
+             * @description the filter form field this form is the chain filter form of (the advanced-filter affordance of a link field; the binding is stored on the form). Null => a top-level filter form of the widget (mapped only in MANAGED face mode)
+             */
+            chainFaceWT001FilterFormFieldId?: string;
+            /**
+             * Format: uuid
+             * @description twin pointer validator rule id, selecting this form among variants (mapped only in MANAGED face mode)
              */
             twinPointerValidatorRuleId?: string;
         };
@@ -33555,16 +33752,18 @@ export interface components {
                 [key: string]: string;
             };
             /**
-             * @description show create button
-             * @example true
+             * @description default view mode of the widget, TABLE if not configured
+             * @enum {string}
              */
-            showCreateButton?: boolean;
+            defaultViewMode?: "TABLE" | "CARD" | "PIE_CHART";
             /** @description show given columns from table and filter */
             columns?: components["schemas"]["FaceWT001ColumnV1"][];
             /** @description twin class fields, available for row grouping */
             groupings?: components["schemas"]["FaceWT001GroupingV1"][];
-            /** @description twin class fields, available in the filter panel */
-            filters?: components["schemas"]["FaceWT001FilterV1"][];
+            /** @description top-level filter forms of this table (chain roots). Chain filter forms (a form chained to a field through its chain_face_wt001_filter_form_field_id) are not listed here - they arrive only nested as the chainFilterForm of the field they are bound to */
+            filterForms?: components["schemas"]["FaceWT001FilterFormV1"][];
+            /** @description top-level twin create forms of this table (one per creatable twin class): fields with required / preset flags. Chain create forms (a form chained to a field through its chain_face_wt001_create_form_field_id) are not listed here - they arrive only nested as the chainCreateForm of the field they are bound to */
+            createForms?: components["schemas"]["FaceWT001CreateFormV1"][];
             /**
              * Format: uuid
              * @description face modal id
@@ -33724,6 +33923,26 @@ export interface components {
             styleClasses?: string[];
             /** @description tab widgets list */
             widgets?: components["schemas"]["FacePG002WidgetV1"][];
+            /**
+             * Format: uuid
+             * @description parent face tab id - a tab can be nested in another tab
+             */
+            parentFaceTabId?: string;
+            /** @description children */
+            children?: components["schemas"]["FacePG002TabV1"][];
+            /**
+             * Format: uuid
+             * @description saved twin search id for the counter badge
+             * @example 8c580967-c050-47cf-ac27-4096c6dda2d1
+             */
+            counterTwinSearchId?: string;
+            /** @description when true and no counterTwinSearchId is set, the counter badge is computed as the sum of direct children counters (no extra search execution) */
+            counterAggregate?: boolean;
+            /**
+             * Format: int64
+             * @description twins count matching the saved search; filled only when counterTwinSearchId is set or counterAggregate is true
+             */
+            counter?: number;
             /** Format: int32 */
             order?: number;
             /**
@@ -33935,7 +34154,7 @@ export interface components {
             order?: number;
             /**
              * Format: uuid
-             * @description link target twin id
+             * @description link target twin id - the twin DTO (with mainAlias, FE builds the link from it) rides the related objects
              */
             targetTwinId?: string;
             /** @description label */
@@ -33979,8 +34198,6 @@ export interface components {
              * @example 9a3f6075-f175-41cd-a804-934201ec969c
              */
             id?: string;
-            /** @description uniq menu item key */
-            key?: string;
             /** @description UI label for item */
             label?: string;
             /** @description description */
@@ -34003,7 +34220,7 @@ export interface components {
             children?: components["schemas"]["FaceNB001MenuItemV1"][];
             /**
              * Format: uuid
-             * @description target twin id
+             * @description target twin id - the twin DTO (with mainAlias, FE builds the navigation link from it) rides the related objects
              */
             targetTwinId?: string;
             /**
@@ -34441,7 +34658,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -34580,7 +34798,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -34818,7 +35037,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -34961,7 +35181,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -35409,7 +35630,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -35548,7 +35770,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -35737,7 +35960,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -35931,7 +36155,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -36275,7 +36500,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -36413,7 +36639,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -36552,7 +36779,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -36691,7 +36919,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -36830,7 +37059,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -36966,7 +37196,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -37101,7 +37332,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -37241,7 +37473,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -37381,7 +37614,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -37520,7 +37754,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -37710,7 +37945,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -37899,7 +38135,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -38037,7 +38274,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -38173,7 +38411,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -38309,7 +38548,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -38447,7 +38687,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -38585,7 +38826,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -38721,7 +38963,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -38857,7 +39100,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -38992,7 +39236,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -39176,7 +39421,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -39312,7 +39558,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -39451,7 +39698,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -39590,7 +39838,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -39724,7 +39973,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -39911,7 +40161,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -40050,7 +40301,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -40288,7 +40540,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -40424,7 +40677,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -40563,7 +40817,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -40702,7 +40957,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -40844,7 +41100,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -40984,7 +41241,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -41178,7 +41436,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -41376,7 +41635,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -41734,7 +41994,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -41872,7 +42133,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -42160,7 +42422,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -42298,7 +42561,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -42440,7 +42704,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -42582,7 +42847,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -42769,7 +43035,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -43002,7 +43269,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -43194,7 +43462,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -43385,7 +43654,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -43568,7 +43838,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -43704,7 +43975,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -43938,7 +44210,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -44075,7 +44348,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -44483,7 +44757,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -44631,7 +44906,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -44817,7 +45093,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -45006,7 +45283,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -45195,7 +45473,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -45384,7 +45663,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -45573,7 +45853,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -45762,7 +46043,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -45951,7 +46233,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -46140,7 +46423,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -46329,7 +46613,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -46518,7 +46803,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -46707,7 +46993,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -46896,7 +47183,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -47085,7 +47373,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -47274,7 +47563,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -47463,7 +47753,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -47652,7 +47943,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -47853,7 +48145,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -48075,7 +48368,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -48367,7 +48661,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -48508,7 +48803,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -48948,7 +49244,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -49084,7 +49381,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -49762,7 +50060,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -49907,7 +50206,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -50049,7 +50349,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -50194,7 +50495,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -50529,7 +50831,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -51177,7 +51480,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -51369,7 +51673,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -51566,7 +51871,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -52150,7 +52456,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -52296,7 +52603,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -52487,7 +52795,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -52628,7 +52937,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -52814,7 +53124,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -52957,7 +53268,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -53146,7 +53458,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -53288,7 +53601,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -53427,7 +53741,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -53565,7 +53880,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -53706,7 +54022,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -53890,7 +54207,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -54118,7 +54436,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -54260,7 +54579,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -54539,7 +54859,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -54682,7 +55003,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -54870,7 +55192,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -55059,7 +55382,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -55251,7 +55575,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -55487,7 +55812,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -55626,7 +55952,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -55768,7 +56095,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -55907,7 +56235,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -56046,7 +56375,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -56187,7 +56517,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -56418,7 +56749,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -56559,7 +56891,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -56835,7 +57168,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -56971,7 +57305,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -57110,7 +57445,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -57249,7 +57585,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -57385,7 +57722,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -57527,7 +57865,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -57726,7 +58065,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -57870,7 +58210,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -58009,7 +58350,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -58144,7 +58486,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -58285,7 +58628,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -58423,7 +58767,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -58561,7 +58906,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -58702,7 +59048,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -58885,7 +59232,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -59161,7 +59509,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -59315,7 +59664,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -59453,7 +59803,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -59645,7 +59996,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -59832,7 +60184,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -60208,7 +60561,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -60346,7 +60700,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -60533,7 +60888,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -60675,7 +61031,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -60814,7 +61171,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -60953,7 +61311,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -61092,7 +61451,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -61328,7 +61688,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -61470,7 +61831,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -61752,7 +62114,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -61894,7 +62257,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -62037,7 +62401,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -62180,7 +62545,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -62322,7 +62688,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -62465,7 +62832,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -62761,7 +63129,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -62904,7 +63273,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -63046,7 +63416,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -63189,7 +63560,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -63489,7 +63861,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -63847,7 +64220,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -63988,7 +64362,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -64175,7 +64550,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -64885,7 +65261,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -65030,7 +65407,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -65223,7 +65601,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -65368,7 +65747,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -65510,7 +65890,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -65654,7 +66035,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -65839,7 +66221,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -65983,7 +66366,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -66128,7 +66512,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -66270,7 +66655,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -66417,7 +66803,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -66561,7 +66948,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -66700,7 +67088,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -66838,7 +67227,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -67075,7 +67465,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -67213,7 +67604,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -67354,7 +67746,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -67495,7 +67888,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -67853,7 +68247,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -68332,7 +68727,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -68521,7 +68917,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -68715,7 +69112,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -68952,7 +69350,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -69186,7 +69585,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -69380,7 +69780,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -69617,7 +70018,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -69851,7 +70253,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -70044,7 +70447,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -70236,7 +70640,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -70470,7 +70875,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -70663,7 +71069,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -70900,7 +71307,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -71134,7 +71542,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -71327,7 +71736,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -71564,7 +71974,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -71798,7 +72209,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -71990,7 +72402,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -72183,7 +72596,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -72417,7 +72831,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -72610,7 +73025,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -72802,7 +73218,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -73036,7 +73453,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -73229,7 +73647,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -73466,7 +73885,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -73700,7 +74120,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -73990,7 +74411,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -74878,7 +75300,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -75022,7 +75445,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -75835,7 +76259,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -76026,7 +76451,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -76170,7 +76596,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -76311,7 +76738,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -76452,7 +76880,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -76596,7 +77025,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -77010,7 +77440,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -77202,7 +77633,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -77343,7 +77775,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -77481,7 +77914,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -78478,7 +78912,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -78664,7 +79099,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -78799,7 +79235,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -78934,7 +79371,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -79066,7 +79504,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -79238,7 +79677,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -79426,7 +79866,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -79620,7 +80061,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -79754,7 +80196,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -79895,7 +80338,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -80031,7 +80475,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -80168,7 +80613,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -80302,7 +80748,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -80440,7 +80887,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -80574,7 +81022,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -80709,7 +81158,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -80901,7 +81351,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -81342,7 +81793,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -81482,7 +81934,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -81861,7 +82314,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -81996,7 +82450,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -82137,7 +82592,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -82278,7 +82734,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -82421,7 +82878,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -82558,7 +83016,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -82698,7 +83157,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -82833,7 +83293,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -83113,7 +83574,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -83301,7 +83763,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -83489,7 +83952,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -83677,7 +84141,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -83865,7 +84330,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -84056,7 +84522,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -84244,7 +84711,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -84432,7 +84900,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -84622,7 +85091,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -84767,7 +85237,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -84911,7 +85382,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -85055,7 +85527,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -85201,7 +85674,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -85346,7 +85820,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -85491,7 +85966,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -85636,7 +86112,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -85782,7 +86259,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -85930,7 +86408,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -86077,7 +86556,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -86202,6 +86682,11 @@ export interface operations {
                 showFaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFaceVariant2TwinPointerValidatorRuleMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFaceWT001Column2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showFaceWT001CreateForm2HeadTwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showFaceWT001CreateForm2HeadTwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showFaceWT001CreateForm2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showFaceWT001CreateFormCollectionMode?: "SHOW" | "HIDE";
+                showFaceWT001CreateFormField2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFaceWT001Filter2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFaceWT001Grouping2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFaceWidget2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -86225,7 +86710,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -86369,7 +86855,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -86515,7 +87002,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -86659,7 +87147,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -86784,8 +87273,10 @@ export interface operations {
                 showDataListOption2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFaceNB001BreadcrumbsCollectionMode?: "HIDE" | "SHOW";
+                showFaceNB001BreadcrumbsItem2TwinMode?: "SHORT" | "HIDE" | "DETAILED";
                 showFaceNB001BreadcrumbsItem2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFaceNB001MenuItem2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showFaceNB001MenuItem2TwinMode?: "SHORT" | "HIDE" | "DETAILED";
                 showFaceNB001MenuItemCollectionMode?: "HIDE" | "SHOW";
                 showFaceVariant2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFeaturerParamMode?: "HIDE" | "SHOW";
@@ -86807,7 +87298,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -86958,7 +87450,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -87205,7 +87698,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
@@ -87647,7 +88141,8 @@ export interface operations {
                 showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinActionMode?: "HIDE" | "SHOW";
                 showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasMode?: "HIDE" | "D" | "C" | "B" | "S" | "T" | "K" | "ALL";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentActionMode?: "HIDE" | "SHOW";
                 showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";

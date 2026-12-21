@@ -52,13 +52,11 @@ async function filterAccessibleMenuItems(
   return result.sort(byMenuOrder);
 }
 
-// NB001 siblings are sorted by `order` (smaller first), then by `key`, the same
-// way the backend sorts them. Items without an order go after the ordered ones.
+// NB001 siblings are sorted by `order` (smaller first), the same way the
+// backend sorts them. Items without an order go after the ordered ones.
 function byMenuOrder(a: FaceNB001MenuItem, b: FaceNB001MenuItem): number {
   return (
-    (a.order ?? Number.MAX_SAFE_INTEGER) -
-      (b.order ?? Number.MAX_SAFE_INTEGER) ||
-    (a.key ?? "").localeCompare(b.key ?? "")
+    (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER)
   );
 }
 

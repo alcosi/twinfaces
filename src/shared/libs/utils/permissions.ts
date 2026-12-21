@@ -81,6 +81,11 @@ const CORE_ROUTE_PERMISSION_PREFIX_MAP: Record<string, string[]> = {
   "factory-triggers": ["TWIN_TRIGGER"],
   "trigger-tasks": ["TWIN_TRIGGER"],
 
+  //? NOTE System menu: no SYSTEM_MANAGE permission exists. The page is
+  // behind DOMAIN_MANAGE (admin area); each endpoint checks its own
+  // permission, and cache eviction needs SYSTEM_CACHE_EVICT.
+  system: [],
+
   //? OTHERS
 };
 

@@ -6,12 +6,19 @@ import { cn } from "@/shared/libs";
 type Props = PropsWithChildren<{
   activeIndex: number;
   className?: string;
+  /** Applied to every slide, e.g. to let a tall slide scroll. */
+  slideClassName?: string;
 }>;
 
 const BASE_SLIDE_STYLE =
   "absolute h-full w-full top-0 transition-transform duration-300 ease-in-out";
 
-export function SlideView({ children, activeIndex, className }: Props) {
+export function SlideView({
+  children,
+  activeIndex,
+  className,
+  slideClassName,
+}: Props) {
   const slides = Children.toArray(children);
 
   return (
@@ -23,7 +30,10 @@ export function SlideView({ children, activeIndex, className }: Props) {
         `;
 
         return (
-          <div key={index} className={cn(BASE_SLIDE_STYLE, style)}>
+          <div
+            key={index}
+            className={cn(BASE_SLIDE_STYLE, style, slideClassName)}
+          >
             {child}
           </div>
         );

@@ -18,7 +18,6 @@ export const useFetchValidHeadTwins = () => {
     }): Promise<PagedResponse<Twin>> => {
       const _query: TwinClassValidHeadQuery = {
         lazyRelation: false,
-        showTwinAliasMode: "C",
         showTwinMode: "DETAILED",
       };
 

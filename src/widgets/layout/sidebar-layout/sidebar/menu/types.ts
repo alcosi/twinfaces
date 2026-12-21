@@ -15,7 +15,8 @@ export type GroupKeys =
   | "projection"
   | "notification"
   | "validator"
-  | "triggers";
+  | "triggers"
+  | "system";
 
 export type Group = {
   title: string;

@@ -116,7 +116,11 @@ export const SELF_FIELD_MAP: Record<TwinSelfFieldId, TwinSelfFieldMeta> = {
     },
   },
   "00000000-0000-0000-0011-000000000014": {
-    key: "aliases",
+    key: "mainAlias",
+    descriptor: undefined,
+  },
+  "00000000-0000-0000-0011-000000000018": {
+    key: "sortOrder",
     descriptor: undefined,
   },
   "00000000-0000-0000-0011-000000000015": {

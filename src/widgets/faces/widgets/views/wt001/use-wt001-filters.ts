@@ -18,7 +18,7 @@ import { TwinFiltersBySearchId } from "@/entities/twin/server";
 import { useUserConfiguredSelectAdapterFactory } from "@/entities/user";
 import {
   SelectAdapter,
-  isPopulatedArray,
+  SelectAdapterWithFilters,
   wrapWithPercent,
 } from "@/shared/libs";
 
@@ -31,6 +31,12 @@ export type WT001Filter = {
   searchId?: string;
   /** The class field behind the filter; absent for base twin fields. */
   field?: TwinClassField;
+  /**
+   * The fields of the chain filter form: filters on the twins this one picks
+   * from. Their values narrow this filter's drop-down, not the table rows, and
+   * each may carry a chain form of its own.
+   */
+  chainFilters?: WT001Filter[];
 };
 
 type Narrow = TwinFiltersBySearchId;
@@ -45,6 +51,8 @@ type FilterBinding = {
   info: AutoFormValueInfo;
   apply?: (narrow: Narrow, value: unknown) => Narrow;
   condition?: (value: unknown) => FieldCondition | undefined;
+  /** A twin picker, the only kind a cascading filter can narrow. */
+  twinAdapter?: SelectAdapterWithFilters<unknown, Narrow>;
 };
 
 /**
@@ -69,6 +77,14 @@ export function useWT001Filters({
     const result = new Map<string, FilterBinding>();
 
     for (const filter of filters) {
+      const binding = bindFilter(filter);
+      if (binding) result.set(filterKey(filter), binding);
+    }
+
+    return result;
+
+    /** The binding of a filter, its chain filter form wired in. */
+    function bindFilter(filter: WT001Filter): FilterBinding | undefined {
       const selfKey =
         TWIN_SELF_FIELD_ID_TO_KEY_MAP[
           filter.twinClassFieldId as TwinSelfFieldId
@@ -78,16 +94,65 @@ export function useWT001Filters({
         ? bindSelfField(selfKey, filter)
         : bindClassField(filter);
 
-      if (binding) {
-        result.set(filterKey(filter), binding);
-      } else {
+      if (!binding) {
         console.warn(
           `[WT001] filter "${filter.label}" (${filter.twinClassFieldId}) has a field type the panel can't filter by`
         );
+        return undefined;
       }
+
+      return filter.chainFilters?.length
+        ? withChain(binding, filter, filter.chainFilters)
+        : binding;
     }
 
-    return result;
+    /**
+     * Turns a twin picker into a picker with its own filters — the fields of
+     * its chain form. Their values, mapped as if they filtered the table and
+     * ANDed, narrow the twins on offer. Chains nest: a chain field may carry a
+     * chain form of its own.
+     */
+    function withChain(
+      binding: FilterBinding,
+      filter: WT001Filter,
+      chain: WT001Filter[]
+    ): FilterBinding {
+      if (!binding.twinAdapter) {
+        console.warn(
+          `[WT001] filter "${filter.label}" has a chain filter form, but only a twin picker can be narrowed by one`
+        );
+        return binding;
+      }
+
+      const chainBindings = chain.flatMap((chainFilter) => {
+        const chainBinding = bindFilter(chainFilter);
+        return chainBinding
+          ? [{ filter: chainFilter, binding: chainBinding }]
+          : [];
+      });
+      if (chainBindings.length === 0) return binding;
+
+      return {
+        ...binding,
+        info: {
+          ...binding.info,
+          type: AutoFormValueType.complexCombobox,
+          adapter: binding.twinAdapter,
+          extraFilters: Object.fromEntries(
+            chainBindings.map(({ filter, binding }) => [
+              filterKey(filter),
+              binding.info,
+            ])
+          ),
+          mapExtraFilters: (values: Record<string, unknown>) =>
+            chainBindings.reduce<Narrow>(
+              (narrow, { filter, binding }) =>
+                narrowFor(filter, binding, values[filterKey(filter)], narrow),
+              {}
+            ),
+        } as AutoFormValueInfo,
+      };
+    }
 
     function picker(
       label: string,
@@ -163,6 +228,11 @@ export function useWT001Filters({
             info: { type: AutoFormValueType.tag, label },
             apply: setExact("externalIdList"),
           };
+        case "mainAlias":
+          return {
+            info: { type: AutoFormValueType.tag, label },
+            apply: setLike("mainAliasList"),
+          };
         case "createdAt":
           return {
             info: { type: AutoFormValueType.dateRange, label },
@@ -203,10 +273,11 @@ export function useWT001Filters({
           const adapter = twinAdapter({
             searchId,
             searchParams,
-          }) as SelectAdapter<unknown>;
+          }) as SelectAdapterWithFilters<unknown, Narrow>;
           return {
             info: picker(label, adapter),
             apply: setList("headTwinIdList", adapter),
+            twinAdapter: adapter,
           };
         }
         case "twinClassId": {
@@ -336,7 +407,7 @@ export function useWT001Filters({
           const adapter = twinAdapter({
             searchId,
             searchParams,
-          }) as SelectAdapter<unknown>;
+          }) as SelectAdapterWithFilters<unknown, Narrow>;
           return {
             info: picker(label, adapter),
             condition: (value) => {
@@ -345,6 +416,7 @@ export function useWT001Filters({
                 ? { type: "TwinFieldSearchIdV1", idList: list }
                 : undefined;
             },
+            twinAdapter: adapter,
           };
         }
         default:
@@ -372,34 +444,14 @@ export function useWT001Filters({
   const mapFiltersToPayload = useCallback(
     (values: Record<string, unknown>): Narrow => {
       let narrow: Narrow = {};
-      const clauses: ReturnType<typeof buildTwinFieldClause>[] = [];
 
       for (const filter of filters) {
         const key = filterKey(filter);
         const binding = bindings.get(key);
-        const value = values[key];
-        if (!binding || isEmptyValue(value)) continue;
-
-        if (binding.apply) narrow = binding.apply(narrow, value);
-
-        const condition = binding.condition?.(value);
-        if (condition) {
-          // One clause per field: clauses are ANDed, the conditions of a clause
-          // ORed.
-          clauses.push(
-            buildTwinFieldClause([
-              {
-                twinClassFieldId: filter.twinClassFieldId,
-                twinFieldSearch: condition,
-              },
-            ])
-          );
-        }
+        if (binding) narrow = narrowFor(filter, binding, values[key], narrow);
       }
 
-      return isPopulatedArray(clauses)
-        ? { ...narrow, fieldsFilter: { clauses } }
-        : narrow;
+      return narrow;
     },
     [filters, bindings]
   );
@@ -408,6 +460,43 @@ export function useWT001Filters({
     () => ({ filtersInfo, mapFiltersToPayload }),
     [filtersInfo, mapFiltersToPayload]
   );
+}
+
+/**
+ * Adds one filter value to a `narrow`: a base field sets its own key, a class
+ * field adds a clause to `fieldsFilter` (clauses are ANDed, the conditions of a
+ * clause ORed).
+ */
+function narrowFor(
+  filter: WT001Filter,
+  binding: FilterBinding,
+  value: unknown,
+  narrow: Narrow
+): Narrow {
+  if (isEmptyValue(value)) return narrow;
+
+  let result = binding.apply ? binding.apply(narrow, value) : narrow;
+
+  const condition = binding.condition?.(value);
+  if (condition) {
+    result = {
+      ...result,
+      fieldsFilter: {
+        ...result.fieldsFilter,
+        clauses: [
+          ...(result.fieldsFilter?.clauses ?? []),
+          buildTwinFieldClause([
+            {
+              twinClassFieldId: filter.twinClassFieldId,
+              twinFieldSearch: condition,
+            },
+          ]),
+        ],
+      },
+    };
+  }
+
+  return result;
 }
 
 // The filter id is a UUID, which can start with a digit; the prefix keeps the

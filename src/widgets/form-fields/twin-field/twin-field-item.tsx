@@ -64,8 +64,16 @@ export function TwinFieldFormItem({
     event: ChangeEvent<HTMLInputElement>,
     pattern?: string
   ) {
-    const newValue = formatDate(new Date(event.target.value), pattern);
-    return onChange?.(newValue);
+    const raw = event.target.value;
+    // Cleared input: an empty value, not "Invalid Date".
+    if (!raw) return onChange?.("");
+
+    // A bare "yyyy-MM-dd" parses as UTC midnight, which is the previous day
+    // west of Greenwich; read it as local midnight instead.
+    const date = new Date(
+      /^\d{4}-\d{2}-\d{2}$/.test(raw) ? `${raw}T00:00` : raw
+    );
+    return onChange?.(formatDate(date, pattern));
   }
 
   // Multi-valued fields are stored as one comma-separated string of ids.
@@ -262,22 +270,28 @@ export function TwinFieldFormItem({
   return renderByType();
 }
 
-// NOTE: formatDate currently handles only the ISO-like pattern "yyyy-MM-dd'T'HH:mm:ss" and otherwise falls back to date.toDateString().
+// Formats by the field's Java-style pattern: yyyy, MM, dd, HH, mm, ss and
+// 'quoted' literals ("yyyy-MM-dd", "yyyy-MM-dd'T'HH:mm:ss", …). Without a
+// pattern, falls back to date.toDateString().
 //
 // TODO: Evaluate replacing this with
 // Intl.DateTimeFormat or a lightweight library (date-fns, Day.js, Luxon)
 // to gain locale/time-zone support, better formatting options, and potentially smaller bundle size.
 function formatDate(date: Date, pattern?: string): string {
-  if (pattern === "yyyy-MM-dd'T'HH:mm:ss") {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
-    const hours = String(date.getHours()).padStart(2, "0");
-    const minutes = String(date.getMinutes()).padStart(2, "0");
-    const seconds = String(date.getSeconds()).padStart(2, "0");
+  if (!pattern || Number.isNaN(date.getTime())) return date.toDateString();
 
-    return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`;
-  }
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const tokens: Record<string, string> = {
+    yyyy: String(date.getFullYear()),
+    MM: pad(date.getMonth() + 1),
+    dd: pad(date.getDate()),
+    HH: pad(date.getHours()),
+    mm: pad(date.getMinutes()),
+    ss: pad(date.getSeconds()),
+  };
 
-  return date.toDateString();
+  return pattern.replace(
+    /'([^']*)'|yyyy|MM|dd|HH|mm|ss/g,
+    (match, literal?: string) => literal ?? tokens[match] ?? match
+  );
 }

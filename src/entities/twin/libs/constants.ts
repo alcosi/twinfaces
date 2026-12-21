@@ -39,10 +39,11 @@ export const TWIN_SELF_FIELD_KEYS = [
   "createdAt",
   "id",
   "twinClassId",
-  "aliases",
+  "mainAlias",
   "tags",
   "markers",
   "flavorDataListOptionId",
+  "sortOrder",
 ] as const;
 export const TWIN_SELF_FIELD_IDS = [
   "00000000-0000-0000-0011-000000000003",
@@ -60,6 +61,7 @@ export const TWIN_SELF_FIELD_IDS = [
   "00000000-0000-0000-0011-000000000015",
   "00000000-0000-0000-0011-000000000016",
   "00000000-0000-0000-0011-000000000017",
+  "00000000-0000-0000-0011-000000000018",
 ] as const;
 
 export const TWIN_SELF_FIELD_ID_TO_KEY_MAP: Record<
@@ -77,10 +79,11 @@ export const TWIN_SELF_FIELD_ID_TO_KEY_MAP: Record<
   "00000000-0000-0000-0011-000000000011": "createdAt",
   "00000000-0000-0000-0011-000000000012": "id",
   "00000000-0000-0000-0011-000000000013": "twinClassId",
-  "00000000-0000-0000-0011-000000000014": "aliases",
+  "00000000-0000-0000-0011-000000000014": "mainAlias",
   "00000000-0000-0000-0011-000000000015": "tags",
   "00000000-0000-0000-0011-000000000016": "markers",
   "00000000-0000-0000-0011-000000000017": "flavorDataListOptionId",
+  "00000000-0000-0000-0011-000000000018": "sortOrder",
 };
 export const TWIN_SELF_FIELD_KEY_TO_ID_MAP: Record<
   TwinSelfFieldKey,
@@ -100,6 +103,8 @@ export const STATIC_TWIN_FIELD_ID_TO_FILTERS_KEY_MAP: Partial<
   "00000000-0000-0000-0011-000000000007": "assignerUserIdList",
   "00000000-0000-0000-0011-000000000011": "createdAt",
   "00000000-0000-0000-0011-000000000017": "flavorDataListOptionIdList",
+  "00000000-0000-0000-0011-000000000014": "mainAliasList",
+  "00000000-0000-0000-0011-000000000005": "externalIdList",
 } as const;
 
 export const FieldDescriptorText = {

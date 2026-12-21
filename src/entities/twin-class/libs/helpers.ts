@@ -210,3 +210,22 @@ export function buildTwinClassCreateRq(
     ],
   };
 }
+
+/**
+ * The class icon for the current theme: `iconDark` in the dark theme,
+ * `iconLight` otherwise; falls back to the other one when a class has a
+ * single icon.
+ */
+export function getTwinClassThemeIcon(
+  twinClass: { iconLight?: string; iconDark?: string } | undefined,
+  theme: string | undefined
+): string | undefined {
+  if (!twinClass) return undefined;
+
+  const [preferred, fallback] =
+    theme === "dark"
+      ? [twinClass.iconDark, twinClass.iconLight]
+      : [twinClass.iconLight, twinClass.iconDark];
+
+  return preferred || fallback || undefined;
+}

@@ -19,6 +19,7 @@ import {
   Orbit,
   Paperclip,
   Play,
+  Server,
   Shapes,
   Shield,
   Sparkles,
@@ -376,6 +377,16 @@ export const SIDEBAR_GROUPS: Record<GroupKeys, Group> = {
         title: "Trigger tasks",
         url: `/${PlatformArea.core}/trigger-tasks`,
         icon: Sparkles,
+      },
+    ],
+  },
+  system: {
+    title: "System",
+    items: [
+      {
+        title: "System info",
+        url: `/${PlatformArea.core}/system`,
+        icon: Server,
       },
     ],
   },

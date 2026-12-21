@@ -2,17 +2,19 @@
 
 import { useRouter } from "next/navigation";
 
-import { FaceTC001ViewRs as FaceTC, FaceWT001 } from "@/entities/face";
+import { FaceWT001 } from "@/entities/face";
 import { TwinClassField } from "@/entities/twin-class-field";
 import { Twin_DETAILED } from "@/entities/twin/server";
 import { PlatformArea } from "@/shared/config";
 
 import { TwinsTable, TwinsTableGroupField } from "../../../../tables";
+import type { WT001CreateFormModel } from "./create-form/model";
+import { useWT001CreateSheet } from "./create-form/use-create-sheet";
 import { WT001Filter, useWT001Filters } from "./use-wt001-filters";
 
 const NO_FILTERS: WT001Filter[] = [];
 
-type WT001ClientProps<T extends FaceTC = FaceTC> = {
+type WT001ClientProps = {
   title?: string;
   /** Deprecated by the backend; only a fallback for the column fields. */
   baseTwinClassId?: string;
@@ -23,14 +25,15 @@ type WT001ClientProps<T extends FaceTC = FaceTC> = {
   /** Absent when the face configures none — every supported field is offered. */
   groupFields?: TwinsTableGroupField[];
   defaultGroupFieldIds: string[];
-  showCreateButton?: boolean;
+  defaultViewMode?: FaceWT001["defaultViewMode"];
+  /** Create forms of the table; none — no create UI. */
+  createForms: WT001CreateFormModel[];
   isAdmin: boolean;
-  modalCreateData?: T;
   searchId?: string;
   searchParams?: Record<string, string>;
 };
 
-export function WT001Client<T extends FaceTC = FaceTC>({
+export function WT001Client({
   title,
   baseTwinClassId,
   twinClassFields,
@@ -38,17 +41,18 @@ export function WT001Client<T extends FaceTC = FaceTC>({
   filters,
   groupFields,
   defaultGroupFieldIds,
-  showCreateButton,
+  defaultViewMode,
+  createForms,
   isAdmin,
-  modalCreateData,
   searchId,
   searchParams,
-}: WT001ClientProps<T>) {
+}: WT001ClientProps) {
   const router = useRouter();
   const filterPanel = useWT001Filters({
     filters: filters ?? NO_FILTERS,
     searchParams,
   });
+  const createSheet = useWT001CreateSheet(createForms);
 
   function handleRowClick(row: Twin_DETAILED) {
     router.push(`/${PlatformArea.browse}/${row.id}`);
@@ -63,9 +67,10 @@ export function WT001Client<T extends FaceTC = FaceTC>({
       filterPanel={filters ? filterPanel : undefined}
       groupFields={groupFields}
       defaultGroupFieldIds={defaultGroupFieldIds}
-      showCreateButton={showCreateButton}
+      defaultViewMode={defaultViewMode}
+      createSheet={createSheet}
+      showCreateButton={Boolean(createSheet)}
       resourceNavigationEnabled={isAdmin}
-      modalCreateData={modalCreateData}
       searchId={searchId}
       searchParams={searchParams}
       onRowClick={handleRowClick}

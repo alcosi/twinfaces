@@ -2,7 +2,7 @@ import { cache } from "react";
 
 import { getAuthHeaders } from "@/entities/face";
 
-import { READABLE_TWIN_ALIAS_MODE, isTwinIdRef } from "../../libs/url";
+import { isTwinIdRef } from "../../libs/url";
 import { fetchTwinByAlias, fetchTwinById } from "./api-service";
 import { TwinViewQuery, Twin_DETAILED } from "./types";
 
@@ -11,7 +11,6 @@ const TWIN_PAGE_QUERY = {
   showTwin2TwinClassMode: "DETAILED",
   showTwinClassPage2FaceMode: "DETAILED",
   showTwin2FaceMode: "DETAILED",
-  showTwinAliasMode: READABLE_TWIN_ALIAS_MODE,
 } as const satisfies TwinViewQuery;
 
 /**

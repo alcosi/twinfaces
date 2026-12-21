@@ -20,7 +20,6 @@ function buildTwinUrl(id: string) {
   q.set("showTwin2StatusMode", "DETAILED");
   q.set("showTwinMarker2DataListOptionMode", "DETAILED");
   q.set("showTwinByHeadMode", "YELLOW");
-  q.set("showTwinAliasMode", "C");
   q.set("showTwinTag2DataListOptionMode", "DETAILED");
   q.set("showTwin2TransitionMode", "DETAILED");
   q.set("showTwinFieldCollectionMode", "SHOW");
