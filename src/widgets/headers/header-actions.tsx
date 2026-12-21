@@ -1,15 +1,13 @@
 "use client";
 
-import { DropCacheButton } from "@/features/ui/drop-cache-button";
 import { ThemeToggle } from "@/features/ui/theme-toggle";
 
 import { UserMenu } from "./user-menu";
 
-/** Right side of the page header: cache drop (if permitted), theme, user. */
+/** Right side of the page header: theme, user. */
 export function HeaderActions() {
   return (
     <div className="flex shrink-0 items-center gap-4">
-      <DropCacheButton />
       <ThemeToggle />
       <UserMenu />
     </div>

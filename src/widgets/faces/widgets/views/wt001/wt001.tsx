@@ -43,7 +43,7 @@ export async function WT001({ widget, twinId }: WidgetFaceProps) {
       columns,
       filters,
       groupings,
-      showCreateButton,
+      createForms,
       modalFaceId,
       searchId,
       searchParams,
@@ -114,7 +114,7 @@ export async function WT001({ widget, twinId }: WidgetFaceProps) {
         .filter((grouping) => grouping.byDefault)
         .flatMap((grouping) => toGroupField(grouping, fieldMap))
         .map((grouping) => grouping.twinClassFieldId)}
-      showCreateButton={showCreateButton}
+      showCreateButton={Boolean(createForms?.length)}
       isAdmin={isAdmin}
       modalCreateData={modalCreateData}
       searchId={searchId}

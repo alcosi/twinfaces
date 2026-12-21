@@ -1,4 +1,6 @@
-import { isPopulatedString, slugify } from "@/shared/libs";
+import { buildTwinUrl } from "@/entities/twin/libs/url";
+import type { components } from "@/shared/api/generated/schema";
+import { isPopulatedString } from "@/shared/libs";
 
 import { FaceNB001, FaceNB001MenuItem } from "../api/types";
 
@@ -71,16 +73,38 @@ export function findMenuItemAncestorIds(
   return [];
 }
 
+type TwinMap = NonNullable<
+  components["schemas"]["RelatedObjectsV1"]["twinMap"]
+>;
+
 /**
- * Menu item addressed by `key` — raw or in the legacy `/workspace/{slug}` form —
- * nested items included.
+ * Navigation and routing: a menu item or crumb opens its `targetTwinId`, and
+ * the URL is built from that twin's `mainAlias` — its DTO rides
+ * `relatedObjects.twinMap`. A twin missing from the map is opened by id.
  */
-export function findMenuItemByKey(
-  items: FaceNB001MenuItem[] | undefined,
-  key: string
-): FaceNB001MenuItem | undefined {
-  return findMenuItem(
-    items,
-    (item) => item.key === key || slugify(item.key) === key
-  );
+export function attachNavbarTargetUrls(
+  navbar: FaceNB001,
+  twinMap: TwinMap | undefined
+): FaceNB001 {
+  const urlOf = (twinId: string | undefined) => {
+    if (!isPopulatedString(twinId)) return undefined;
+
+    return buildTwinUrl({ id: twinId, ...twinMap?.[twinId] });
+  };
+  const withUrls = (items: FaceNB001MenuItem[]): FaceNB001MenuItem[] =>
+    items.map((item) => ({
+      ...item,
+      targetUrl: urlOf(item.targetTwinId),
+      children: item.children && withUrls(item.children),
+    }));
+
+  return {
+    ...navbar,
+    userAreaMenuItems:
+      navbar.userAreaMenuItems && withUrls(navbar.userAreaMenuItems),
+    breadcrumbs: navbar.breadcrumbs?.map((crumb) => ({
+      ...crumb,
+      targetUrl: urlOf(crumb.targetTwinId),
+    })),
+  };
 }

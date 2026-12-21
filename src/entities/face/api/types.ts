@@ -16,16 +16,24 @@ export type FaceNB001 = Redefine<
   components["schemas"]["FaceNB001v1"],
   {
     userAreaMenuItems?: FaceNB001MenuItem[];
+    breadcrumbs?: FaceNB001BreadcrumbsItem[];
   }
 >;
+/**
+ * `targetUrl` is not sent by the backend: the FE builds it from the target
+ * twin's `mainAlias` (`relatedObjects.twinMap`) when the navbar is loaded.
+ */
+type WithTargetUrl = { targetUrl?: string };
+
 export type FaceNB001BreadcrumbsItem =
-  components["schemas"]["FaceNB001BreadcrumbsItemV1"];
+  components["schemas"]["FaceNB001BreadcrumbsItemV1"] & WithTargetUrl;
 export type FaceNB001MenuItem = Redefine<
   components["schemas"]["FaceNB001MenuItemV1"],
   {
     children?: FaceNB001MenuItem[];
   }
->;
+> &
+  WithTargetUrl;
 
 export type FacePG001 = components["schemas"]["FacePG001v1"];
 export type FacePG001Widget = components["schemas"]["FacePG001WidgetV1"];

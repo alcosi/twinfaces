@@ -7,16 +7,11 @@ import { REGEX_PATTERNS, isPopulatedString } from "@/shared/libs";
  */
 export const TWIN_CLASS_PAGE_ID = "00000000-0000-0000-0001-000000000005";
 
-/**
- * The alias type the FE treats as the readable one; twin requests ask for it
- * via `showTwinAliasMode`, so `aliases[]` holds aliases of this type only.
- */
-export const READABLE_TWIN_ALIAS_MODE = "B" as const;
-
 type TwinUrlSource = {
   id?: string;
   twinClassId?: string;
-  aliases?: string[];
+  /** Alias the backend builds URLs from; sent in every twin DTO, SHORT too. */
+  mainAlias?: string;
 };
 
 /** `/browse/{x}` and `/core/twins/{x}` address a twin by id when `x` is a UUID, otherwise by alias. */
@@ -29,9 +24,9 @@ export function isPageTwin(twin: Pick<TwinUrlSource, "twinClassId">): boolean {
 }
 
 export function getReadableTwinAlias(
-  twin: Pick<TwinUrlSource, "aliases">
+  twin: Pick<TwinUrlSource, "mainAlias">
 ): string | undefined {
-  return twin.aliases?.find(isPopulatedString);
+  return isPopulatedString(twin.mainAlias) ? twin.mainAlias : undefined;
 }
 
 /** User-area URL of a twin known only by id. */

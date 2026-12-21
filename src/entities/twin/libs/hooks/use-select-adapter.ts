@@ -7,7 +7,6 @@ import {
 import {
   SelectAdapter,
   createFixedSelectAdapter,
-  isPopulatedArray,
   isPopulatedString,
   isUndefined,
   shortenUUID,
@@ -52,11 +51,11 @@ export function useTwinSelectAdapter(): SelectAdapter<Twin_DETAILED> {
     return response.data as Twin_DETAILED[];
   }
 
-  function renderItem({ aliases, name, id }: Twin_DETAILED) {
+  function renderItem({ mainAlias, name, id }: Twin_DETAILED) {
     const twinName = isPopulatedString(name) ? name : shortenUUID(id);
 
-    if (isPopulatedArray(aliases)) {
-      return `${aliases?.slice(-1)} : ${twinName}`;
+    if (isPopulatedString(mainAlias)) {
+      return `${mainAlias} : ${twinName}`;
     }
 
     return twinName;
@@ -143,9 +142,9 @@ export function useValidTwinsForLinkSelectAdapter({
     return data;
   }
 
-  function renderItem({ aliases, name, id }: Twin_DETAILED) {
+  function renderItem({ mainAlias, name, id }: Twin_DETAILED) {
     const twinName = name ?? id;
-    return aliases?.length ? `${aliases[0]} : ${twinName}` : twinName;
+    return mainAlias ? `${mainAlias} : ${twinName}` : twinName;
   }
 
   return {

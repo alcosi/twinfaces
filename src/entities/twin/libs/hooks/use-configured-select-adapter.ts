@@ -4,7 +4,6 @@ import { Twin_DETAILED } from "@/entities/twin/server";
 import {
   SelectAdapter,
   createConfiguredSelectAdapter,
-  isPopulatedArray,
   isPopulatedString,
   shortenUUID,
   wrapWithPercent,
@@ -49,10 +48,10 @@ export function useTwinConfiguredSelectAdapterFactory(): (args: {
           ).data,
         getById: async (id) => (await fetchTwinById(id)) as Twin_DETAILED,
         getItemKey: (twin) => twin.id,
-        renderItem: ({ aliases, name, id }) => {
+        renderItem: ({ mainAlias, name, id }) => {
           const twinName = isPopulatedString(name) ? name : shortenUUID(id);
-          return isPopulatedArray(aliases)
-            ? `${aliases.slice(-1)} : ${twinName}`
+          return isPopulatedString(mainAlias)
+            ? `${mainAlias} : ${twinName}`
             : twinName;
         },
       });

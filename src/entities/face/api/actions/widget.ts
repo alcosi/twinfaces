@@ -83,6 +83,9 @@ export async function fetchWT001Face(
       // configured search may return twins of several classes.
       showFaceWT001Column2TwinClassFieldMode: "DETAILED",
       showFaceWT001Filter2TwinClassFieldMode: "DETAILED",
+      // Create forms replaced the `showCreateButton` flag: a table offers
+      // creation when it has at least one.
+      showFaceWT001CreateFormCollectionMode: "SHOW",
       showFaceWT001Grouping2TwinClassFieldMode: "DETAILED",
     },
   });

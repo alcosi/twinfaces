@@ -240,7 +240,7 @@ export function TwinsTable({
     },
     [TWIN_SELF_FIELD_KEY_TO_ID_MAP.aliases]: {
       id: TWIN_SELF_FIELD_KEY_TO_ID_MAP.aliases,
-      accessorKey: "aliases",
+      accessorKey: "mainAlias",
       header: "Alias",
     },
     [TWIN_SELF_FIELD_KEY_TO_ID_MAP.name]: {
