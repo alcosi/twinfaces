@@ -11,7 +11,7 @@ import { TwinClassResourceLink } from "@/features/twin-class/ui";
 import { TwinClassStatusResourceLink } from "@/features/twin-status/ui";
 import { TwinResourceLink } from "@/features/twin/ui";
 import { UserResourceLink } from "@/features/user/ui";
-import { formatIntlDate } from "@/shared/libs";
+import { NULLIFY_UUID_VALUE, formatIntlDate } from "@/shared/libs";
 
 import {
   CountGroupField,
@@ -216,7 +216,11 @@ function narrowByClassField(
       case "user":
         return { type: "TwinFieldSearchUserV1", idList: [value] };
       case "link":
-        return { type: "TwinFieldSearchIdV1", idList: [value] };
+        // Not set: the nullify marker asks for twins without a linked twin.
+        return {
+          type: "TwinFieldSearchIdV1",
+          idList: [value ?? NULLIFY_UUID_VALUE],
+        };
       case "text":
         return { type: "TwinFieldSearchTextV1", valueLikeAnyOfList: [value] };
     }
@@ -245,8 +249,9 @@ function narrowByClassField(
         },
       } as TwinFilters;
     },
-    // Only the date search can ask for an empty value.
-    supportsNoValue: kind === "date",
+    // Only the date (`empty`) and link (nullify marker in `idList`) searches
+    // can ask for an empty value.
+    supportsNoValue: kind === "date" || kind === "link",
   };
 }
 
