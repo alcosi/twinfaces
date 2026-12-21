@@ -4,8 +4,8 @@ import { useRouter } from "next/navigation";
 
 import { FaceWT001 } from "@/entities/face";
 import { TwinClassField } from "@/entities/twin-class-field";
+import { buildTwinUrl } from "@/entities/twin/libs/url";
 import { Twin_DETAILED } from "@/entities/twin/server";
-import { PlatformArea } from "@/shared/config";
 
 import { TwinsTable, TwinsTableGroupField } from "../../../../tables";
 import type { WT001CreateFormModel } from "./create-form/model";
@@ -54,8 +54,11 @@ export function WT001Client({
   });
   const createSheet = useWT001CreateSheet(createForms);
 
+  // Straight to the canonical URL (alias), as the menu does: through
+  // `/browse/{id}` the address bar showed the id first and was then swapped.
   function handleRowClick(row: Twin_DETAILED) {
-    router.push(`/${PlatformArea.browse}/${row.id}`);
+    const url = buildTwinUrl(row);
+    if (url) router.push(url);
   }
 
   return (
@@ -74,7 +77,7 @@ export function WT001Client({
       searchId={searchId}
       searchParams={searchParams}
       onRowClick={handleRowClick}
-      getRowHref={(row) => `/${PlatformArea.browse}/${row.id}`}
+      getRowHref={(row) => buildTwinUrl(row)}
     />
   );
 }
