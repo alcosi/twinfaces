@@ -4,6 +4,7 @@ import { useTheme } from "next-themes";
 import { usePathname } from "next/navigation";
 
 import { getTwinClassThemeIcon } from "@/entities/twin-class";
+import { buildTwinUrl } from "@/entities/twin/libs/url";
 import { Twin } from "@/entities/twin/server";
 import { PlatformArea } from "@/shared/config";
 import { isPopulatedString, shortenUUID } from "@/shared/libs";
@@ -33,7 +34,8 @@ export function TwinResourceLink({ data, disabled, withTooltip }: Props) {
   const isAdminArea = pathname?.startsWith(`/${PlatformArea.core}`);
   const link = isAdminArea
     ? `/${PlatformArea.core}/twins/${data.id}`
-    : `/${PlatformArea.browse}/${data.id}`;
+    : // The canonical URL (alias), not `/browse/{id}` swapped on arrival.
+      (buildTwinUrl(data) ?? `/${PlatformArea.browse}/${data.id}`);
   // The twin class icon when the class is loaded with the twin and has one.
   const classIcon = getTwinClassThemeIcon(data.twinClass, resolvedTheme);
 
