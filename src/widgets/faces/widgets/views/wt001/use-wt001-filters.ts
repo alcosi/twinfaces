@@ -163,6 +163,11 @@ export function useWT001Filters({
             info: { type: AutoFormValueType.tag, label },
             apply: setExact("externalIdList"),
           };
+        case "mainAlias":
+          return {
+            info: { type: AutoFormValueType.tag, label },
+            apply: setLike("mainAliasList"),
+          };
         case "createdAt":
           return {
             info: { type: AutoFormValueType.dateRange, label },

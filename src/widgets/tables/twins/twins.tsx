@@ -77,7 +77,11 @@ import {
 const STATIC_FIELD_TITLES: Record<string, string> = {
   [TWIN_SELF_FIELD_KEY_TO_ID_MAP.id]: "ID",
   [TWIN_SELF_FIELD_KEY_TO_ID_MAP.twinClassId]: "Twin class",
-  [TWIN_SELF_FIELD_KEY_TO_ID_MAP.aliases]: "Alias",
+  [TWIN_SELF_FIELD_KEY_TO_ID_MAP.mainAlias]: "Alias",
+  [TWIN_SELF_FIELD_KEY_TO_ID_MAP.externalId]: "External ID",
+  [TWIN_SELF_FIELD_KEY_TO_ID_MAP.ownerUserId]: "Owner",
+  [TWIN_SELF_FIELD_KEY_TO_ID_MAP.flavorDataListOptionId]: "Flavor",
+  [TWIN_SELF_FIELD_KEY_TO_ID_MAP.sortOrder]: "Sort order",
   [TWIN_SELF_FIELD_KEY_TO_ID_MAP.name]: "Name",
   [TWIN_SELF_FIELD_KEY_TO_ID_MAP.statusId]: "Status",
   [TWIN_SELF_FIELD_KEY_TO_ID_MAP.description]: "Description",
@@ -99,6 +103,15 @@ const SORTABLE_STATIC_FIELD_IDS = new Set<string>([
   TWIN_SELF_FIELD_KEY_TO_ID_MAP.authorUserId,
   TWIN_SELF_FIELD_KEY_TO_ID_MAP.assignerUserId,
   TWIN_SELF_FIELD_KEY_TO_ID_MAP.createdAt,
+  TWIN_SELF_FIELD_KEY_TO_ID_MAP.mainAlias,
+  TWIN_SELF_FIELD_KEY_TO_ID_MAP.sortOrder,
+]);
+
+// Static columns added for the base fields that tables without a configured
+// column list keep out of the default view (still available in the manager).
+const HIDDEN_BY_DEFAULT_STATIC_FIELD_IDS = new Set<string>([
+  TWIN_SELF_FIELD_KEY_TO_ID_MAP.externalId,
+  TWIN_SELF_FIELD_KEY_TO_ID_MAP.sortOrder,
 ]);
 
 /**
@@ -238,10 +251,26 @@ export function TwinsTable({
           </div>
         ),
     },
-    [TWIN_SELF_FIELD_KEY_TO_ID_MAP.aliases]: {
-      id: TWIN_SELF_FIELD_KEY_TO_ID_MAP.aliases,
+    [TWIN_SELF_FIELD_KEY_TO_ID_MAP.mainAlias]: {
+      id: TWIN_SELF_FIELD_KEY_TO_ID_MAP.mainAlias,
       accessorKey: "mainAlias",
-      header: "Alias",
+      header: renderTwinHeader(
+        TWIN_SELF_FIELD_KEY_TO_ID_MAP.mainAlias,
+        "Alias"
+      ),
+    },
+    [TWIN_SELF_FIELD_KEY_TO_ID_MAP.externalId]: {
+      id: TWIN_SELF_FIELD_KEY_TO_ID_MAP.externalId,
+      accessorKey: "externalId",
+      header: "External ID",
+    },
+    [TWIN_SELF_FIELD_KEY_TO_ID_MAP.sortOrder]: {
+      id: TWIN_SELF_FIELD_KEY_TO_ID_MAP.sortOrder,
+      accessorKey: "sortOrder",
+      header: renderTwinHeader(
+        TWIN_SELF_FIELD_KEY_TO_ID_MAP.sortOrder,
+        "Sort order"
+      ),
     },
     [TWIN_SELF_FIELD_KEY_TO_ID_MAP.name]: {
       id: TWIN_SELF_FIELD_KEY_TO_ID_MAP.name,
@@ -481,7 +510,9 @@ export function TwinsTable({
         }
         return acc;
       }, [])
-    : Object.values(staticColDefs);
+    : Object.values(staticColDefs).filter(
+        (col) => !HIDDEN_BY_DEFAULT_STATIC_FIELD_IDS.has(col.id ?? "")
+      );
 
   useEffect(() => {
     if (!isPopulatedArray(enabledColumns)) return;

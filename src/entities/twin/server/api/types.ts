@@ -88,7 +88,9 @@ export type TwinFilterKeys =
   | "assignerUserIdList"
   | "fields"
   | "createdAt"
-  | "flavorDataListOptionIdList";
+  | "flavorDataListOptionIdList"
+  | "mainAliasList"
+  | "externalIdList";
 
 export type TwinFilters = Partial<
   Pick<components["schemas"]["TwinSearchRqV1"], TwinFilterKeys>

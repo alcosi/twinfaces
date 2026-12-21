@@ -63,7 +63,7 @@ export function createTwinApi(settings: ApiSettings) {
           ? [
               {
                 twinClassFieldId: sort.field,
-                direction: sort.direction ?? "ASC",
+                sortDirection: sort.direction ?? "ASC",
               },
             ]
           : undefined,

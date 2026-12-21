@@ -123,6 +123,18 @@ export function useTwinFilters({
         label:
           columnById[TWIN_SELF_FIELD_KEY_TO_ID_MAP["name"]]?.label ?? "Name",
       },
+      mainAliasList: {
+        type: AutoFormValueType.tag,
+        label:
+          columnById[TWIN_SELF_FIELD_KEY_TO_ID_MAP["mainAlias"]]?.label ??
+          "Alias",
+      },
+      externalIdList: {
+        type: AutoFormValueType.tag,
+        label:
+          columnById[TWIN_SELF_FIELD_KEY_TO_ID_MAP["externalId"]]?.label ??
+          "External ID",
+      },
       descriptionLikeList: {
         type: AutoFormValueType.string,
         label:
@@ -256,6 +268,11 @@ export function useTwinFilters({
         "description"
       ).map(wrapWithPercent),
       headTwinIdList: toArrayOfString(toArray(filters.headTwinIdList), "id"),
+      // LIKE with `%` on the backend: match a part of the alias.
+      mainAliasList: toArrayOfString(toArray(filters.mainAliasList)).map(
+        wrapWithPercent
+      ),
+      externalIdList: toArrayOfString(toArray(filters.externalIdList)),
       flavorDataListOptionIdList: toArrayOfString(
         toArray(filters.flavorDataListOptionIdList),
         "id"
