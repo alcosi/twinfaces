@@ -8,6 +8,7 @@ import { buildTwinUrl } from "@/entities/twin/libs/url";
 import { Twin_DETAILED } from "@/entities/twin/server";
 
 import { TwinsTable, TwinsTableGroupField } from "../../../../tables";
+import { WT001SearchParamsContext } from "./create-form/create-form-fields";
 import type { WT001CreateFormModel } from "./create-form/model";
 import { useWT001CreateSheet } from "./create-form/use-create-sheet";
 import { WT001Filter, useWT001Filters } from "./use-wt001-filters";
@@ -62,22 +63,25 @@ export function WT001Client({
   }
 
   return (
-    <TwinsTable
-      title={title}
-      baseTwinClassId={baseTwinClassId}
-      twinClassFields={twinClassFields}
-      enabledColumns={enabledColumns}
-      filterPanel={filters ? filterPanel : undefined}
-      groupFields={groupFields}
-      defaultGroupFieldIds={defaultGroupFieldIds}
-      defaultViewMode={defaultViewMode}
-      createSheet={createSheet}
-      showCreateButton={Boolean(createSheet)}
-      resourceNavigationEnabled={isAdmin}
-      searchId={searchId}
-      searchParams={searchParams}
-      onRowClick={handleRowClick}
-      getRowHref={(row) => buildTwinUrl(row)}
-    />
+    // The pickers of the create forms run the table's configured searches too.
+    <WT001SearchParamsContext.Provider value={searchParams}>
+      <TwinsTable
+        title={title}
+        baseTwinClassId={baseTwinClassId}
+        twinClassFields={twinClassFields}
+        enabledColumns={enabledColumns}
+        filterPanel={filters ? filterPanel : undefined}
+        groupFields={groupFields}
+        defaultGroupFieldIds={defaultGroupFieldIds}
+        defaultViewMode={defaultViewMode}
+        createSheet={createSheet}
+        showCreateButton={Boolean(createSheet)}
+        resourceNavigationEnabled={isAdmin}
+        searchId={searchId}
+        searchParams={searchParams}
+        onRowClick={handleRowClick}
+        getRowHref={(row) => buildTwinUrl(row)}
+      />
+    </WT001SearchParamsContext.Provider>
   );
 }

@@ -17707,14 +17707,14 @@ export interface components {
             type: "TwinFieldSearchIdV1";
         };
         TwinFieldSearchListV1: Omit<components["schemas"]["TwinFieldSearchDTOv1"], "type"> & {
-            /** @description Include options with given ids. AND join */
-            optionsAllOfList?: string[];
-            /** @description Include options with given ids. OR join */
+            /** @description Include options with given ids. OR join. The NULLIFY_MARKER uuid (ffffffff-ffff-ffff-ffff-ffffffffffff) means "the field has no value at all" (the "not set" group); it must be passed alone, and not together with option ids in another include list — such combinations are rejected */
             optionsAnyOfList?: string[];
-            /** @description Exclude options with given ids. AND join */
-            optionsNoAllOfList?: string[];
-            /** @description Exclude options with given ids. OR join */
+            /** @description Include options with given ids. AND join. The NULLIFY_MARKER uuid means "the field has no value at all" here as well, with the same restrictions as in optionsAnyOfList */
+            optionsAllOfList?: string[];
+            /** @description Exclude options with given ids. OR join. The NULLIFY_MARKER uuid means "the field has at least one value"; it must be passed alone, and not together with the marker in an include list */
             optionsNoAnyOfList?: string[];
+            /** @description Exclude options with given ids. AND join. The NULLIFY_MARKER uuid means "the field has at least one value" here as well, with the same restrictions as in optionsNoAnyOfList */
+            optionsNoAllOfList?: string[];
         } & {
             /**
              * @description discriminator enum property added by openapi-typescript
@@ -17786,9 +17786,9 @@ export interface components {
             type: "TwinFieldSearchTwinClassListV1";
         };
         TwinFieldSearchUserV1: Omit<components["schemas"]["TwinFieldSearchDTOv1"], "type"> & {
-            /** @description User id list */
+            /** @description User id list. The NULLIFY_MARKER uuid (ffffffff-ffff-ffff-ffff-ffffffffffff) means "the field has no value at all" (the "not set" group); it must be passed alone — combining it with other user ids is rejected */
             idList?: string[];
-            /** @description User id exclude list */
+            /** @description User id exclude list. The NULLIFY_MARKER uuid means "the field has at least one user"; it must be passed alone, and not together with the marker in idList — both markers at once are rejected */
             idExcludeList?: string[];
         } & {
             /**
@@ -17993,7 +17993,7 @@ export interface components {
              * @description Sort field. Default: name
              * @enum {string}
              */
-            sortField: "name" | "email" | "status";
+            sortField: "createdAt" | "name" | "email" | "status";
         };
         UserSearchRsV1: {
             /**
@@ -29878,7 +29878,7 @@ export interface components {
              * @description Sort field. Default: createdAt
              * @enum {string}
              */
-            sortField: "createdAt" | "option" | "externalId" | "optionName" | "dataListKey" | "dataListName" | "status";
+            sortField: "createdAt" | "option" | "externalId" | "order" | "optionName" | "dataListKey" | "dataListName" | "status";
         };
         DataListOptionSearchRqV2: {
             /** @description search params */
@@ -29887,7 +29887,7 @@ export interface components {
              * @description Sort field. Default: createdAt
              * @enum {string}
              */
-            sortField?: "createdAt" | "option" | "externalId" | "optionName" | "dataListKey" | "dataListName" | "status";
+            sortField?: "createdAt" | "option" | "externalId" | "order" | "optionName" | "dataListKey" | "dataListName" | "status";
             /**
              * @description Sort direction: ASC or DESC. Default: ASC
              * @enum {string}
@@ -33503,13 +33503,30 @@ export interface components {
              * @enum {string}
              */
             mode?: "HIDDEN" | "EDITABLE" | "TRANSIENT" | "IMMUTABLE";
-            /** @description chain create form bound to this field (the "+ create" affordance on the field): the twin created through the chain form is sent as the value of exactly this field, so no client-side matching of a form to a field is needed (e.g. creating a task, the needed project is missing - create the project through the chain form, then create the task). A full form config (fields with presets and effective modes, headTwinId); a chain, not a tree: a field of the chain form can carry a chainCreateForm of its own. A chain form whose variant rule is not valid for the twin is not sent. The binding is only correct when the twin class field points to a twin (works by a link) of the chain form's twin class. Null when the field has no chain form bound or the bound form's variant rule is not valid for the twin */
+            /**
+             * Format: uuid
+             * @description pre-configured search id, narrowing the dropdown options of the field (abstract reference: twin_search / user_search / data_list_option_search - resolved by the field type; null for scalar fields and for fields the user fills freely). No server-side integrity check is possible: if the referenced search was deleted or its type does not match the field, the client MUST degrade gracefully (fall back to an unrestricted search), not fail
+             */
+            searchId?: string;
+            /** @description chain create form bound to this field (the "+ create" affordance on the field): the twin created through the chain form is sent as the value of exactly this field, so no client-side matching of a form to a field is needed (e.g. creating a task, the needed project is missing - create the project through the chain form, then create the task). A full form config (fields with presets and effective modes); a chain, not a tree: a field of the chain form can carry a chainCreateForm of its own. A chain form whose variant rule is not valid for the twin is not sent. The binding is only correct when the twin class field points to a twin (works by a link) of the chain form's twin class. Null when the field has no chain form bound or the bound form's variant rule is not valid for the twin. A binding to the base_head field row creates the head itself ("+ create" for the head) - the created twin is then sent as headTwinId of the create call */
             chainCreateForm?: components["schemas"]["FaceWT001CreateFormV1"];
+            /** @description chain filter form bound to this field (the filter panel narrowing the dropdown options of the field - a field the user picks a twin for, e.g. choosing the project in a create task form, the panel offers the project class fields to filter the options by). A full filter form config (fields of the linked twin class, each with its own chainFilterForm). The same filter form can narrow several fields and be a top-level filterForms panel of the widget at the same time. Null when the field has no filter form bound or the bound form's variant rule is not valid for the twin */
+            chainFilterForm?: components["schemas"]["FaceWT001FilterFormV1"];
             /**
              * Format: uuid
              * @description parent create form config id (mapped only in MANAGED face mode)
              */
             faceWT001CreateFormId?: string;
+            /**
+             * Format: uuid
+             * @description the create form this field opens (the "+ create" affordance; the binding is stored on the field). Null => the field opens no form (raw config for the admin area, mapped only in MANAGED face mode)
+             */
+            chainFaceWT001CreateFormId?: string;
+            /**
+             * Format: uuid
+             * @description the filter form this field is bound to (the filter panel narrowing the dropdown options of the field; the binding is stored on the field). Null => no filter form bound (raw config for the admin area, mapped only in MANAGED face mode)
+             */
+            chainFaceWT001FilterFormId?: string;
             /**
              * Format: uuid
              * @description twin pointer validator rule id, selecting this field among variants (mapped only in MANAGED face mode)
@@ -33524,6 +33541,11 @@ export interface components {
             fieldInitializerParams?: {
                 [key: string]: string;
             };
+            /**
+             * Format: uuid
+             * @description twin pointer the field initializer's root twin is resolved from (against the twin of the request): the RootTwin initializer returns it as the preset value. The base_head field row of a create form is built this way - the resolved twin is the head of the created twin. Null when the initializer needs no root twin (raw config for the admin area, mapped only in MANAGED face mode)
+             */
+            fieldInitializerRootTwinPointerId?: string;
         };
         FaceWT001CreateFormV1: {
             /**
@@ -33543,33 +33565,20 @@ export interface components {
              * @description twin class of the created twin (classId of the create call)
              */
             twinClassId?: string;
-            /**
-             * Format: uuid
-             * @description twin to send as headTwinId on create: the twin of the form head pointer. Null when the form has no head pointer, the pointer resolves to no twin or the twin class requires no head. In grouped mode the client sends the group twin instead
-             */
-            headTwinId?: string;
-            /** @description fields of the create form: the variants valid for the twin, sorted by order. Sent regardless of the rights of the current user on the fields — see mode of a field. A field bound to a chain create form carries it as its chainCreateForm, except when the bound form's variant rule is not valid for the twin (then chainCreateForm is null) */
+            /** @description fields of the create form: the variants valid for the twin, sorted by order. Sent regardless of the rights of the current user on the fields — see mode of a field. The head of the created twin travels as the field row on the system field base_head (twinClassFieldId = 00000000-0000-0000-0011-000000000009) — a configured row with the RootTwin initializer and the row's root twin pointer: its presetValue is the head twin to send as headTwinId on create (in grouped mode the client sends the group twin instead); the row's mode / searchId / chainCreateForm are the regular field row config. A field bound to a chain create form carries it as its chainCreateForm, except when the bound form's variant rule is not valid for the twin (then chainCreateForm is null) */
             fields?: components["schemas"]["FaceWT001CreateFormFieldV1"][];
             /**
              * Format: uuid
              * @description parent widget config id (mapped only in MANAGED face mode)
              */
             faceWT001Id?: string;
-            /**
-             * Format: uuid
-             * @description the create form field this form is the chain create form of (the "+ create" affordance of the field; the binding is stored on the form). Null => a top-level create form of the widget (mapped only in MANAGED face mode)
-             */
-            chainFaceWT001CreateFormFieldId?: string;
+            /** @description true => the form is listed among the top-level createForms of the widget (a root); false => the form is reached only as the chainCreateForm of a field. Independent of the chain bindings: a root can be the chain form of several fields at the same time (raw config for the admin area, mapped only in MANAGED face mode) */
+            root?: boolean;
             /**
              * Format: uuid
              * @description twin pointer validator rule id, selecting this form among variants (mapped only in MANAGED face mode)
              */
             twinPointerValidatorRuleId?: string;
-            /**
-             * Format: uuid
-             * @description twin pointer id the head twin is taken from (mapped only in MANAGED face mode)
-             */
-            headTwinPointerId?: string;
         };
         FaceWT001FilterFormFieldV1: {
             /**
@@ -33603,6 +33612,11 @@ export interface components {
             faceWT001FilterFormId?: string;
             /**
              * Format: uuid
+             * @description the filter form this field is bound to (the panel narrowing the dropdown of the field; the binding is stored on the field). Null => no chain form bound (raw config for the admin area, mapped only in MANAGED face mode)
+             */
+            chainFaceWT001FilterFormId?: string;
+            /**
+             * Format: uuid
              * @description twin pointer validator rule id, selecting this filter among variants (mapped only in MANAGED face mode)
              */
             twinPointerValidatorRuleId?: string;
@@ -33627,11 +33641,8 @@ export interface components {
              * @description parent widget config id (mapped only in MANAGED face mode)
              */
             faceWT001Id?: string;
-            /**
-             * Format: uuid
-             * @description the filter form field this form is the chain filter form of (the advanced-filter affordance of a link field; the binding is stored on the form). Null => a top-level filter form of the widget (mapped only in MANAGED face mode)
-             */
-            chainFaceWT001FilterFormFieldId?: string;
+            /** @description true => the form is listed among the top-level filterForms of the widget (a root); false => the form is reached only as the chainFilterForm of a field. Independent of the chain binding: a root can be the chain form of several fields at the same time (raw config for the admin area, mapped only in MANAGED face mode) */
+            root?: boolean;
             /**
              * Format: uuid
              * @description twin pointer validator rule id, selecting this form among variants (mapped only in MANAGED face mode)
@@ -33760,9 +33771,9 @@ export interface components {
             columns?: components["schemas"]["FaceWT001ColumnV1"][];
             /** @description twin class fields, available for row grouping */
             groupings?: components["schemas"]["FaceWT001GroupingV1"][];
-            /** @description top-level filter forms of this table (chain roots). Chain filter forms (a form chained to a field through its chain_face_wt001_filter_form_field_id) are not listed here - they arrive only nested as the chainFilterForm of the field they are bound to */
+            /** @description top-level filter forms of this table: the root forms (root = true) valid for the twin. A filter form that is no root is reached only as the chainFilterForm of the field it is bound to (a filter form field or a create form field); a root can be such a chain form at the same time and then arrives both ways */
             filterForms?: components["schemas"]["FaceWT001FilterFormV1"][];
-            /** @description top-level twin create forms of this table (one per creatable twin class): fields with required / preset flags. Chain create forms (a form chained to a field through its chain_face_wt001_create_form_field_id) are not listed here - they arrive only nested as the chainCreateForm of the field they are bound to */
+            /** @description top-level twin create forms of this table: the root forms (root = true) valid for the twin (one per creatable twin class), with fields with required / preset flags. A create form that is no root is reached only as the chainCreateForm of the field it is bound to; a root can be such a chain form at the same time and then arrives both ways */
             createForms?: components["schemas"]["FaceWT001CreateFormV1"][];
             /**
              * Format: uuid
@@ -34696,6 +34707,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -34836,6 +34848,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -35075,6 +35088,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -35219,6 +35233,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -35668,6 +35683,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -35808,6 +35824,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -35999,6 +36016,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -36194,6 +36212,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -36538,6 +36557,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -36677,6 +36697,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -36817,6 +36838,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -36957,6 +36979,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -37097,6 +37120,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -37234,6 +37258,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -37370,6 +37395,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -37511,6 +37537,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -37652,6 +37679,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -37792,6 +37820,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -37984,6 +38013,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -38174,6 +38204,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -38313,6 +38344,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -38450,6 +38482,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -38589,6 +38622,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -38728,6 +38762,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -38865,6 +38900,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -39002,6 +39038,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -39139,6 +39176,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -39275,6 +39313,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -39460,6 +39499,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -39600,6 +39640,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -39740,6 +39781,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -39876,6 +39918,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -40011,6 +40054,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -40199,6 +40243,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -40339,6 +40384,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -40578,6 +40624,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -40715,6 +40762,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -40855,6 +40903,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -40995,6 +41044,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -41138,6 +41188,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -41279,6 +41330,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -41475,6 +41527,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -41674,6 +41727,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -42032,6 +42086,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -42171,6 +42226,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -42460,6 +42516,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -42599,6 +42656,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -42742,6 +42800,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -42885,6 +42944,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -43073,6 +43133,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -43308,6 +43369,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -43500,6 +43562,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -43692,6 +43755,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -43876,6 +43940,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -44013,6 +44078,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -44248,6 +44314,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -44386,6 +44453,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -44795,6 +44863,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -44944,6 +45013,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -45132,6 +45202,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -45322,6 +45393,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -45512,6 +45584,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -45702,6 +45775,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -45892,6 +45966,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -46082,6 +46157,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -46272,6 +46348,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -46462,6 +46539,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -46652,6 +46730,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -46842,6 +46921,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -47032,6 +47112,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -47222,6 +47303,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -47412,6 +47494,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -47602,6 +47685,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -47792,6 +47876,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -47982,6 +48067,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -48183,6 +48269,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -48406,6 +48493,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -48699,6 +48787,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -48841,6 +48930,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -49282,6 +49372,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -49419,6 +49510,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -49802,7 +49894,6 @@ export interface operations {
                 showDomainMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header?: never;
             path?: never;
@@ -49845,7 +49936,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -49938,7 +50028,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -49985,7 +50074,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -50098,6 +50186,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -50123,7 +50212,6 @@ export interface operations {
                 showWorklogMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -50244,6 +50332,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -50269,7 +50358,6 @@ export interface operations {
                 showWorklogMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -50387,6 +50475,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -50412,7 +50501,6 @@ export interface operations {
                 showWorklogMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -50533,6 +50621,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -50558,7 +50647,6 @@ export interface operations {
                 showWorklogMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -50748,7 +50836,6 @@ export interface operations {
                 showUserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -50869,6 +50956,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -50895,7 +50983,6 @@ export interface operations {
                 showUserGroupInvolveAssigneeMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -50948,7 +51035,6 @@ export interface operations {
                 showUserGroupInvolveActAsUserMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -51198,7 +51284,6 @@ export interface operations {
                 showUserMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -51253,7 +51338,6 @@ export interface operations {
                 showUserMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -51400,7 +51484,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -51518,6 +51601,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -51543,7 +51627,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -51712,6 +51795,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -51741,7 +51825,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -51910,6 +51993,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -51939,7 +52023,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -52035,7 +52118,6 @@ export interface operations {
                 showTwinValidatorSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -52086,7 +52168,6 @@ export interface operations {
                 showTwinValidatorSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -52186,7 +52267,6 @@ export interface operations {
                 showTwinValidatorMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -52241,7 +52321,6 @@ export interface operations {
                 showTwinValidatorMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -52494,6 +52573,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -52523,7 +52603,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -52641,6 +52720,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -52670,7 +52750,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -52833,6 +52912,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -52857,7 +52937,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -52975,6 +53054,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -52999,7 +53079,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -53162,6 +53241,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -53188,7 +53268,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -53306,6 +53385,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -53332,7 +53412,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -53496,6 +53575,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -53517,7 +53597,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -53639,6 +53718,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -53660,7 +53740,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -53779,6 +53858,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -53800,7 +53880,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -53918,6 +53997,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -53939,7 +54019,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -54060,6 +54139,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -54081,7 +54161,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -54245,6 +54324,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -54474,6 +54554,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -54499,7 +54580,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -54617,6 +54697,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -54641,7 +54722,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -54897,6 +54977,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -54920,7 +55001,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -55041,6 +55121,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -55064,7 +55145,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -55230,6 +55310,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -55251,7 +55332,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -55421,6 +55501,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -55444,7 +55525,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -55614,6 +55694,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -55637,7 +55718,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -55732,7 +55812,6 @@ export interface operations {
                 lazyRelation?: unknown;
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -55851,6 +55930,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -55872,7 +55952,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -55991,6 +56070,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -56012,7 +56092,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -56134,6 +56213,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -56155,7 +56235,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -56274,6 +56353,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -56295,7 +56375,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -56413,6 +56492,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -56434,7 +56514,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -56555,6 +56634,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -56576,7 +56656,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -56790,6 +56869,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -56811,7 +56891,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -56932,6 +57011,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -56953,7 +57033,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -57207,6 +57286,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -57344,6 +57424,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -57365,7 +57446,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -57484,6 +57564,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -57505,7 +57586,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -57624,6 +57704,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -57764,6 +57845,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -57785,7 +57867,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -57903,6 +57984,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -57925,7 +58007,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -57981,7 +58062,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -58103,6 +58183,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -58125,7 +58206,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -58249,6 +58329,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -58388,6 +58469,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -58524,6 +58606,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -58545,7 +58628,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -58666,6 +58748,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -58687,7 +58770,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -58805,6 +58887,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -58826,7 +58909,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -58944,6 +59026,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -58965,7 +59048,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -59086,6 +59168,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -59107,7 +59190,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -59270,6 +59352,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -59547,6 +59630,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -59569,7 +59653,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -59702,6 +59785,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -59841,6 +59925,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -59863,7 +59948,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -60034,6 +60118,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -60222,6 +60307,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -60599,6 +60685,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -60738,6 +60825,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -60760,7 +60848,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -60926,6 +61013,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -60948,7 +61036,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -61069,6 +61156,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -61091,7 +61179,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -61209,6 +61296,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -61231,7 +61319,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -61349,6 +61436,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -61371,7 +61459,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -61489,6 +61576,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -61726,6 +61814,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -61748,7 +61837,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -61869,6 +61957,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -61891,7 +61980,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -62152,6 +62240,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -62174,7 +62263,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -62295,6 +62383,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -62318,7 +62407,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -62439,6 +62527,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -62583,6 +62672,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -62726,6 +62816,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -62870,6 +62961,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -63046,7 +63138,6 @@ export interface operations {
                 showTransitionAliasMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -63167,6 +63258,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -63311,6 +63403,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -63454,6 +63547,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -63598,6 +63692,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -63900,6 +63995,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -63926,7 +64022,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -63985,7 +64080,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -64039,7 +64133,6 @@ export interface operations {
                 showStorageMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -64092,7 +64185,6 @@ export interface operations {
                 showStorage2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -64258,6 +64350,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -64279,7 +64372,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -64400,6 +64492,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -64421,7 +64514,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -64588,6 +64680,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -64609,7 +64702,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -64772,7 +64864,6 @@ export interface operations {
                 showSchedulerLog2SchedulerMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -64826,7 +64917,6 @@ export interface operations {
                 showSchedulerMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -64882,7 +64972,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -64938,7 +65027,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -65088,7 +65176,6 @@ export interface operations {
                 lazyRelation?: unknown;
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -65299,6 +65386,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -65320,7 +65408,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -65445,6 +65532,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -65466,7 +65554,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -65520,7 +65607,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -65639,6 +65725,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -65660,7 +65747,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -65785,6 +65871,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -65928,6 +66015,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -65949,7 +66037,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -66073,6 +66160,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -66260,6 +66348,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -66404,6 +66493,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -66425,7 +66515,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -66550,6 +66639,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -66693,6 +66783,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -66714,7 +66805,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -66841,6 +66931,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -66986,6 +67077,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -67007,7 +67099,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -67126,6 +67217,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -67147,7 +67239,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -67265,6 +67356,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -67286,7 +67378,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -67382,7 +67473,6 @@ export interface operations {
                 showNotificationSchemaMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -67503,6 +67593,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -67642,6 +67733,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -67663,7 +67755,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -67784,6 +67875,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -67805,7 +67897,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -67926,6 +68017,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -67947,7 +68039,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -68044,7 +68135,6 @@ export interface operations {
                 showI18nTranslationMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -68101,7 +68191,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -68154,7 +68243,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -68285,6 +68373,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -68306,7 +68395,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -68357,7 +68445,6 @@ export interface operations {
                 showFeaturerTypeMode?: "HIDE" | "SHOW";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -68455,7 +68542,6 @@ export interface operations {
                 showFeaturerTypeMode?: "HIDE" | "SHOW";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -68506,7 +68592,6 @@ export interface operations {
                 showFeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -68766,6 +68851,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -68956,6 +69042,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -68979,7 +69066,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -69151,6 +69237,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -69174,7 +69261,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -69389,6 +69475,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -69624,6 +69711,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -69647,7 +69735,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -69819,6 +69906,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -69842,7 +69930,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -70057,6 +70144,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -70292,6 +70380,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -70315,7 +70404,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -70486,6 +70574,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -70509,7 +70598,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -70679,6 +70767,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -70914,6 +71003,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -70937,7 +71027,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -71108,6 +71197,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -71131,7 +71221,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -71346,6 +71435,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -71581,6 +71671,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -71604,7 +71695,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -71775,6 +71865,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -71798,7 +71889,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -72013,6 +72103,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -72248,6 +72339,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -72271,7 +72363,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -72441,6 +72532,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -72465,7 +72557,6 @@ export interface operations {
                 showUserMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -72635,6 +72726,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -72870,6 +72962,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -72893,7 +72986,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -73064,6 +73156,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -73087,7 +73180,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -73257,6 +73349,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -73492,6 +73585,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -73515,7 +73609,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -73686,6 +73779,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -73709,7 +73803,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -73924,6 +74017,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -74159,6 +74253,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -74182,7 +74277,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -74235,7 +74329,6 @@ export interface operations {
                 showUserMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -74450,6 +74543,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -74688,7 +74782,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -74743,7 +74836,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -74797,7 +74889,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -74907,7 +74998,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -74971,7 +75061,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -75071,7 +75160,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -75124,7 +75212,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -75338,6 +75425,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -75359,7 +75447,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -75483,6 +75570,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -75504,7 +75592,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -75656,7 +75743,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -75714,7 +75800,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -75769,7 +75854,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -75875,7 +75959,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -75933,7 +76016,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -76078,7 +76160,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -76131,7 +76212,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -76297,6 +76377,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -76318,7 +76399,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -76489,6 +76569,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -76510,7 +76591,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -76634,6 +76714,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -76655,7 +76736,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -76776,6 +76856,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -76797,7 +76878,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -76918,6 +76998,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -76939,7 +77020,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -77063,6 +77143,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -77084,7 +77165,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -77266,7 +77346,6 @@ export interface operations {
                 lazyRelation?: unknown;
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -77478,6 +77557,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -77671,6 +77751,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -77692,7 +77773,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -77813,6 +77893,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -77834,7 +77915,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -77952,6 +78032,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -77973,7 +78054,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -78069,7 +78149,6 @@ export interface operations {
                 showActionRestrictionReasonMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -78120,7 +78199,6 @@ export interface operations {
                 showActionRestrictionReasonMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -78950,6 +79028,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -79137,6 +79216,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -79273,6 +79353,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -79409,6 +79490,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -79542,6 +79624,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -79715,6 +79798,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -79905,6 +79989,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -80099,6 +80184,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -80234,6 +80320,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -80376,6 +80463,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -80516,6 +80604,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -80651,6 +80740,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -80787,6 +80877,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -80925,6 +81016,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -81060,6 +81152,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -81196,6 +81289,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -81390,6 +81484,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -81831,6 +81926,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -81972,6 +82068,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -81993,7 +82090,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -82352,6 +82448,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -82488,6 +82585,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -82630,6 +82728,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -82772,6 +82871,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -82916,6 +83016,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -83054,6 +83155,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -83195,6 +83297,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -83331,6 +83434,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -83613,6 +83717,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -83802,6 +83907,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -83991,6 +84097,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -84180,6 +84287,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -84369,6 +84477,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -84392,7 +84501,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -84561,6 +84669,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -84750,6 +84859,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -84939,6 +85049,7 @@ export interface operations {
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -85129,6 +85240,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -85275,6 +85387,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -85420,6 +85533,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -85565,6 +85679,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -85712,6 +85827,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -85858,6 +85974,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -86004,6 +86121,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -86150,6 +86268,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -86297,6 +86416,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -86446,6 +86566,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -86594,6 +86715,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -86682,8 +86804,6 @@ export interface operations {
                 showFaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFaceVariant2TwinPointerValidatorRuleMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFaceWT001Column2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceWT001CreateForm2HeadTwinMode?: "HIDE" | "SHORT" | "DETAILED";
-                showFaceWT001CreateForm2HeadTwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFaceWT001CreateForm2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFaceWT001CreateFormCollectionMode?: "SHOW" | "HIDE";
                 showFaceWT001CreateFormField2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -86748,6 +86868,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -86893,6 +87014,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -87040,6 +87162,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -87185,6 +87308,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -87336,6 +87460,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -87488,6 +87613,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -87736,6 +87862,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
@@ -87759,7 +87886,6 @@ export interface operations {
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
                 offset?: unknown;
                 limit?: unknown;
-                sortAsc?: unknown;
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -88179,6 +88305,7 @@ export interface operations {
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinFieldAttributeMode?: "HIDE" | "SHOW";
                 showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";

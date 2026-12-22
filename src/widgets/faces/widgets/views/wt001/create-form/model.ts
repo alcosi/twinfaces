@@ -6,6 +6,9 @@ import type { TwinSelfFieldId } from "@/entities/twin/libs/types";
 import type { TwinCreateRq } from "@/entities/twin/server";
 import { isPopulatedString } from "@/shared/libs";
 
+import { toFormFilters } from "../filter-model";
+import type { WT001Filter } from "../use-wt001-filters";
+
 /**
  * How the create call treats a field (the effective mode: a field the user
  * may not edit arrives TRANSIENT whatever was configured).
@@ -32,13 +35,19 @@ export type WT001CreateFormFieldModel = {
   field?: TwinClassField;
   /** "+ create" on the field: the twin it creates becomes the field's value. */
   chainForm?: WT001CreateFormModel;
+  /** Configured search that fills the field's drop-down. */
+  searchId?: string;
+  /**
+   * The fields of the filter form bound to the field: the panel that narrows
+   * its drop-down, as the table's filters do.
+   */
+  chainFilters?: WT001Filter[];
 };
 
 export type WT001CreateFormModel = {
   id: string;
   label: string;
   twinClassId: string;
-  headTwinId?: string;
   fields: WT001CreateFormFieldModel[];
 };
 
@@ -72,7 +81,6 @@ function toCreateForm(
     id: form.id,
     label: form.label || twinClass?.name || twinClass?.key || "Create",
     twinClassId: form.twinClassId,
-    headTwinId: form.headTwinId,
     fields: byOrder(form.fields).flatMap((row) => {
       if (!row.id || !row.twinClassFieldId) return [];
 
@@ -91,6 +99,10 @@ function toCreateForm(
           field,
           chainForm: row.chainCreateForm
             ? toCreateForm(row.chainCreateForm, fieldMap, classMap)
+            : undefined,
+          searchId: row.searchId,
+          chainFilters: row.chainFilterForm
+            ? toFormFilters(row.chainFilterForm, fieldMap)
             : undefined,
         },
       ];
@@ -141,19 +153,16 @@ const SELF_FIELD_TO_CREATE_KEY = {
 } as const satisfies Partial<Record<string, keyof TwinCreateRq>>;
 
 /**
- * The create call of a form: the class and head come from the form, every
- * field by its mode (HIDDEN and IMMUTABLE send the preset, EDITABLE the entered
- * value, TRANSIENT nothing). Base fields go to their own properties, class
- * fields to `fields` by their key.
+ * The create call of a form: the class comes from the form, every field by its
+ * mode (HIDDEN and IMMUTABLE send the preset, EDITABLE the entered value,
+ * TRANSIENT nothing). Base fields go to their own properties — the head too,
+ * as the `base_head` row — class fields to `fields` by their key.
  */
 export function buildCreateTwinBody(
   form: WT001CreateFormModel,
   values: Record<string, unknown>
 ): TwinCreateRq {
-  const body: TwinCreateRq = {
-    classId: form.twinClassId,
-    headTwinId: form.headTwinId,
-  };
+  const body: TwinCreateRq = { classId: form.twinClassId };
   const fields: Record<string, string> = {};
 
   for (const field of form.fields) {

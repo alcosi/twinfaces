@@ -64,8 +64,8 @@ export function useTwinSelectAdapter(): SelectAdapter<Twin_DETAILED> {
   return {
     getById,
     getItems: (search, options) => getItems(search, options as TwinFilters),
-    getItemsPaginated: (search, pagination) =>
-      getItems(search, undefined, pagination),
+    getItemsPaginated: (search, pagination, options) =>
+      getItems(search, options as TwinFilters | undefined, pagination),
     renderItem,
   };
 }
@@ -80,6 +80,50 @@ export function useTwinTouchIdSelectAdapter(): SelectAdapter<
   (typeof TwinTouchIds)[number]
 > {
   return createFixedSelectAdapter(TwinTouchIds);
+}
+
+/**
+ * The twins a new twin of the class may have as its head
+ * (`/twin_class/{twinClassId}/valid_heads/v1`), page by page.
+ */
+export function useValidHeadsSelectAdapter({
+  twinClassId,
+}: {
+  twinClassId: string;
+}): SelectAdapter<Twin_DETAILED> {
+  const { fetchTwinById } = useTwinFetchByIdV2();
+  const { fetchValidHeadTwins } = useFetchValidHeadTwins();
+
+  async function getById(id: string) {
+    return (await fetchTwinById(id)) as Twin_DETAILED;
+  }
+
+  async function getItems(
+    search: string,
+    pagination: { pageIndex: number; pageSize: number } = {
+      pageIndex: 0,
+      pageSize: 10,
+    }
+  ) {
+    const { data } = await fetchValidHeadTwins({
+      twinClassId,
+      search,
+      pagination,
+    });
+    return data as Twin_DETAILED[];
+  }
+
+  function renderItem({ mainAlias, name, id }: Twin_DETAILED) {
+    const twinName = name ?? id;
+    return mainAlias ? `${mainAlias} : ${twinName}` : twinName;
+  }
+
+  return {
+    getById,
+    getItems: (search) => getItems(search),
+    getItemsPaginated: (search, pagination) => getItems(search, pagination),
+    renderItem,
+  };
 }
 
 export function useTwinHeadSelectAdapter(): SelectAdapter<Twin> {
@@ -124,7 +168,14 @@ export function useValidTwinsForLinkSelectAdapter({
     return data as Twin_DETAILED;
   }
 
-  async function getItems(search: string, filters?: TwinSimpleFilters) {
+  async function getItems(
+    search: string,
+    filters?: TwinSimpleFilters,
+    pagination: { pageIndex: number; pageSize: number } = {
+      pageIndex: 0,
+      pageSize: 10,
+    }
+  ) {
     if (isUndefined(twinId)) return [];
 
     const _filters = {
@@ -137,6 +188,7 @@ export function useValidTwinsForLinkSelectAdapter({
     const { data } = await fetchValidTwinsForLink({
       twinId,
       linkId,
+      pagination,
       filters: _filters,
     });
     return data;
@@ -151,6 +203,8 @@ export function useValidTwinsForLinkSelectAdapter({
     getById,
     getItems: (search, options) =>
       getItems(search, options as TwinSimpleFilters),
+    getItemsPaginated: (search, pagination, options) =>
+      getItems(search, options as TwinSimpleFilters | undefined, pagination),
     renderItem,
   };
 }

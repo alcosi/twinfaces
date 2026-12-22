@@ -1,6 +1,6 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import { ReactNode, createContext, useContext, useMemo } from "react";
 import {
   Control,
   FieldValues,
@@ -9,7 +9,17 @@ import {
 } from "react-hook-form";
 
 import {
+  AutoFormComplexComboboxValueInfo,
+  AutoFormValueInfo,
+  AutoFormValueType,
+} from "@/components/auto-field";
+import {
+  CascadeCreateButton,
+  ComplexComboboxFormItem,
+} from "@/components/complex-combobox";
+import {
   ComboboxFormField,
+  ComboboxFormItem,
   RequiredFieldsGate,
 } from "@/components/form-fields";
 import {
@@ -18,11 +28,12 @@ import {
   useSidePanelsContext,
 } from "@/components/side-panels";
 
-import { useCreateTwin } from "@/entities/twin";
+import { useCreateTwin, useValidHeadsSelectAdapter } from "@/entities/twin";
 import { isPopulatedString } from "@/shared/libs";
-import { Button } from "@/shared/ui";
+import { FormField } from "@/shared/ui";
 
 import { TwinFieldFormField } from "../../../../../form-fields";
+import { WT001Filter, useWT001Filters } from "../use-wt001-filters";
 import {
   WT001CreateFormFieldModel,
   WT001CreateFormModel,
@@ -76,36 +87,61 @@ function CreateFormField({
     <div className="space-y-2">
       {/* A disabled fieldset locks every input and picker button inside. */}
       <fieldset disabled={readOnly} className="contents">
-        <TwinFieldFormField
-          name={name}
-          control={control}
-          label={field.label}
-          descriptor={field.field?.descriptor ?? fallbackDescriptor(field)}
-          twinClassId={form.twinClassId}
-          // Required read-only fields stay visible in "required only" mode, or
-          // a form whose required inputs are all locked would open empty.
-          required={field.required}
-        />
-      </fieldset>
-
-      {field.chainForm && !readOnly && (
-        // Shown and hidden together with its field: the twin it creates is
-        // put into that field.
-        <RequiredFieldsGate required={field.required}>
-          <ChainCreateButton
+        {!readOnly && hasConfiguredPicker(field) ? (
+          <ConfiguredPickerField
             name={name}
             field={field}
-            chainForm={field.chainForm}
+            twinClassId={form.twinClassId}
+            control={control}
           />
-        </RequiredFieldsGate>
-      )}
+        ) : !readOnly && isHeadField(field) ? (
+          <ValidHeadField
+            name={name}
+            field={field}
+            twinClassId={form.twinClassId}
+            control={control}
+            actions={
+              field.chainForm ? (
+                <ChainCreateButton
+                  name={name}
+                  field={field}
+                  chainForm={field.chainForm}
+                />
+              ) : undefined
+            }
+          />
+        ) : (
+          <TwinFieldFormField
+            name={name}
+            control={control}
+            label={field.label}
+            descriptor={field.field?.descriptor ?? fallbackDescriptor(field)}
+            twinClassId={form.twinClassId}
+            // Required read-only fields stay visible in "required only" mode,
+            // or a form whose required inputs are all locked would open empty.
+            required={field.required}
+            // "+" next to the picker, as in the admin area: the twin it
+            // creates is put into this field.
+            actions={
+              field.chainForm && !readOnly ? (
+                <ChainCreateButton
+                  name={name}
+                  field={field}
+                  chainForm={field.chainForm}
+                />
+              ) : undefined
+            }
+          />
+        )}
+      </fieldset>
     </div>
   );
 }
 
 // Base fields the backend sends without a descriptor, by field id.
 const BASE_FIELD_DESCRIPTORS: Record<string, { fieldType: string }> = {
-  // twin.headTwinId: a twin picker.
+  // twin.headTwinId: a twin picker (read-only here; an input is a
+  // `ValidHeadField`).
   "00000000-0000-0000-0011-000000000009": { fieldType: "selectLinkV1" },
 };
 
@@ -150,23 +186,20 @@ function ChainCreateButton({
     setValue(name, next, { shouldDirty: true, shouldValidate: true });
   }
 
+  const key = scopeCreateKey(panels.path, name);
+
   return (
-    <Button
-      type="button"
-      variant="ghost"
-      size="sm"
-      className="text-brand-500 h-7 gap-1 px-2"
+    <CascadeCreateButton
+      pressed={panels.openKeys.includes(key)}
+      label={chainForm.label}
       onClick={() =>
-        panels.openCascadeCreate(scopeCreateKey(panels.path, name), {
+        panels.openCascadeCreate(key, {
           config: { definition: getChainDefinition(chainForm) },
           label: field.label,
           onCreated: handleCreated,
         })
       }
-    >
-      <Plus className="size-4" />
-      {chainForm.label}
-    </Button>
+    />
   );
 }
 
@@ -267,3 +300,202 @@ export function WT001CreateSheetFields({
 
 /** Form-state key of the form picker; holds the picked form (combobox list). */
 export const CREATE_FORM_PICKER_NAME = "__createForm";
+
+/**
+ * The search params of the table's configured searches (`twinId` = the twin the
+ * widget points to, …), which the pickers of its create forms run as well.
+ */
+export const WT001SearchParamsContext = createContext<
+  Record<string, string> | undefined
+>(undefined);
+
+/**
+ * A field whose drop-down comes from a configured search. Without one the
+ * field's own list is used — the class's valid heads, a link's valid twins —
+ * which a filter form can't narrow (they take no `narrow`), so its panel is
+ * left out.
+ */
+function hasConfiguredPicker(field: WT001CreateFormFieldModel) {
+  if (isPopulatedString(field.searchId)) return true;
+
+  if (field.chainFilters?.length) {
+    console.warn(
+      `[WT001] create form field "${field.label}" has a filter form but no search to narrow; the panel is left out`
+    );
+  }
+  return false;
+}
+
+const BASE_HEAD_FIELD_ID = "00000000-0000-0000-0011-000000000009";
+
+function isHeadField(field: WT001CreateFormFieldModel) {
+  return field.twinClassFieldId === BASE_HEAD_FIELD_ID;
+}
+
+/**
+ * Head without a configured search: the twins the class accepts as a head
+ * (`valid_heads`), page by page.
+ */
+function ValidHeadField({
+  name,
+  field,
+  twinClassId,
+  control,
+  actions,
+}: {
+  name: string;
+  field: WT001CreateFormFieldModel;
+  twinClassId: string;
+  control: Control<FieldValues>;
+  actions?: ReactNode;
+}) {
+  const adapter = useValidHeadsSelectAdapter({ twinClassId });
+
+  return (
+    <RequiredFieldsGate required={field.required}>
+      <FormField
+        control={control}
+        name={name}
+        render={({ field: formField }) => (
+          <ComboboxFormItem
+            {...adapter}
+            label={field.label}
+            fieldValue={formField.value}
+            onSelect={(twins) =>
+              formField.onChange(joinItemIds(twins, adapter))
+            }
+            required={field.required}
+            inForm
+            actions={actions}
+          />
+        )}
+      />
+    </RequiredFieldsGate>
+  );
+}
+
+/**
+ * A picker fed by the field's configured search, with the panel of its filter
+ * form (`chainFilterForm`) narrowing the options — built the way the table's
+ * filters are. The value stays the string the create call takes: an id, or
+ * comma-separated ids for a multi field.
+ */
+function ConfiguredPickerField({
+  name,
+  field,
+  twinClassId,
+  control,
+}: {
+  name: string;
+  field: WT001CreateFormFieldModel;
+  twinClassId: string;
+  control: Control<FieldValues>;
+}) {
+  const searchParams = useContext(WT001SearchParamsContext);
+  const filters = useMemo<WT001Filter[]>(
+    () => [
+      {
+        id: field.id,
+        label: field.label,
+        twinClassFieldId: field.twinClassFieldId,
+        searchId: field.searchId,
+        field: field.field,
+        chainFilters: field.chainFilters,
+      },
+    ],
+    [field]
+  );
+  const { filtersInfo } = useWT001Filters({ filters, searchParams });
+
+  const info = useMemo(
+    () => toPickerInfo(Object.values(filtersInfo)[0], field),
+    [filtersInfo, field]
+  );
+
+  // Not a picker after all (a scalar field with a stray search id): the
+  // regular input.
+  if (!info) {
+    return (
+      <TwinFieldFormField
+        name={name}
+        control={control}
+        label={field.label}
+        descriptor={field.field?.descriptor ?? fallbackDescriptor(field)}
+        twinClassId={twinClassId}
+        required={field.required}
+      />
+    );
+  }
+
+  return (
+    <RequiredFieldsGate required={field.required}>
+      <FormField
+        control={control}
+        name={name}
+        render={({ field: formField }) => (
+          <ComplexComboboxFormItem
+            info={info}
+            value={formField.value}
+            onChange={(items) =>
+              formField.onChange(joinItemIds(items, info.adapter))
+            }
+            inForm
+            required={field.required}
+            filterKey={name}
+          />
+        )}
+      />
+    </RequiredFieldsGate>
+  );
+}
+
+function toPickerInfo(
+  info: AutoFormValueInfo | undefined,
+  field: WT001CreateFormFieldModel
+): AutoFormComplexComboboxValueInfo | undefined {
+  if (
+    info?.type !== AutoFormValueType.combobox &&
+    info?.type !== AutoFormValueType.complexCombobox
+  ) {
+    return undefined;
+  }
+
+  const picker = info as Partial<AutoFormComplexComboboxValueInfo>;
+
+  return {
+    ...picker,
+    type: AutoFormValueType.complexCombobox,
+    // A plain picker carries its adapter spread in; a narrowed one names it.
+    adapter:
+      picker.adapter ??
+      (info as unknown as AutoFormComplexComboboxValueInfo["adapter"]),
+    extraFilters: picker.extraFilters ?? {},
+    // The "+" of the combobox itself opens the chain create form.
+    create: field.chainForm
+      ? { definition: getChainDefinition(field.chainForm) }
+      : undefined,
+    // The table's filters pick several values; a create field takes as many as
+    // its class field holds.
+    multi: Boolean(
+      (field.field?.descriptor as { multiple?: boolean } | undefined)?.multiple
+    ),
+  } as AutoFormComplexComboboxValueInfo;
+}
+
+function joinItemIds(
+  items: unknown,
+  adapter: { getItemKey?: (item: never) => string }
+): string {
+  if (!Array.isArray(items)) return "";
+
+  return items
+    .map((item) => {
+      if (typeof item === "string") return item;
+      const keyed = adapter.getItemKey?.(item as never);
+      if (isPopulatedString(keyed)) return keyed;
+      const { id, userId } = (item ?? {}) as { id?: string; userId?: string };
+      return id ?? userId ?? "";
+    })
+    .filter(isPopulatedString)
+    .join(",");
+}
