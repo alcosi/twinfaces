@@ -6,11 +6,13 @@ export type SelectAdapter<Entity> = {
   /**
    * Optional page-aware loader. When provided, the Combobox switches to
    * infinite scroll: it requests pages on demand and appends the results.
-   * A page shorter than `pageSize` signals the end of the list.
+   * A page shorter than `pageSize` signals the end of the list. `options`
+   * narrows the list the way it does for `getItems`.
    */
   getItemsPaginated?: (
     query: string,
-    pagination: { pageIndex: number; pageSize: number }
+    pagination: { pageIndex: number; pageSize: number },
+    options?: unknown
   ) => Promise<Entity[]>;
   getItemKey?: (entity: Entity) => string;
   renderItem: (entity: Entity) => ReactNode | string;

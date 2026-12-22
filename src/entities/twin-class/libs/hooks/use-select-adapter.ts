@@ -116,7 +116,14 @@ export function useValidTwinsForLinkSelectAdapter({
   });
   const { fetchValidTwinsForLink } = useValidTwinsForLink();
 
-  async function getItems(search: string, filters?: TwinSimpleFilters) {
+  async function getItems(
+    search: string,
+    filters?: TwinSimpleFilters,
+    pagination: { pageIndex: number; pageSize: number } = {
+      pageIndex: 0,
+      pageSize: 10,
+    }
+  ) {
     if (isUndefined(twinClassId)) return [];
 
     const _filters = {
@@ -129,6 +136,7 @@ export function useValidTwinsForLinkSelectAdapter({
     const { data } = await fetchValidTwinsForLink({
       twinClassId,
       linkId,
+      pagination,
       filters: _filters,
     });
     return data;
@@ -138,6 +146,8 @@ export function useValidTwinsForLinkSelectAdapter({
     getById: adapter.getById,
     getItems: (search, options) =>
       getItems(search, options as TwinSimpleFilters),
+    getItemsPaginated: (search, pagination, options) =>
+      getItems(search, options as TwinSimpleFilters | undefined, pagination),
     renderItem: adapter.renderItem,
   };
 }

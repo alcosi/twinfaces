@@ -34,6 +34,11 @@ import {
 
 export type TwinFieldFormItemProps = {
   descriptor?: TwinFieldUI["descriptor"];
+  /**
+   * Buttons next to a twin picker (e.g. the "+" that creates the twin to
+   * pick); other inputs ignore them.
+   */
+  actions?: React.ReactNode;
 } & (
   | { twinClassId: string; twinId?: never }
   | { twinId: string; twinClassId?: never }
@@ -50,6 +55,7 @@ export function TwinFieldFormItem({
   twinClassId,
   descriptor,
   onChange,
+  actions,
   ...props
 }: Props) {
   const twinAdapter = useTwinSelectAdapter();
@@ -145,9 +151,11 @@ export function TwinFieldFormItem({
           <ComboboxFormItem
             getById={twinAdapter.getById}
             getItems={(search) => twinAdapter.getItems(search)}
+            getItemsPaginated={twinAdapter.getItemsPaginated}
             renderItem={twinAdapter.renderItem}
             onSelect={handleOnTwinSelect}
             multi={descriptor.multiple}
+            actions={actions}
             {...props}
           />
         );
@@ -159,6 +167,7 @@ export function TwinFieldFormItem({
             twinId={twinId}
             twinClassId={twinClassId}
             onChange={onChange}
+            actions={actions}
             {...props}
           />
         );
@@ -168,6 +177,11 @@ export function TwinFieldFormItem({
             getById={optionAdapter.getById}
             getItems={(search) =>
               optionAdapter.getItems(search, {
+                idList: descriptor.optionIdList ?? [],
+              })
+            }
+            getItemsPaginated={(search, pagination) =>
+              optionAdapter.getItemsPaginated!(search, pagination, {
                 idList: descriptor.optionIdList ?? [],
               })
             }
@@ -188,6 +202,13 @@ export function TwinFieldFormItem({
                   : [],
               })
             }
+            getItemsPaginated={(search, pagination) =>
+              optionAdapter.getItemsPaginated!(search, pagination, {
+                dataListIdList: descriptor.dataListId
+                  ? [descriptor.dataListId]
+                  : [],
+              })
+            }
             renderItem={optionAdapter.renderItem}
             onSelect={handleOnDataListSelect}
             multi={descriptor.multiple}
@@ -201,6 +222,13 @@ export function TwinFieldFormItem({
             getById={userAdapter.getById}
             getItems={(search) =>
               userAdapter.getItems(search, {
+                userIdList: descriptor.userIdList ?? [],
+              })
+            }
+            // The spread adapter pages through every user; keep the field's
+            // own list on later pages too.
+            getItemsPaginated={(search, pagination) =>
+              userAdapter.getItemsPaginated!(search, pagination, {
                 userIdList: descriptor.userIdList ?? [],
               })
             }

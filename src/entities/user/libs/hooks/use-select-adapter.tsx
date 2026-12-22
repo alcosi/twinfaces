@@ -71,8 +71,8 @@ export function useUserSelectAdapter(): SelectAdapter<DomainUser_DETAILED> {
     getById,
     getItems: (search, options) =>
       getItems(search, options as DomainUserFilters),
-    getItemsPaginated: (search, pagination) =>
-      getItems(search, undefined, pagination),
+    getItemsPaginated: (search, pagination, options) =>
+      getItems(search, options as DomainUserFilters | undefined, pagination),
     renderItem,
   };
 }
