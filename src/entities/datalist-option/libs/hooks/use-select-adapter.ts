@@ -55,8 +55,12 @@ export function useDatalistOptionSelectAdapter(): SelectAdapter<DataListOptionV1
     getById,
     getItems: (search, options) =>
       getItems(search, options as DataListOptionFilters),
-    getItemsPaginated: (search, pagination) =>
-      getItems(search, undefined, pagination),
+    getItemsPaginated: (search, pagination, options) =>
+      getItems(
+        search,
+        options as DataListOptionFilters | undefined,
+        pagination
+      ),
     renderItem,
   };
 }

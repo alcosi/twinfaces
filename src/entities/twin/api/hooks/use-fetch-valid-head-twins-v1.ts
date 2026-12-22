@@ -12,13 +12,20 @@ export const useFetchValidHeadTwins = () => {
     async ({
       twinClassId,
       search,
+      pagination,
     }: {
       twinClassId: string;
       search?: string;
+      /** A page of the list; the backend's default page when absent. */
+      pagination?: { pageIndex: number; pageSize: number };
     }): Promise<PagedResponse<Twin>> => {
       const _query: TwinClassValidHeadQuery = {
         lazyRelation: false,
         showTwinMode: "DETAILED",
+        ...(pagination && {
+          offset: pagination.pageIndex * pagination.pageSize,
+          limit: pagination.pageSize,
+        }),
       };
 
       try {
@@ -42,7 +49,7 @@ export const useFetchValidHeadTwins = () => {
 
         return {
           data: data.twinList ?? [],
-          pagination: {},
+          pagination: data.pagination ?? {},
         };
       } catch (error) {
         throw new Error(`Failed to find twin class with ID ${twinClassId}`);

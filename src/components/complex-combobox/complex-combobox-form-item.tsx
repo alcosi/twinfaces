@@ -163,16 +163,9 @@ export function ComplexComboboxFormItem({
     canCascadeCreate || showFiltersButton ? (
       <>
         {canCascadeCreate && (
-          <button
-            type="button"
-            aria-pressed={isCreatePanelOpen}
-            aria-label={`Create a new ${typeof info.label === "string" ? info.label : "item"}`}
-            className={cn(
-              "flex h-10 w-10 shrink-0 items-center justify-center rounded-md border transition-colors",
-              isCreatePanelOpen
-                ? "border-brand-500 bg-brand-500 text-primary-foreground"
-                : "border-input text-muted-foreground hover:bg-muted hover:text-primary"
-            )}
+          <CascadeCreateButton
+            pressed={isCreatePanelOpen}
+            label={info.label}
             onClick={() =>
               sidebarCtx.openCascadeCreate(scopedCreateKey!, {
                 config: info.create!,
@@ -180,9 +173,7 @@ export function ComplexComboboxFormItem({
                 onCreated: handleCreated,
               })
             }
-          >
-            <Plus size={16} />
-          </button>
+          />
         )}
 
         {showFiltersButton && (
@@ -304,5 +295,36 @@ function AppliedFiltersBadge({ count }: { count: number }) {
     <span className="bg-brand-500/15 text-brand-600 rounded-full px-1.5 py-0.5 text-[10px] leading-none font-medium">
       {count} applied
     </span>
+  );
+}
+
+/**
+ * The "+" next to a picker that opens the create panel of what it picks from;
+ * pressed while that panel is open.
+ */
+export function CascadeCreateButton({
+  pressed,
+  label,
+  onClick,
+}: {
+  pressed: boolean;
+  label?: ReactNode;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={pressed}
+      aria-label={`Create a new ${typeof label === "string" ? label : "item"}`}
+      className={cn(
+        "flex h-10 w-10 shrink-0 items-center justify-center rounded-md border transition-colors",
+        pressed
+          ? "border-brand-500 bg-brand-500 text-primary-foreground"
+          : "border-input text-muted-foreground hover:bg-muted hover:text-primary"
+      )}
+      onClick={onClick}
+    >
+      <Plus size={16} />
+    </button>
   );
 }

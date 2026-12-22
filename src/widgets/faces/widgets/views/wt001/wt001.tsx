@@ -1,10 +1,4 @@
-import {
-  FaceWT001,
-  FaceWT001FilterForm,
-  FaceWT001FilterFormField,
-  FaceWT001Grouping,
-  fetchWT001Face,
-} from "@/entities/face";
+import { FaceWT001, FaceWT001Grouping, fetchWT001Face } from "@/entities/face";
 import { KEY_TO_ID_PERMISSION_MAP } from "@/entities/permission/server";
 import { TwinClassField } from "@/entities/twin-class-field";
 // The constants module, not the barrel: the barrel also carries client hooks.
@@ -17,7 +11,7 @@ import { isPopulatedArray, isTruthy, safe } from "@/shared/libs";
 import { StatusAlert } from "../../../components";
 import { WidgetFaceProps } from "../../types";
 import { toCreateForms } from "./create-form/model";
-import type { WT001Filter } from "./use-wt001-filters";
+import { toFilters } from "./filter-model";
 import { WT001Client } from "./wt001-client";
 
 export async function WT001({ widget, twinId }: WidgetFaceProps) {
@@ -132,51 +126,6 @@ export async function WT001({ widget, twinId }: WidgetFaceProps) {
       searchParams={{ twinId: pointedTwinId ?? twinId, ...searchParams }}
     />
   );
-}
-
-/**
- * The filter panel: the fields of the top-level filter forms, form by form.
- * A chain form comes nested in the link field it narrows.
- */
-function toFilters(
-  forms: FaceWT001FilterForm[] | undefined,
-  fieldMap: Record<string, unknown>
-): WT001Filter[] {
-  return byOrder(forms).flatMap((form) => toFormFilters(form, fieldMap));
-}
-
-function toFormFilters(
-  form: FaceWT001FilterForm,
-  fieldMap: Record<string, unknown>
-): WT001Filter[] {
-  return byOrder(form.fields).flatMap((field) => {
-    const resolved = toFilter(field, fieldMap);
-    return resolved ? [resolved] : [];
-  });
-}
-
-/** One filter row, with its chain form (`chainFilterForm`, any depth). */
-function toFilter(
-  filter: FaceWT001FilterFormField,
-  fieldMap: Record<string, unknown>
-): WT001Filter | undefined {
-  const fieldId = filter.twinClassFieldId;
-  if (!fieldId) return undefined;
-
-  const field = isSelfField(fieldId)
-    ? undefined
-    : (fieldMap[fieldId] as TwinClassField | undefined);
-
-  return {
-    id: filter.id ?? fieldId,
-    label: filter.label || field?.name || field?.key || fieldId,
-    twinClassFieldId: fieldId,
-    searchId: filter.searchId,
-    field,
-    chainFilters: filter.chainFilterForm
-      ? toFormFilters(filter.chainFilterForm, fieldMap)
-      : undefined,
-  };
 }
 
 function toGroupField(

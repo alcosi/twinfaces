@@ -10,7 +10,7 @@ import { isPopulatedArray, isPopulatedString } from "@/shared/libs";
 import { TwinFieldFormItemProps } from "../twin-field-item";
 
 type Props = FormItemProps &
-  Pick<TwinFieldFormItemProps, "twinClassId" | "twinId"> & {
+  Pick<TwinFieldFormItemProps, "twinClassId" | "twinId" | "actions"> & {
     linkId: string;
     multi: boolean;
     onChange?: (value: string) => void;
@@ -46,6 +46,7 @@ export function TwinFieldSelectLinkLongFormItem({
       {...props}
       getById={adapter.getById}
       getItems={adapter.getItems}
+      getItemsPaginated={adapter.getItemsPaginated}
       renderItem={adapter.renderItem}
       onSelect={handleOnSelect}
     />
