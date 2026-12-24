@@ -2,7 +2,7 @@
 
 import { Pencil } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { CSSProperties, useState } from "react";
+import { CSSProperties, Fragment, ReactNode, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -191,26 +191,28 @@ export function WT011Client({
     // A read-only empty field shows a dash so the label is not left hanging.
     if (isEmpty && !inlineEditable) {
       return (
-        <div className="space-y-1">
-          <div className="text-muted-foreground text-sm">{item.label}</div>
-          <div className="text-muted-foreground">—</div>
+        <div className="flex flex-col gap-1">
+          <FieldLabel>{item.label}</FieldLabel>
+          <div className="text-foreground text-base leading-[22px]">—</div>
         </div>
       );
     }
 
     return (
-      <div className="space-y-1">
-        <div className="text-muted-foreground text-sm">{item.label}</div>
-        <TwinFieldEditor
-          id={item.id}
-          twinId={twinId}
-          twin={twin}
-          relatedObjects={relatedObjects}
-          field={item.field}
-          // In view mode editable fields are edited one by one in place; in
-          // edit mode the form owns them, the rest stay display-only.
-          editable={inlineEditable}
-        />
+      <div className="flex flex-col gap-1">
+        <FieldLabel>{item.label}</FieldLabel>
+        <div className="text-foreground text-sm leading-[22px]">
+          <TwinFieldEditor
+            id={item.id}
+            twinId={twinId}
+            twin={twin}
+            relatedObjects={relatedObjects}
+            field={item.field}
+            // In view mode editable fields are edited one by one in place; in
+            // edit mode the form owns them, the rest stay display-only.
+            editable={inlineEditable}
+          />
+        </div>
       </div>
     );
   }
@@ -219,7 +221,7 @@ export function WT011Client({
     // The layout adapts to the widget's own width, not the viewport: a form
     // placed in a narrow page column stacks like it would on a phone.
     <div className="@container">
-      <div className="flex flex-col gap-4 @3xl:flex-row @3xl:items-start">
+      <div className="flex flex-col gap-5 @3xl:flex-row @3xl:items-start">
         {columns.map((column) => (
           <div
             key={column.id}
@@ -230,43 +232,52 @@ export function WT011Client({
               } as CSSProperties
             }
             className={cn(
-              "flex min-w-0 flex-col gap-4",
+              "flex min-w-0 flex-col gap-[18px]",
               "order-[var(--wt011-stack-order)] @3xl:order-none @3xl:basis-0",
               column.styleClasses
             )}
           >
             {column.sections.map((section) => (
+              // A card: a tinted header, then the rows split by full-width
+              // hairlines.
               <section
                 key={section.id}
                 className={cn(
-                  "border-border space-y-4 rounded-lg border p-4",
+                  "border-border bg-background flex flex-col gap-2 overflow-hidden rounded-[9px] border pb-2",
+                  !section.label && "pt-2",
                   section.styleClasses
                 )}
               >
                 {section.label && (
-                  <h3 className="text-brand-600 text-base font-semibold">
-                    {section.label}
-                  </h3>
-                )}
-                {section.rows.map((row) => (
-                  <div
-                    key={row.id}
-                    className={cn(
-                      "flex gap-4",
-                      row.allowWrap ? "flex-wrap" : "flex-nowrap",
-                      row.styleClasses
-                    )}
-                  >
-                    {row.fields.map((item) => (
-                      <div
-                        key={item.id}
-                        style={fieldStyle(item, row.allowWrap)}
-                        className={cn("min-w-0", item.styleClasses)}
-                      >
-                        {renderField(item)}
-                      </div>
-                    ))}
+                  <div className="bg-brand-soft flex h-9 shrink-0 items-center pr-3 pl-4">
+                    <h3 className="text-brand-500 truncate text-sm font-medium">
+                      {section.label}
+                    </h3>
                   </div>
+                )}
+                {section.rows.map((row, rowIndex) => (
+                  <Fragment key={row.id}>
+                    {rowIndex > 0 && (
+                      <div aria-hidden className="bg-border h-px shrink-0" />
+                    )}
+                    <div
+                      className={cn(
+                        "flex gap-4 px-4",
+                        row.allowWrap ? "flex-wrap" : "flex-nowrap",
+                        row.styleClasses
+                      )}
+                    >
+                      {row.fields.map((item) => (
+                        <div
+                          key={item.id}
+                          style={fieldStyle(item, row.allowWrap)}
+                          className={cn("min-w-0", item.styleClasses)}
+                        >
+                          {renderField(item)}
+                        </div>
+                      ))}
+                    </div>
+                  </Fragment>
                 ))}
               </section>
             ))}
@@ -290,11 +301,10 @@ export function WT011Client({
           {showEditButton && mode === "view" && (
             <Button
               variant="outline"
-              size="sm"
-              className="gap-1.5"
+              className="text-muted-foreground h-[38px] gap-[7px] rounded-lg px-[13px] font-normal [&_svg]:size-[18px]"
               onClick={startEdit}
             >
-              <Pencil className="h-4 w-4" />
+              <Pencil />
               Edit
             </Button>
           )}
@@ -324,6 +334,12 @@ export function WT011Client({
         layout
       )}
     </div>
+  );
+}
+
+function FieldLabel({ children }: { children: ReactNode }) {
+  return (
+    <div className="text-muted-foreground text-sm leading-5">{children}</div>
   );
 }
 

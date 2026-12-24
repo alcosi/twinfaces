@@ -161,6 +161,7 @@ export const Combobox = fixedForwardRef(function Combobox<T>(
                   key={getItemKey(item)}
                   value={getItemKey(item)}
                   onSelect={() => onSelect(getItemKey(item))}
+                  className="data-[selected=true]:bg-brand-soft min-h-7 rounded-lg"
                 >
                   <Check
                     className={cn(
