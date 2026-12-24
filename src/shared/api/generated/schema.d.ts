@@ -11429,6 +11429,11 @@ export interface components {
             flavorDataListOptionId?: string;
             /**
              * Format: uuid
+             * @description icon resource id; when the twin has no own icon, the twin class icon is used (light first, then dark)
+             */
+            iconResourceId?: string;
+            /**
+             * Format: uuid
              * @description page id
              */
             pageFaceId?: string;
@@ -34662,6 +34667,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -34704,6 +34710,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -34803,6 +34810,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -34845,6 +34853,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -35043,6 +35052,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -35085,6 +35095,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -35188,6 +35199,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -35230,6 +35242,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -35638,6 +35651,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -35680,6 +35694,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -35779,6 +35794,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -35821,6 +35837,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -35970,6 +35987,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -36012,6 +36030,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -36166,6 +36185,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -36208,6 +36228,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -36512,6 +36533,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -36554,6 +36576,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -36652,6 +36675,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -36694,6 +36718,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -36793,6 +36818,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -36835,6 +36861,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -36934,6 +36961,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -36976,6 +37004,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -37075,6 +37104,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -37117,6 +37147,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -37213,6 +37244,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -37255,6 +37287,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -37350,6 +37383,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -37392,6 +37426,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -37492,6 +37527,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -37534,6 +37570,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -37634,6 +37671,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -37676,6 +37714,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -37775,6 +37814,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -37817,6 +37857,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -37967,6 +38008,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -38009,6 +38051,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -38158,6 +38201,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -38200,6 +38244,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -38298,6 +38343,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -38341,6 +38387,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -38436,6 +38483,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -38479,6 +38527,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -38574,6 +38623,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -38619,6 +38669,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -38714,6 +38765,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -38759,6 +38811,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -38854,6 +38907,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -38897,6 +38951,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -38992,6 +39047,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -39035,6 +39091,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -39130,6 +39187,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -39173,6 +39231,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -39267,6 +39326,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -39310,6 +39370,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -39453,6 +39514,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -39496,6 +39558,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -39591,6 +39654,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -39637,6 +39701,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -39732,6 +39797,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -39778,6 +39844,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -39873,6 +39940,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -39915,6 +39983,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -40009,6 +40078,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -40051,6 +40121,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -40198,6 +40269,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -40240,6 +40312,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -40339,6 +40412,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -40381,6 +40455,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -40579,6 +40654,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -40621,6 +40697,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -40717,6 +40794,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -40759,6 +40837,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -40858,6 +40937,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -40900,6 +40980,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -40999,6 +41080,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -41041,6 +41123,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -41143,6 +41226,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -41185,6 +41269,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -41285,6 +41370,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -41327,6 +41413,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -41481,6 +41568,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -41523,6 +41611,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -41681,6 +41770,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -41723,6 +41813,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -42041,6 +42132,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -42083,6 +42175,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -42181,6 +42274,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -42223,6 +42317,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -42471,6 +42566,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -42513,6 +42609,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -42611,6 +42708,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -42653,6 +42751,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -42755,6 +42854,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -42797,6 +42897,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -42899,6 +43000,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -42941,6 +43043,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -43088,6 +43191,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -43130,6 +43234,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -43323,6 +43428,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -43365,6 +43471,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -43517,6 +43624,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -43559,6 +43667,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -43710,6 +43819,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -43752,6 +43862,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -43895,6 +44006,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -43937,6 +44049,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -44033,6 +44146,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -44075,6 +44189,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -44269,6 +44384,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -44311,6 +44427,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -44408,6 +44525,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -44450,6 +44568,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -44818,6 +44937,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -44860,6 +44980,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -44968,6 +45089,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -45010,6 +45132,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -45156,6 +45279,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -45198,6 +45322,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -45347,6 +45472,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -45389,6 +45515,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -45538,6 +45665,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -45580,6 +45708,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -45729,6 +45858,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -45771,6 +45901,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -45920,6 +46051,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -45962,6 +46094,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -46111,6 +46244,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -46153,6 +46287,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -46302,6 +46437,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -46344,6 +46480,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -46493,6 +46630,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -46535,6 +46673,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -46684,6 +46823,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -46726,6 +46866,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -46875,6 +47016,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -46917,6 +47059,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -47066,6 +47209,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -47108,6 +47252,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -47257,6 +47402,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -47299,6 +47445,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -47448,6 +47595,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -47490,6 +47638,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -47639,6 +47788,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -47681,6 +47831,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -47830,6 +47981,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -47872,6 +48024,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -48021,6 +48174,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -48063,6 +48217,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -48224,6 +48379,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -48266,6 +48422,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -48448,6 +48605,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -48490,6 +48648,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -48742,6 +48901,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -48784,6 +48944,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -48885,6 +49046,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -48927,6 +49089,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -49327,6 +49490,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -49369,6 +49533,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -49465,6 +49630,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -49507,6 +49673,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -50141,6 +50308,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -50183,6 +50351,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -50287,6 +50456,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -50329,6 +50499,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -50430,6 +50601,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -50472,6 +50644,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -50576,6 +50749,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -50618,6 +50792,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -50911,6 +51086,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -50953,6 +51129,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -51556,6 +51733,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -51598,6 +51776,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -51749,6 +51928,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -51791,6 +51971,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -51947,6 +52128,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -51989,6 +52171,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -52528,6 +52711,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -52570,6 +52754,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -52675,6 +52860,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -52717,6 +52903,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -52867,6 +53054,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -52909,6 +53097,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -53009,6 +53198,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -53051,6 +53241,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -53196,6 +53387,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -53238,6 +53430,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -53340,6 +53533,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -53382,6 +53576,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -53530,6 +53725,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -53572,6 +53768,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -53673,6 +53870,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -53715,6 +53913,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -53813,6 +54012,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -53855,6 +54055,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -53952,6 +54153,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -53994,6 +54196,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -54094,6 +54297,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -54136,6 +54340,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -54279,6 +54484,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -54321,6 +54527,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -54509,6 +54716,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -54551,6 +54759,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -54652,6 +54861,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -54694,6 +54904,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -54932,6 +55143,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -54974,6 +55186,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -55076,6 +55289,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -55118,6 +55332,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -55265,6 +55480,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -55307,6 +55523,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -55455,6 +55672,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -55497,6 +55715,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -55648,6 +55867,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -55690,6 +55910,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -55884,6 +56105,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -55927,6 +56149,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -56024,6 +56247,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -56067,6 +56291,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -56167,6 +56392,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -56210,6 +56436,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -56307,6 +56534,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -56350,6 +56578,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -56447,6 +56676,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -56489,6 +56719,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -56589,6 +56820,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -56631,6 +56863,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -56821,6 +57054,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -56866,6 +57100,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -56963,6 +57198,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -57008,6 +57244,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -57240,6 +57477,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -57283,6 +57521,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -57378,6 +57617,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -57421,6 +57661,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -57518,6 +57759,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -57561,6 +57803,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -57658,6 +57901,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -57701,6 +57945,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -57796,6 +58041,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -57842,6 +58088,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -57939,6 +58186,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -57981,6 +58229,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -58138,6 +58387,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -58180,6 +58430,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -58283,6 +58534,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -58326,6 +58578,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -58424,6 +58677,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -58466,6 +58720,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -58561,6 +58816,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -58603,6 +58859,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -58703,6 +58960,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -58745,6 +59003,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -58842,6 +59101,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -58884,6 +59144,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -58981,6 +59242,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -59023,6 +59285,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -59123,6 +59386,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -59165,6 +59429,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -59307,6 +59572,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -59349,6 +59615,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -59585,6 +59852,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -59627,6 +59895,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -59740,6 +60009,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -59782,6 +60052,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -59880,6 +60151,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -59922,6 +60194,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -60073,6 +60346,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -60115,6 +60389,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -60262,6 +60537,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -60304,6 +60580,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -60640,6 +60917,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -60682,6 +60960,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -60780,6 +61059,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -60822,6 +61102,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -60968,6 +61249,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -61010,6 +61292,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -61111,6 +61394,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -61153,6 +61437,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -61251,6 +61536,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -61293,6 +61579,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -61391,6 +61678,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -61433,6 +61721,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -61531,6 +61820,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -61573,6 +61863,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -61769,6 +62060,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -61811,6 +62103,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -61912,6 +62205,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -61954,6 +62248,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -62195,6 +62490,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -62237,6 +62533,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -62338,6 +62635,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -62380,6 +62678,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -62482,6 +62781,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -62524,6 +62824,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -62627,6 +62928,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -62669,6 +62971,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -62771,6 +63074,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -62813,6 +63117,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -62916,6 +63221,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -62958,6 +63264,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -63213,6 +63520,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -63255,6 +63563,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -63358,6 +63667,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -63400,6 +63710,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -63502,6 +63813,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -63544,6 +63856,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -63647,6 +63960,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -63689,6 +64003,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -63949,6 +64264,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -63991,6 +64307,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -64305,6 +64622,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -64347,6 +64665,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -64447,6 +64766,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -64489,6 +64809,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -64635,6 +64956,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -64677,6 +64999,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -65341,6 +65664,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -65383,6 +65707,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -65487,6 +65812,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -65529,6 +65855,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -65680,6 +66007,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -65722,6 +66050,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -65826,6 +66155,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -65868,6 +66198,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -65970,6 +66301,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -66012,6 +66344,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -66115,6 +66448,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -66157,6 +66491,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -66302,6 +66637,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -66344,6 +66680,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -66448,6 +66785,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -66490,6 +66828,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -66594,6 +66933,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -66636,6 +66976,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -66738,6 +67079,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -66780,6 +67122,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -66886,6 +67229,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -66928,6 +67272,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -67032,6 +67377,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -67074,6 +67420,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -67172,6 +67519,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -67214,6 +67562,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -67311,6 +67660,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -67353,6 +67703,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -67548,6 +67899,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -67590,6 +67942,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -67688,6 +68041,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -67730,6 +68084,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -67830,6 +68185,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -67872,6 +68228,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -67972,6 +68329,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -68014,6 +68372,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -68328,6 +68687,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -68370,6 +68730,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -68805,6 +69166,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -68847,6 +69209,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -68996,6 +69359,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -69038,6 +69402,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -69191,6 +69556,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -69233,6 +69599,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -69429,6 +69796,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -69471,6 +69839,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -69665,6 +70034,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -69707,6 +70077,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -69860,6 +70231,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -69902,6 +70274,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -70098,6 +70471,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -70140,6 +70514,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -70334,6 +70709,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -70376,6 +70752,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -70528,6 +70905,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -70570,6 +70948,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -70721,6 +71100,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -70763,6 +71143,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -70957,6 +71338,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -70999,6 +71381,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -71151,6 +71534,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -71193,6 +71577,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -71389,6 +71774,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -71431,6 +71817,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -71625,6 +72012,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -71667,6 +72055,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -71819,6 +72208,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -71861,6 +72251,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -72057,6 +72448,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -72099,6 +72491,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -72293,6 +72686,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -72335,6 +72729,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -72486,6 +72881,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -72528,6 +72924,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -72680,6 +73077,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -72722,6 +73120,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -72916,6 +73315,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -72958,6 +73358,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -73110,6 +73511,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -73152,6 +73554,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -73303,6 +73706,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -73345,6 +73749,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -73539,6 +73944,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -73581,6 +73987,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -73733,6 +74140,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -73775,6 +74183,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -73971,6 +74380,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -74013,6 +74423,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -74207,6 +74618,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -74249,6 +74661,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -74497,6 +74910,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -74539,6 +74953,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -75380,6 +75795,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -75422,6 +75838,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -75525,6 +75942,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -75567,6 +75985,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -76332,6 +76751,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -76374,6 +76794,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -76524,6 +76945,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -76566,6 +76988,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -76669,6 +77092,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -76711,6 +77135,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -76811,6 +77236,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -76853,6 +77279,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -76953,6 +77380,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -76995,6 +77423,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -77098,6 +77527,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -77140,6 +77570,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -77512,6 +77943,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -77554,6 +77986,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -77706,6 +78139,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -77748,6 +78182,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -77848,6 +78283,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -77890,6 +78326,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -77987,6 +78424,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -78029,6 +78467,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -78983,6 +79422,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -79025,6 +79465,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -79171,6 +79612,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -79213,6 +79655,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -79308,6 +79751,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -79350,6 +79794,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -79445,6 +79890,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -79487,6 +79933,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -79579,6 +80026,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -79621,6 +80069,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -79753,6 +80202,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -79795,6 +80245,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -79943,6 +80394,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -79985,6 +80437,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -80139,6 +80592,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -80181,6 +80635,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -80275,6 +80730,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -80317,6 +80773,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -80418,6 +80875,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -80460,6 +80918,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -80556,6 +81015,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -80601,6 +81061,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -80695,6 +81156,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -80737,6 +81199,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -80831,6 +81294,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -80874,6 +81338,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -80971,6 +81436,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -81013,6 +81479,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -81107,6 +81574,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -81149,6 +81617,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -81244,6 +81713,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -81286,6 +81756,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -81438,6 +81909,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -81480,6 +81952,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -81881,6 +82354,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -81923,6 +82397,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -82023,6 +82498,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -82065,6 +82541,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -82403,6 +82880,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -82445,6 +82923,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -82540,6 +83019,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -82582,6 +83062,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -82683,6 +83164,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -82725,6 +83207,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -82826,6 +83309,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -82868,6 +83352,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -82971,6 +83456,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -83013,6 +83499,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -83110,6 +83597,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -83152,6 +83640,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -83252,6 +83741,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -83294,6 +83784,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -83389,6 +83880,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -83431,6 +83923,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -83671,6 +84164,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -83713,6 +84207,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -83861,6 +84356,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -83903,6 +84399,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -84051,6 +84548,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -84093,6 +84591,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -84241,6 +84740,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -84283,6 +84783,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -84431,6 +84932,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -84473,6 +84975,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -84623,6 +85126,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -84665,6 +85169,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -84813,6 +85318,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -84855,6 +85361,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -85003,6 +85510,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -85045,6 +85553,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinFactory2FactoryConditionSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -85195,6 +85704,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -85237,6 +85747,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -85342,6 +85853,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -85384,6 +85896,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -85488,6 +86001,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -85530,6 +86044,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -85634,6 +86149,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -85676,6 +86192,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -85782,6 +86299,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -85824,6 +86342,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -85929,6 +86448,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -85971,6 +86491,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -86076,6 +86597,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -86118,6 +86640,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -86223,6 +86746,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -86265,6 +86789,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -86371,6 +86896,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -86413,6 +86939,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -86521,6 +87048,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -86563,6 +87091,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -86670,6 +87199,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -86712,6 +87242,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -86823,6 +87354,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -86865,6 +87397,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -86969,6 +87502,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -87011,6 +87545,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -87117,6 +87652,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -87159,6 +87695,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -87263,6 +87800,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -87305,6 +87843,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -87415,6 +87954,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -87457,6 +87997,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -87568,6 +88109,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -87610,6 +88152,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -87817,6 +88360,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -87859,6 +88403,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -88260,6 +88805,7 @@ export interface operations {
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -88302,6 +88848,7 @@ export interface operations {
                 showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinClassSegmentMode?: "HIDE" | "SHOW";
                 showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
                 showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";

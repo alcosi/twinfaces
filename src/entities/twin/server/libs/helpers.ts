@@ -8,20 +8,52 @@ import { isBoolean } from "@/shared/libs";
 
 import { Twin, Twin_HYDRATED } from "../api";
 
+/** The icon URL behind a twin's `iconResourceId`, once its resource is loaded. */
+function getTwinIconUrl(
+  twin: Twin,
+  resourceMap: RelatedObjects["resourceMap"]
+): string | undefined {
+  return twin.iconResourceId
+    ? resourceMap?.[twin.iconResourceId]?.storageLink || undefined
+    : undefined;
+}
+
+/**
+ * The related objects with every twin in `twinMap` carrying its `iconUrl`, so
+ * a head, a forward link or a link field's twin shows its icon too.
+ */
+function withTwinIcons(relatedObjects: RelatedObjects): RelatedObjects {
+  const { twinMap, resourceMap } = relatedObjects;
+  if (!twinMap || !resourceMap) return relatedObjects;
+
+  return {
+    ...relatedObjects,
+    twinMap: Object.fromEntries(
+      Object.entries(twinMap).map(([id, twin]) => [
+        id,
+        { ...twin, iconUrl: getTwinIconUrl(twin, resourceMap) },
+      ])
+    ),
+  };
+}
+
 export function hydrateTwinFromMap<T extends Twin_HYDRATED>(
   dto: Twin,
-  relatedObjects?: RelatedObjects
+  related?: RelatedObjects
 ): T {
   const hydrated = { ...dto } as T;
 
-  if (!relatedObjects?.twinClassMap) return hydrated;
+  if (!related?.twinClassMap) return hydrated;
+
+  const relatedObjects = withTwinIcons(related);
+  hydrated.iconUrl = getTwinIconUrl(dto, relatedObjects.resourceMap);
 
   if (dto.statusId && relatedObjects.statusMap) {
     hydrated.status = relatedObjects.statusMap[dto.statusId];
   }
 
   if (dto.twinClassId) {
-    hydrated.twinClass = relatedObjects.twinClassMap[
+    hydrated.twinClass = related.twinClassMap[
       dto.twinClassId
     ] as TwinClass_DETAILED;
   }

@@ -9,6 +9,7 @@ import { TwinViewQuery, Twin_DETAILED } from "./types";
 const TWIN_PAGE_QUERY = {
   showTwinMode: "DETAILED",
   showTwin2TwinClassMode: "DETAILED",
+  showTwin2ResourceMode: "DETAILED",
   showTwinClassPage2FaceMode: "DETAILED",
   showTwin2FaceMode: "DETAILED",
 } as const satisfies TwinViewQuery;

@@ -923,6 +923,11 @@ function extractTwinFieldColumnsAndFilters({
         {
           id: field.key,
           accessorFn: (row) => row.fields?.[field.key!] ?? null,
+          // Numbers line up against the right edge.
+          meta:
+            field.descriptor?.fieldType === "numericFieldV1"
+              ? { align: "right" }
+              : undefined,
           // Dynamic fields are sortable on the v4 search via their
           // TwinClassFieldId (`field.id`).
           header: () => (

@@ -5,7 +5,7 @@ import { Option } from "lucide-react";
 import { DataListOptionV1 } from "@/entities/datalist-option";
 import { PlatformArea } from "@/shared/config";
 import { isPopulatedString } from "@/shared/libs";
-import { ResourceLink } from "@/shared/ui";
+import { Avatar, ResourceLink } from "@/shared/ui";
 
 import { DatalistOptionResourceTooltip } from "./tooltip";
 
@@ -21,10 +21,14 @@ export function DatalistOptionResourceLink({
   withTooltip,
 }: Props) {
   const link = `/${PlatformArea.core}/datalist-options/${data.id}`;
+  // The option's own icon (a URL, e.g. an SVG), else the generic one.
+  const iconUrl = isPopulatedString(data.icon) ? data.icon : undefined;
 
   return (
     <ResourceLink
-      IconComponent={Option}
+      IconComponent={
+        iconUrl ? () => <Avatar url={iconUrl} size="sm" unoptimized /> : Option
+      }
       data={data}
       disabled={disabled}
       renderTooltip={

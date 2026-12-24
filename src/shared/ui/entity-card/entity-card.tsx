@@ -83,6 +83,8 @@ function IconTile({
       className={cn(
         "bg-brand-500/10 text-brand-600 dark:text-brand-400 flex shrink-0 items-center justify-center overflow-hidden rounded-md",
         "[&>*:not(svg)]:size-full [&>*:not(svg)]:rounded-md [&>*:not(svg)]:border-0 [&>svg]:size-3.5",
+        // An uploaded icon (an image) brings its own look: no tint behind it.
+        "has-[>img]:bg-transparent",
         className
       )}
       style={{ width: ENTITY_CARD.iconSize, height: ENTITY_CARD.iconSize }}

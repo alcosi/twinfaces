@@ -276,7 +276,7 @@ function GroupedTableInternal<TData extends DataTableRow<TData>, TValue>(
           />
         )}
 
-        <table className="w-full caption-bottom text-base">
+        <table className="w-full caption-bottom text-sm">
           <DataTableGridHeader
             table={headerTable}
             columnManager={columnManager}

@@ -47,6 +47,7 @@ export const UserResourceLink = ({
       }
       link={link}
       hideIcon={hideAvatar}
+      userAreaLink
     />
   );
 };

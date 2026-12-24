@@ -36,22 +36,29 @@ export function TwinResourceLink({ data, disabled, withTooltip }: Props) {
     ? `/${PlatformArea.core}/twins/${data.id}`
     : // The canonical URL (alias), not `/browse/{id}` swapped on arrival.
       (buildTwinUrl(data) ?? `/${PlatformArea.browse}/${data.id}`);
-  // The twin class icon when the class is loaded with the twin and has one.
-  const classIcon = getTwinClassThemeIcon(data.twinClass, resolvedTheme);
+  // The twin's icon (the backend falls back to its class's); without one, the
+  // class icon when the class is loaded with the twin.
+  const iconUrl =
+    data.iconUrl ?? getTwinClassThemeIcon(data.twinClass, resolvedTheme);
 
   return (
     <ResourceLink
       IconComponent={
-        classIcon ? () => <Avatar url={classIcon} size="sm" /> : TwinIcon
+        iconUrl
+          ? () => <Avatar url={iconUrl} size="sm" unoptimized />
+          : TwinIcon
       }
       data={data}
       disabled={disabled}
       renderTooltip={
         withTooltip
-          ? (data) => <TwinResourceTooltip data={data} link={link} />
+          ? (data) => (
+              <TwinResourceTooltip data={data} link={link} iconUrl={iconUrl} />
+            )
           : undefined
       }
       getDisplayName={getTwinLinkLabel}
+      userAreaLink
       link={link}
     />
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Check, X } from "lucide-react";
+import { Check, Pencil, X } from "lucide-react";
 import { ReactNode, useContext, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -99,15 +99,15 @@ export function InPlaceEdit<T>({
     return (
       <div
         onClick={canUpdate ? handleEdit : undefined}
+        title={canUpdate ? undefined : "Not editable"}
         className={cn(
-          "flex min-h-10 flex-row items-center rounded-md",
-          // The editable-chip chrome (padding, dashed border, hover) is applied
-          // only when the field is editable. Without it, the read-only preview
-          // sits flush with plain cells instead of being offset by px-3 —
-          // otherwise the fields' margins visibly drift when there is no
-          // update permission.
-          canUpdate &&
-            "border-border hover:bg-muted/50 cursor-pointer border border-dashed px-3",
+          // One look for every in-field editor, editable or not, so the
+          // fields line up: an outline and a fill. Hovering tells them apart —
+          // a pencil on an editable field, a "not allowed" cursor otherwise.
+          "group/in-place border-border bg-muted/40 relative flex min-h-10 flex-row items-center rounded-md border px-3 transition-colors",
+          canUpdate
+            ? "hover:border-brand-500/50 hover:bg-muted/70 cursor-pointer pr-9"
+            : "cursor-not-allowed",
           className
         )}
       >
@@ -121,6 +121,13 @@ export function InPlaceEdit<T>({
               </div>
             )}
           </>
+        )}
+
+        {canUpdate && (
+          <Pencil
+            aria-hidden
+            className="text-muted-foreground pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 opacity-0 transition-opacity group-hover/in-place:opacity-100"
+          />
         )}
       </div>
     );

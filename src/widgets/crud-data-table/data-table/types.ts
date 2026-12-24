@@ -1,4 +1,4 @@
-import { ColumnDef, PaginationState } from "@tanstack/react-table";
+import { ColumnDef, PaginationState, RowData } from "@tanstack/react-table";
 import { ReactNode } from "react";
 
 import { PagedResponse, SortV1 } from "@/shared/api";
@@ -21,6 +21,14 @@ export type DataTableHandle = {
   // getFilterValues: () => PaginatedTableFilterValues | undefined;
   // setFilterValues: (values?: PaginatedTableFilterValues) => any;
 };
+
+declare module "@tanstack/react-table" {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  interface ColumnMeta<TData extends RowData, TValue> {
+    /** Numbers sit against the right edge, header and cells alike. */
+    align?: "right";
+  }
+}
 
 export interface DataTableRow<TData> extends Object, Identifiable {
   subRows?: TData[];
