@@ -101,12 +101,12 @@ export function InPlaceEdit<T>({
         onClick={canUpdate ? handleEdit : undefined}
         title={canUpdate ? undefined : "Not editable"}
         className={cn(
-          // One look for every in-field editor, editable or not, so the
-          // fields line up: an outline and a fill. Hovering tells them apart —
-          // a pencil on an editable field, a "not allowed" cursor otherwise.
-          "group/in-place border-border bg-muted/40 relative flex min-h-10 flex-row items-center rounded-md border px-3 transition-colors",
+          // One look for every in-field editor (Figma, WT011): the value at
+          // rest; on hover an editable field gets an outline, a fill and a
+          // pencil, a read-only one a "not allowed" cursor.
+          "group/in-place relative flex min-h-[26px] flex-row items-center rounded-lg border border-transparent px-2.5 text-sm transition-colors",
           canUpdate
-            ? "hover:border-brand-500/50 hover:bg-muted/70 cursor-pointer pr-9"
+            ? "hover:border-brand-soft hover:bg-sidebar cursor-pointer pr-8"
             : "cursor-not-allowed",
           className
         )}
@@ -126,7 +126,7 @@ export function InPlaceEdit<T>({
         {canUpdate && (
           <Pencil
             aria-hidden
-            className="text-muted-foreground pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 opacity-0 transition-opacity group-hover/in-place:opacity-100"
+            className="text-brand-500 pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 opacity-0 transition-opacity group-hover/in-place:opacity-100"
           />
         )}
       </div>
@@ -139,7 +139,11 @@ export function InPlaceEdit<T>({
       <form
         onSubmit={form.handleSubmit(handleConfirm)}
         onAbort={handleCancel}
-        className="flex w-full min-w-full flex-col space-y-1.5"
+        className={cn(
+          "flex w-full min-w-full flex-col gap-1",
+          // The field being edited is outlined in the brand colour.
+          "[&_:is(input,textarea,[role=combobox])]:border-brand-500"
+        )}
       >
         <AutoField
           info={valueInfo}
@@ -149,23 +153,25 @@ export function InPlaceEdit<T>({
           // TODO auto cancel edit on lost focus/on closed for popups
         />
 
-        <div className="flex w-full space-x-1">
-          <Button
-            type="submit"
-            variant="outline"
-            size="iconSm"
-            onClick={form.handleSubmit(handleConfirm)}
-          >
-            {isLoading ? <LoadingSpinner /> : <Check />}
-          </Button>
+        {/* Cancel and confirm sit under the field's right end. */}
+        <div className="flex w-full justify-end gap-[3px]">
           <Button
             type="reset"
             variant="outline"
             size="iconSm"
             onClick={handleCancel}
-            className="shadow-md"
+            className="border-brand-soft text-muted-foreground size-8 rounded-lg shadow-xs [&_svg]:size-4"
           >
             <X />
+          </Button>
+          <Button
+            type="submit"
+            variant="outline"
+            size="iconSm"
+            onClick={form.handleSubmit(handleConfirm)}
+            className="border-brand-soft text-brand-500 size-8 rounded-lg shadow-xs [&_svg]:size-4"
+          >
+            {isLoading ? <LoadingSpinner /> : <Check />}
           </Button>
         </div>
       </form>

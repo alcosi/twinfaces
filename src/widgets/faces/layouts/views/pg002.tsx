@@ -3,7 +3,13 @@ import { Suspense } from "react";
 import { FacePG002, fetchPG002Face } from "@/entities/face";
 import { withRedirectOnUnauthorized } from "@/features/auth";
 import { TabSkeleton } from "@/features/ui/skeletons";
-import { isNumber, isPopulatedArray, isUndefined, safe } from "@/shared/libs";
+import {
+  isNumber,
+  isPopulatedArray,
+  isPopulatedString,
+  isUndefined,
+  safe,
+} from "@/shared/libs";
 
 import { Tab, TabsLayout } from "../../../layout";
 import { StatusAlert, WidgetsContainer } from "../../components";
@@ -59,13 +65,16 @@ function toTabs(
 ): Tab[] {
   return [...(tabs ?? [])].sort(byOrder).map((tab) => {
     const children = toTabs(tab.children, twinId, true);
+    // An untranslated title arrives as "", not null: treat it as missing, or
+    // every such tab would share the key "".
+    const title = isPopulatedString(tab.title) ? tab.title : undefined;
 
     return {
       // Top-level keys are the URL hash, so they stay readable (and keep the
       // links that are already out there working); a nested key only has to
       // be unique within its bar.
-      key: nested ? tab.id! : normalizeTabKey(tab.title ?? tab.id!),
-      label: tab.title ?? "N/A",
+      key: nested ? tab.id! : normalizeTabKey(title ?? tab.id!),
+      label: title ?? "N/A",
       // Not sent when there is nothing to count.
       counter: tab.counter,
       content: (
