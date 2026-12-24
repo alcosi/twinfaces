@@ -6,7 +6,13 @@ import { cn } from "@/shared/libs";
  * Header cell content that centers itself once it wraps onto several lines.
  * Single-line headers stay left-aligned like the rest of the table.
  */
-export function HeaderLabel({ children }: { children: ReactNode }) {
+export function HeaderLabel({
+  children,
+  align,
+}: {
+  children: ReactNode;
+  align?: "right";
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [isMultiline, setIsMultiline] = useState(false);
 
@@ -31,7 +37,11 @@ export function HeaderLabel({ children }: { children: ReactNode }) {
       data-centered={isMultiline || undefined}
       className={cn(
         "group/header-label",
-        isMultiline ? "text-center" : "text-left"
+        isMultiline
+          ? "text-center"
+          : align === "right"
+            ? "text-right"
+            : "text-left"
       )}
     >
       {children}

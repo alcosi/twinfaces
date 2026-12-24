@@ -3,8 +3,10 @@
 import { css } from "@emotion/css";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ElementType, ReactNode, useCallback, useState } from "react";
 
+import { isAdminAreaPath } from "@/shared/config";
 import { cn, isFalsy, usePermissionsAccess } from "@/shared/libs";
 import {
   TooltipContent,
@@ -22,8 +24,10 @@ type ResourceLinkContentProps = {
   backgroundColor?: string;
   fontColor?: string;
   hideIcon?: boolean;
-  /** Status-style pill: rounded, accent text, small icon (Figma status badge). */
+  /** Status-style badge: accent text, small icon (Figma status badge). */
   pill?: boolean;
+  /** No outline, no link: the icon and the name as plain text. */
+  plain?: boolean;
 };
 
 type ResourceLinkProps<T> = {
@@ -31,6 +35,14 @@ type ResourceLinkProps<T> = {
   renderTooltip?: (data: T) => ReactNode;
   getDisplayName: (data: T) => string;
   link: string;
+  /**
+   * Stays a link in the user area too — twins and users. Every other resource
+   * (data list options, statuses, classes, …) leads to an admin page, so in
+   * the user area it is shown as plain text rather than a disabled link. A
+   * user-area link opens unless the user lacks the right for its route;
+   * `disabled` only applies in the admin area.
+   */
+  userAreaLink?: boolean;
 } & Pick<
   ResourceLinkContentProps,
   | "IconComponent"
@@ -49,22 +61,32 @@ function ResourceLinkContent({
   fontColor,
   hideIcon,
   pill,
+  plain,
 }: ResourceLinkContentProps) {
-  const styles = pill
+  // Every outlined link has the same shape (the user link's); a status only
+  // keeps its accent text and smaller icon.
+  const styles = plain
     ? {
-        base: "inline-flex items-center h-6 max-w-full border border-border rounded-[14px] bg-background pl-2 pr-2.5 transition-colors",
+        base: "inline-flex items-center h-6 max-w-full",
         borderColor: "",
-        hover: disabled ? "" : "hover:border-link-enabled",
-        text: "text-brand-500",
+        hover: "",
+        text: "text-foreground",
       }
-    : {
-        base: "inline-flex items-center h-6 max-w-full border border-border rounded-lg px-2 transition-colors",
-        borderColor: disabled ? "border-link-disabled" : "",
-        hover: disabled
-          ? "hover:border-link-disabled"
-          : "hover:border-link-enabled",
-        text: disabled ? "text-link-disabled" : "text-link-enabled",
-      };
+    : pill
+      ? {
+          base: "inline-flex items-center h-6 max-w-full border border-border rounded-lg bg-background pl-2 pr-2.5 transition-colors",
+          borderColor: "",
+          hover: disabled ? "" : "hover:border-link-enabled",
+          text: "text-brand-500",
+        }
+      : {
+          base: "inline-flex items-center h-6 max-w-full border border-border rounded-lg px-2 transition-colors",
+          borderColor: disabled ? "border-link-disabled" : "",
+          hover: disabled
+            ? "hover:border-link-disabled"
+            : "hover:border-link-enabled",
+          text: disabled ? "text-link-disabled" : "text-link-enabled",
+        };
 
   return (
     <div
@@ -73,11 +95,15 @@ function ResourceLinkContent({
         styles.borderColor,
         styles.hover,
         styles.text,
-        disabled ? "cursor-not-allowed" : "cursor-pointer",
+        plain
+          ? "cursor-default"
+          : disabled
+            ? "cursor-not-allowed"
+            : "cursor-pointer",
         css`
           background-color: ${backgroundColor};
           &:hover {
-            border-color: ${fontColor};
+            border-color: ${plain ? "transparent" : fontColor};
           }
         `
       )}
@@ -123,8 +149,11 @@ export function ResourceLink<T>({
   fontColor,
   hideIcon,
   pill,
+  userAreaLink,
 }: ResourceLinkProps<T>) {
   const { canForRoute } = usePermissionsAccess();
+  const isAdminArea = isAdminAreaPath(usePathname());
+  const plain = !isAdminArea && !userAreaLink;
   const displayName = getDisplayName(data);
 
   // The tooltip is controlled only so that a menu inside it can hold it open:
@@ -142,7 +171,8 @@ export function ResourceLink<T>({
 
   // Disable the link when the user lacks the *_MANAGE permission for the route
   // it points to. An explicit `disabled` prop still wins.
-  const isDisabled = disabled || !canForRoute(link, "MANAGE");
+  const isDisabled =
+    plain || (isAdminArea && disabled) || !canForRoute(link, "MANAGE");
 
   const ResourceLinkWrapper = isDisabled ? (
     <ResourceLinkContent
@@ -153,6 +183,7 @@ export function ResourceLink<T>({
       fontColor={fontColor}
       hideIcon={hideIcon}
       pill={pill}
+      plain={plain}
     />
   ) : (
     <Link

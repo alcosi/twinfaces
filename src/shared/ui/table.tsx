@@ -106,7 +106,7 @@ const TableCell = React.forwardRef<
     <td
       ref={ref}
       className={cn(
-        "text-foreground border-divider h-12 border-r p-2 align-middle text-base last:border-r-0 [&:has([role=checkbox])]:pr-0",
+        "text-foreground border-divider h-12 border-r p-2 align-middle text-sm last:border-r-0 [&:has([role=checkbox])]:pr-0",
         className
       )}
       {...props}

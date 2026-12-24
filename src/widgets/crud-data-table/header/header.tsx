@@ -170,7 +170,7 @@ function CrudDataTableHeaderComponent<
     <div className="mb-4 flex items-center justify-between gap-4">
       <div className="flex min-w-0 items-center gap-4">
         {title && (
-          <h2 className="text-muted-foreground truncate text-2xl leading-9 font-normal">
+          <h2 className="text-muted-foreground truncate text-xl leading-9 font-normal">
             {title}
           </h2>
         )}

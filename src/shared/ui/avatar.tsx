@@ -29,6 +29,8 @@ interface Props extends VariantProps<typeof variants> {
   url: string;
   alt?: string;
   className?: string;
+  /** Serve the file as is: SVG icons and http storage links skip the optimizer. */
+  unoptimized?: boolean;
 }
 
 export const Avatar: React.FC<Props> = ({
@@ -37,6 +39,7 @@ export const Avatar: React.FC<Props> = ({
   url,
   alt = "Avatar",
   className,
+  unoptimized,
 }) => {
   return (
     <Image
@@ -45,6 +48,7 @@ export const Avatar: React.FC<Props> = ({
       alt={alt}
       width={800}
       height={500}
+      unoptimized={unoptimized}
     />
   );
 };

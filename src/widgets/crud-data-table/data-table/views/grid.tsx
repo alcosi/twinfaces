@@ -53,7 +53,11 @@ export function DataTableGridHeader<TData extends DataTableRow<TData>>({
             return (
               <TableHead
                 key={header.id}
-                className={getStickyActionsClass(header.column.id, "head")}
+                className={cn(
+                  getStickyActionsClass(header.column.id, "head"),
+                  header.column.columnDef.meta?.align === "right" &&
+                    "text-right"
+                )}
               >
                 {isActions && columnManager ? (
                   // Jira-style: the actions column header hosts the
@@ -61,7 +65,7 @@ export function DataTableGridHeader<TData extends DataTableRow<TData>>({
                   <div className="flex justify-end">{columnManager}</div>
                 ) : (
                   !header.isPlaceholder && (
-                    <HeaderLabel>
+                    <HeaderLabel align={header.column.columnDef.meta?.align}>
                       {flexRender(
                         header.column.columnDef.header,
                         header.getContext()
@@ -105,6 +109,7 @@ export function DataTableGridRow<TData extends DataTableRow<TData>>({
             style={index === 0 ? firstCellStyle : undefined}
             className={cn(
               getStickyActionsClass(cell.column.id, "cell"),
+              cell.column.columnDef.meta?.align === "right" && "text-right",
               // The sticky actions cell keeps an opaque base so scrolled
               // content can't show through it. The row-hover tint is layered
               // via an overlay (instead of a semi-transparent cell bg) so it
@@ -206,7 +211,7 @@ export function DataTableGrid<TData extends DataTableRow<TData>>({
   }
 
   return (
-    <table className="w-full caption-bottom text-base">
+    <table className="w-full caption-bottom text-sm">
       <DataTableGridHeader table={table} columnManager={columnManager} />
       <TableBody>{renderTableBodyRows()}</TableBody>
     </table>

@@ -11,6 +11,8 @@ import { RequireFields } from "@/shared/libs";
 type TwinSchema = components["schemas"]["TwinV2"];
 
 type TwinRelations = {
+  /** The twin's icon URL: its own, else its class's (iconResourceId → resourceMap). */
+  iconUrl?: string;
   twinClass?: TwinClass_DETAILED;
   status?: TwinStatus;
   authorUser?: User;
