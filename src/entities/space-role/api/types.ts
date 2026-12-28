@@ -66,6 +66,9 @@ export type SpaceRoleUserSortField = SpaceRoleUserSort["sortField"];
 export type SpaceRoleUserGroupField = NonNullable<
   components["schemas"]["SpaceRoleUsersGroupConfiguredRqV1"]["groupFields"]
 >[number];
-/** One group of members; the role comes hydrated, users and twins as ids. */
+/** One group of members, with its role and user from the same response. */
 export type SpaceRoleUserGroup =
-  components["schemas"]["SpaceRoleUsersGroupV1"] & { spaceRole?: SpaceRole };
+  components["schemas"]["SpaceRoleUsersGroupV1"] & {
+    spaceRole?: SpaceRole;
+    user?: User;
+  };

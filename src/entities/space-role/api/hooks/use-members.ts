@@ -1,9 +1,7 @@
 import { PaginationState } from "@tanstack/react-table";
 import { useCallback, useContext } from "react";
 
-import { User, useDomainUserSearchV1 } from "@/entities/user";
 import { PagedResponse, PrivateApiContext } from "@/shared/api";
-import { isPopulatedString } from "@/shared/libs";
 
 import {
   SpaceRole,
@@ -23,13 +21,10 @@ type ConfiguredSearch = {
 
 /**
  * The members of a twin (users in its space roles) by a configured search,
- * with their users and roles. The search response carries the roles; users it
- * does not bring along are looked up in one request per page.
+ * with their users and roles, all from the one search response.
  */
 export function useSpaceRoleUserSearchConfigured() {
   const api = useContext(PrivateApiContext);
-  const { searchUsers } = useDomainUserSearchV1();
-
   const searchMembers = useCallback(
     async ({
       searchId,
@@ -53,32 +48,7 @@ export function useSpaceRoleUserSearchConfigured() {
       }
 
       const members = data.spaceRoleUsers ?? [];
-      const userMap: Record<string, User | undefined> = {
-        ...data.relatedObjects?.userMap,
-      };
-
-      const missing = [
-        ...new Set(
-          members
-            .flatMap((member) => [member.userId, member.createdByUserId])
-            .filter(isPopulatedString)
-            .filter((id) => !userMap[id])
-        ),
-      ];
-      if (missing.length > 0) {
-        try {
-          const found = await searchUsers({
-            filters: { userIdList: missing },
-            pagination: { pageIndex: 0, pageSize: missing.length },
-          });
-          for (const { user } of found.data) {
-            if (user?.id) userMap[user.id] = user;
-          }
-        } catch {
-          // Members still list, by id, without their users.
-        }
-      }
-
+      const userMap = data.relatedObjects?.userMap;
       const roleMap = data.relatedObjects?.spaceRoleMap as
         | Record<string, SpaceRole>
         | undefined;
@@ -86,9 +56,9 @@ export function useSpaceRoleUserSearchConfigured() {
       return {
         data: members.map((member) => ({
           ...member,
-          user: member.userId ? userMap[member.userId] : undefined,
+          user: member.userId ? userMap?.[member.userId] : undefined,
           createdByUser: member.createdByUserId
-            ? userMap[member.createdByUserId]
+            ? userMap?.[member.createdByUserId]
             : undefined,
           spaceRole: member.spaceRoleId
             ? roleMap?.[member.spaceRoleId]
@@ -97,7 +67,7 @@ export function useSpaceRoleUserSearchConfigured() {
         pagination: data.pagination ?? {},
       };
     },
-    [api, searchUsers]
+    [api]
   );
 
   return { searchMembers };
@@ -135,10 +105,12 @@ export function useSpaceRoleUserGroupConfigured() {
       const roleMap = data.relatedObjects?.spaceRoleMap as
         | Record<string, SpaceRole>
         | undefined;
+      const userMap = data.relatedObjects?.userMap;
       const items = (data.groups ?? []).map((group) => ({
         ...group,
         count: group.count ?? 0,
         spaceRole: group.spaceRoleId ? roleMap?.[group.spaceRoleId] : undefined,
+        user: group.userId ? userMap?.[group.userId] : undefined,
       }));
 
       return { items, total: data.pagination?.total ?? items.length };

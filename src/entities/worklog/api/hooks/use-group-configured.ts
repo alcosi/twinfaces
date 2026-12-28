@@ -36,7 +36,14 @@ export const useWorklogGroupConfigured = () => {
         throw new Error("Failed to count worklogs due to API error");
       }
 
-      const items = data.groups ?? [];
+      const userMap = data.relatedObjects?.userMap;
+      const items = (data.groups ?? []).map((group) => ({
+        ...group,
+        user: group.userId ? userMap?.[group.userId] : undefined,
+        authorUser: group.authorUserId
+          ? userMap?.[group.authorUserId]
+          : undefined,
+      }));
       return { items, total: data.pagination?.total ?? items.length };
     },
     [api]

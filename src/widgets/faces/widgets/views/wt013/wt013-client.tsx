@@ -23,7 +23,7 @@ import {
 } from "@/entities/space-role";
 import { useUserConfiguredSelectAdapterFactory } from "@/entities/user";
 import { useActionDialogs } from "@/features/ui/action-dialogs";
-import { UserIdResourceLink, UserResourceLink } from "@/features/user/ui";
+import { UserResourceLink } from "@/features/user/ui";
 import { PagedResponse, SortV1 } from "@/shared/api";
 import {
   FIRST_ID_EXTRACTOR,
@@ -198,9 +198,12 @@ export function WT013Client({
             label: "User",
             groupField: "userId",
             getValue: (g) => g.userId,
-            // The group brings only the user's id.
             renderLabel: (g) =>
-              g.userId && <UserIdResourceLink id={g.userId} />,
+              g.user ? (
+                <UserResourceLink data={g.user} withTooltip />
+              ) : (
+                g.userId
+              ),
             narrow: narrowBy.idList<SpaceRoleUserFilters>("userIdList"),
           },
         ],
