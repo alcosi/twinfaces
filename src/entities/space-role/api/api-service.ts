@@ -13,6 +13,10 @@ import {
 } from "@/entities/space-role";
 import { ApiSettings, getApiDomainHeaders } from "@/shared/api";
 
+// The members' users (and who added them) in relatedObjects.userMap. Not in
+// the generated schema yet, so kept out of its query type.
+const SPACE_ROLE_USER_USER_MODE = { showSpaceRoleUser2UserMode: "DETAILED" };
+
 export function createPermissionSpaceRoleApi(settings: ApiSettings) {
   async function search({
     pagination,
@@ -159,6 +163,7 @@ export function createPermissionSpaceRoleApi(settings: ApiSettings) {
             lazyRelation: false,
             showSpaceRoleUserMode: "DETAILED",
             showSpaceRoleUser2SpaceRoleMode: "DETAILED",
+            ...SPACE_ROLE_USER_USER_MODE,
             offset: pagination.pageIndex * pagination.pageSize,
             limit: pagination.pageSize,
           },
@@ -191,7 +196,9 @@ export function createPermissionSpaceRoleApi(settings: ApiSettings) {
           path: { searchId },
           query: {
             lazyRelation: false,
+            showSpaceRoleUserMode: "DETAILED",
             showSpaceRoleUser2SpaceRoleMode: "DETAILED",
+            ...SPACE_ROLE_USER_USER_MODE,
             offset,
             limit,
           },

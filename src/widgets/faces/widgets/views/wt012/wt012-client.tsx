@@ -24,7 +24,7 @@ import {
   useWorklogSearchConfigured,
 } from "@/entities/worklog";
 import { useActionDialogs } from "@/features/ui/action-dialogs";
-import { UserIdResourceLink, UserResourceLink } from "@/features/user/ui";
+import { UserResourceLink } from "@/features/user/ui";
 import { PagedResponse, SortV1 } from "@/shared/api";
 import {
   isPopulatedString,
@@ -252,9 +252,12 @@ export function WT012Client({
             label: "User",
             groupField: "userId",
             getValue: (g) => g.userId,
-            // The group brings only the user's id.
             renderLabel: (g) =>
-              g.userId && <UserIdResourceLink id={g.userId} />,
+              g.user ? (
+                <UserResourceLink data={g.user} withTooltip />
+              ) : (
+                g.userId
+              ),
             narrow: narrowBy.idList<WorklogFilters>("userIdList"),
           },
           {
@@ -263,7 +266,11 @@ export function WT012Client({
             groupField: "authorUserId",
             getValue: (g) => g.authorUserId,
             renderLabel: (g) =>
-              g.authorUserId && <UserIdResourceLink id={g.authorUserId} />,
+              g.authorUser ? (
+                <UserResourceLink data={g.authorUser} withTooltip />
+              ) : (
+                g.authorUserId
+              ),
             narrow: narrowBy.idList<WorklogFilters>("authorUserIdList"),
           },
         ],

@@ -85,7 +85,14 @@ export function createWorklogApi(settings: ApiSettings) {
           TimeZone: getClientTimeZone(),
         },
         path: { searchId },
-        query: { offset, limit },
+        // The grouped users come back in relatedObjects.
+        query: {
+          lazyRelation: false,
+          showWorklogMode: "DETAILED",
+          showWorklog2UserMode: "DETAILED",
+          offset,
+          limit,
+        },
       },
       body: {
         params,

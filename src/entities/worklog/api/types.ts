@@ -21,7 +21,11 @@ export type WorklogAction = NonNullable<Worklog["worklogActions"]>[number];
 /** Narrows a configured worklog search (its `narrow`). */
 export type WorklogFilters = components["schemas"]["WorklogSearchV1"];
 
-export type WorklogGroup = components["schemas"]["WorklogGroupV1"];
+/** One group of entries, with its users from the same response. */
+export type WorklogGroup = components["schemas"]["WorklogGroupV1"] & {
+  user?: User;
+  authorUser?: User;
+};
 export type WorklogGroupField = NonNullable<
   components["schemas"]["WorklogGroupConfiguredRqV1"]["groupFields"]
 >[number];
