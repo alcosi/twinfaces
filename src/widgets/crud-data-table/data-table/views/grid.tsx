@@ -5,8 +5,10 @@ import { ChevronDown, ChevronRight } from "lucide-react";
 import React, {
   CSSProperties,
   ReactNode,
+  PointerEvent as ReactPointerEvent,
   useLayoutEffect,
   useRef,
+  useState,
 } from "react";
 
 import { cn, isEmptyArray, isPopulatedArray } from "@/shared/libs";
@@ -18,6 +20,7 @@ import {
   TableRow,
 } from "@/shared/ui/table";
 
+import { useColumnWidths } from "../column-widths";
 import { DataTableRow } from "../types";
 import { HeaderLabel } from "./header-label";
 import { RowContextMenu } from "./row-context-menu";
@@ -64,8 +67,15 @@ function getPinnedProps<TData>(
     className: cn(
       "sticky",
       type === "head" ? "top-0 z-30 bg-brand-soft" : "z-10 bg-background",
-      // A hairline marks where the scrolling part slides under.
-      isLast && "shadow-[inset_-1px_0_0_var(--color-border)]"
+      // With collapsed borders the table, not the cell, paints the cell's
+      // right border, so a sticky cell leaves it behind and the scrolled
+      // content shows through that 1px. The cell draws its own divider
+      // instead; the last pinned one marks where the scrolling part slides
+      // under.
+      "border-r-0",
+      isLast
+        ? "shadow-[inset_-1px_0_0_var(--color-border)]"
+        : "shadow-[inset_-1px_0_0_var(--color-divider)]"
     ),
     style: { left: `var(--pin-left-${index}, 0px)` },
   };
@@ -100,6 +110,82 @@ function usePinnedOffsets(
   }, [theadRef, pinnedKey]);
 }
 
+/** The narrowest a column can be dragged to. */
+const MIN_COLUMN_WIDTH = 48;
+
+/**
+ * The drag handle on a header cell's right edge. Dragging sets the column's
+ * width, a double click gives the column back its own width. The column
+ * still never gets narrower than its content allows: a table cell can wrap
+ * its text, but not below its longest word.
+ */
+function ColumnResizeHandle({
+  onResize,
+  onResizeEnd,
+  onReset,
+}: {
+  onResize: (width: number) => void;
+  onResizeEnd: (width: number) => void;
+  onReset: () => void;
+}) {
+  const [resizing, setResizing] = useState(false);
+
+  function handlePointerDown(event: ReactPointerEvent<HTMLDivElement>) {
+    if (event.button !== 0) return;
+    // Keeps the drag from selecting header text or reaching the sort button.
+    event.preventDefault();
+    event.stopPropagation();
+
+    const handle = event.currentTarget;
+    const cell = handle.closest("th");
+    if (!cell) return;
+
+    const startX = event.clientX;
+    const startWidth = cell.getBoundingClientRect().width;
+    let width = startWidth;
+    let moved = false;
+    handle.setPointerCapture(event.pointerId);
+    setResizing(true);
+
+    function onMove(moveEvent: PointerEvent) {
+      width = Math.max(
+        MIN_COLUMN_WIDTH,
+        Math.round(startWidth + moveEvent.clientX - startX)
+      );
+      moved = true;
+      onResize(width);
+    }
+
+    function onUp() {
+      handle.removeEventListener("pointermove", onMove);
+      handle.removeEventListener("pointerup", onUp);
+      handle.removeEventListener("pointercancel", onUp);
+      setResizing(false);
+      if (moved) onResizeEnd(width);
+    }
+
+    handle.addEventListener("pointermove", onMove);
+    handle.addEventListener("pointerup", onUp);
+    handle.addEventListener("pointercancel", onUp);
+  }
+
+  return (
+    <div
+      role="separator"
+      aria-orientation="vertical"
+      aria-label="Resize column"
+      data-resizing={resizing ? "" : undefined}
+      onPointerDown={handlePointerDown}
+      onClick={(event) => event.stopPropagation()}
+      onDoubleClick={(event) => {
+        event.stopPropagation();
+        onReset();
+      }}
+      className="after:bg-brand-500 absolute top-0 right-0 z-10 h-full w-2 cursor-col-resize touch-none select-none after:absolute after:inset-y-2 after:right-0 after:w-0.5 after:rounded-full after:opacity-0 after:transition-opacity hover:after:opacity-100 data-[resizing]:after:opacity-100"
+    />
+  );
+}
+
 /**
  * The sticky header of the table view. Shared with the grouped table, which
  * renders its rows group by group under the same header.
@@ -119,6 +205,11 @@ export function DataTableGridHeader<TData extends DataTableRow<TData>>({
     .join("|");
   usePinnedOffsets(theadRef, pinnedKey);
 
+  const columnWidths = useColumnWidths();
+  // The width being dragged lives here until the drag ends, so only the
+  // header re-renders on each move; the table's settings get the final one.
+  const [dragged, setDragged] = useState<{ id: string; width: number }>();
+
   return (
     <TableHeader
       ref={theadRef}
@@ -127,15 +218,27 @@ export function DataTableGridHeader<TData extends DataTableRow<TData>>({
       {table.getHeaderGroups().map((headerGroup) => (
         <TableRow key={headerGroup.id}>
           {headerGroup.headers.map((header, index) => {
-            const isActions = header.column.id === "actions";
+            const columnId = header.column.id;
+            const isActions = columnId === "actions";
             const pinned = getPinnedProps(leafColumns, index, "head");
+            const resizable = Boolean(columnWidths) && !isActions;
+            const width =
+              dragged?.id === columnId
+                ? dragged.width
+                : columnWidths?.widths[columnId];
 
             return (
               <TableHead
                 key={header.id}
                 data-pinned={pinned.style ? "" : undefined}
-                style={pinned.style}
+                style={{
+                  ...pinned.style,
+                  ...(width ? { width, minWidth: width } : {}),
+                }}
                 className={cn(
+                  // The resize handle is placed against the cell; sticky
+                  // cells are positioned already and keep `sticky`.
+                  resizable && "relative",
                   pinned.className,
                   getStickyActionsClass(header.column.id, "head"),
                   header.column.columnDef.meta?.align === "right" &&
@@ -155,6 +258,21 @@ export function DataTableGridHeader<TData extends DataTableRow<TData>>({
                       )}
                     </HeaderLabel>
                   )
+                )}
+                {resizable && columnWidths && (
+                  <ColumnResizeHandle
+                    onResize={(next) =>
+                      setDragged({ id: columnId, width: next })
+                    }
+                    onResizeEnd={(next) => {
+                      columnWidths.onWidthChange(columnId, next);
+                      setDragged(undefined);
+                    }}
+                    onReset={() => {
+                      setDragged(undefined);
+                      columnWidths.onWidthChange(columnId, undefined);
+                    }}
+                  />
                 )}
               </TableHead>
             );

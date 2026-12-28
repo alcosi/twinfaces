@@ -12,11 +12,18 @@ import { TwinIcon } from "../twin-icon";
 type Props = {
   data: Twin;
   link: string;
-  /** The twin's icon, as its link shows it; the generic one without. */
+  /** The twin's icon, as its link shows it. */
   iconUrl?: string;
+  /** Without `iconUrl`, the generic twin icon; else no icon. */
+  fallbackIcon?: boolean;
 };
 
-export function TwinResourceTooltip({ data, link, iconUrl }: Props) {
+export function TwinResourceTooltip({
+  data,
+  link,
+  iconUrl,
+  fallbackIcon = true,
+}: Props) {
   return (
     <ResourceLinkTooltip uuid={data.id!} link={link}>
       <ResourceLinkTooltip.Header
@@ -24,9 +31,9 @@ export function TwinResourceTooltip({ data, link, iconUrl }: Props) {
         iconSource={
           iconUrl ? (
             <Avatar url={iconUrl} alt={data.name ?? "Icon"} unoptimized />
-          ) : (
+          ) : fallbackIcon ? (
             TwinIcon
-          )
+          ) : undefined
         }
       />
 

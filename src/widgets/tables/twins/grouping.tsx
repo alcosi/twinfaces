@@ -71,7 +71,8 @@ export const TWIN_GROUP_FIELDS: CountGroupField<TwinCountGroup, TwinFilters>[] =
       label: "Head",
       groupField: TWIN_SELF_FIELD_KEY_TO_ID_MAP.headTwinId,
       getValue: (g) => g.headTwinId,
-      getText: (g) => g.headTwin?.name,
+      // Head groups read like the head links: by main alias (TWINS-987).
+      getText: (g) => g.headTwin && getTwinLinkLabel(g.headTwin),
       renderLabel: (g) =>
         g.headTwin && <TwinResourceLink data={g.headTwin} withTooltip />,
       narrow: narrowBy.idList<TwinFilters>("headTwinIdList"),

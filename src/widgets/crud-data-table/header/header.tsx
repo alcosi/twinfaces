@@ -28,6 +28,8 @@ export type TableViewState = {
   groupFieldKeys?: string[];
   layoutMode: "grid" | "list";
   sort?: SortV1;
+  /** Column widths the user dragged, by column id, in pixels. */
+  columnWidths?: Record<string, number>;
 };
 
 export type TableViewStateUpdate = Partial<Omit<TableViewState, "filters">> & {

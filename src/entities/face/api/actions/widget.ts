@@ -17,6 +17,7 @@ import {
   FaceWT010ViewRs,
   FaceWT011ViewRs,
   FaceWT012ViewRs,
+  FaceWT013ViewRs,
 } from "../types";
 
 type FetchFaceOptions = {
@@ -35,6 +36,7 @@ type FetchFaceOptions = {
     | "/private/face/wt010/{faceId}/v1"
     | "/private/face/wt011/{faceId}/v1"
     | "/private/face/wt012/{faceId}/v1"
+    | "/private/face/wt013/{faceId}/v1"
     | "/private/face/tc001/{faceId}/v1";
   query: Record<string, string>;
 };
@@ -263,6 +265,23 @@ export async function fetchWT012Face(
     faceId,
     // The pointed twin's actions decide whether time can be logged on it
     // (WORKLOG_ADD) and for someone else (WORKLOG_ADD_ALIEN).
+    query: {
+      showFaceWidget2TwinMode: "DETAILED",
+      showTwinActionMode: "SHOW",
+    },
+  });
+}
+
+export async function fetchWT013Face(
+  faceId: string,
+  twinId: string
+): Promise<FaceWT013ViewRs> {
+  return fetchFace<FaceWT013ViewRs>({
+    endpoint: "/private/face/wt013/{faceId}/v1",
+    twinId,
+    faceId,
+    // The pointed twin's actions will gate adding members
+    // (SPACE_ROLE_MEMBER_MANAGE, a separate ticket).
     query: {
       showFaceWidget2TwinMode: "DETAILED",
       showTwinActionMode: "SHOW",

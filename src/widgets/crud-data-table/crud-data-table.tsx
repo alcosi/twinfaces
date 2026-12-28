@@ -38,6 +38,7 @@ import {
 } from "./chart-view";
 import { CHART_FETCH_LIMIT, DEFAULT_PAGE_SIZES } from "./constans";
 import {
+  ColumnWidthsProvider,
   DataTable,
   DataTableHandle,
   DataTableProps,
@@ -184,6 +185,17 @@ function CrudDataTableInternal<TData extends DataTableRow<TData>, TValue>(
         sort: settings.sort,
       }),
     [updateViewSettings]
+  );
+
+  const columnWidths = viewSettings.columnWidths;
+  const handleColumnWidthChange = useCallback(
+    (columnId: string, width: number | undefined) => {
+      const next = { ...columnWidths };
+      if (width === undefined) delete next[columnId];
+      else next[columnId] = width;
+      updateViewSettings({ columnWidths: next });
+    },
+    [columnWidths, updateViewSettings]
   );
 
   const tableRef = useRef<DataTableHandle>(null);
@@ -519,44 +531,49 @@ function CrudDataTableInternal<TData extends DataTableRow<TData>, TValue>(
         />
       </div>
 
-      {chartMode && hasChartView ? (
-        <div className="min-h-0 flex-1 overflow-y-auto">
-          <TableChartView
-            groupings={chartGroupings}
-            refreshSignal={chartRefreshSignal}
-            defaultSelectedKeys={defaultGroupFieldKeys}
+      <ColumnWidthsProvider
+        widths={columnWidths ?? {}}
+        onWidthChange={handleColumnWidthChange}
+      >
+        {chartMode && hasChartView ? (
+          <div className="min-h-0 flex-1 overflow-y-auto">
+            <TableChartView
+              groupings={chartGroupings}
+              refreshSignal={chartRefreshSignal}
+              defaultSelectedKeys={defaultGroupFieldKeys}
+            />
+          </div>
+        ) : isGrouped && grouping ? (
+          <GroupedTable
+            ref={tableRef}
+            grouping={grouping}
+            fieldKeys={activeGroupFieldKeys}
+            context={groupingContext}
+            columns={visibleColumns}
+            getRowId={props.getRowId}
+            onRowClick={disableRowClick ? undefined : handleOnRowClick}
+            getRowHref={resolveRowHref}
+            columnManager={columnManager}
+            sort={viewSettings.sort}
+            onSortChange={(s) => updateViewSettings({ sort: s })}
+            renderGroupActions={renderGroupActions}
           />
-        </div>
-      ) : isGrouped && grouping ? (
-        <GroupedTable
-          ref={tableRef}
-          grouping={grouping}
-          fieldKeys={activeGroupFieldKeys}
-          context={groupingContext}
-          columns={visibleColumns}
-          getRowId={props.getRowId}
-          onRowClick={disableRowClick ? undefined : handleOnRowClick}
-          getRowHref={resolveRowHref}
-          columnManager={columnManager}
-          sort={viewSettings.sort}
-          onSortChange={(s) => updateViewSettings({ sort: s })}
-          renderGroupActions={renderGroupActions}
-        />
-      ) : (
-        <DataTable
-          ref={tableRef}
-          {...props}
-          columns={visibleColumns}
-          fetcher={fetchWrapper}
-          pageSizes={pageSizes}
-          onRowClick={disableRowClick ? undefined : handleOnRowClick}
-          getRowHref={resolveRowHref}
-          layoutMode={viewSettings.layoutMode}
-          sort={viewSettings.sort}
-          onSortChange={(s) => updateViewSettings({ sort: s })}
-          columnManager={columnManager}
-        />
-      )}
+        ) : (
+          <DataTable
+            ref={tableRef}
+            {...props}
+            columns={visibleColumns}
+            fetcher={fetchWrapper}
+            pageSizes={pageSizes}
+            onRowClick={disableRowClick ? undefined : handleOnRowClick}
+            getRowHref={resolveRowHref}
+            layoutMode={viewSettings.layoutMode}
+            sort={viewSettings.sort}
+            onSortChange={(s) => updateViewSettings({ sort: s })}
+            columnManager={columnManager}
+          />
+        )}
+      </ColumnWidthsProvider>
 
       <CrudDataTableDialog
         ref={dialogRef}

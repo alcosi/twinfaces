@@ -67,6 +67,7 @@ export type FaceWT011Section =
 export type FaceWT011Row = components["schemas"]["FaceConfigWT011RowV1"];
 export type FaceWT011Field = components["schemas"]["FaceConfigWT011FieldV1"];
 export type FaceWT012 = components["schemas"]["FaceConfigWT012v1"];
+export type FaceWT013 = components["schemas"]["FaceConfigWT013v1"];
 export type FaceTC001 = components["schemas"]["FaceConfigTC001v1"];
 
 export type FaceWT002Button = components["schemas"]["FaceConfigWT002ButtonV1"];
@@ -84,4 +85,5 @@ export type FaceWT008ViewRs = components["schemas"]["FaceConfigWT008ViewRsV1"];
 export type FaceWT010ViewRs = components["schemas"]["FaceConfigWT010ViewRsV1"];
 export type FaceWT011ViewRs = components["schemas"]["FaceConfigWT011ViewRsV1"];
 export type FaceWT012ViewRs = components["schemas"]["FaceConfigWT012ViewRsV1"];
+export type FaceWT013ViewRs = components["schemas"]["FaceConfigWT013ViewRsV1"];
 export type FaceTC001ViewRs = components["schemas"]["FaceConfigTC001ViewRsV1"];

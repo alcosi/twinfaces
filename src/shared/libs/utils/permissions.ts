@@ -86,6 +86,11 @@ const CORE_ROUTE_PERMISSION_PREFIX_MAP: Record<string, string[]> = {
   // permission, and cache eviction needs SYSTEM_CACHE_EVICT.
   system: [],
 
+  //? NOTE WT013 members (user area): no route permission. Adding is to be
+  // gated by the twin's SPACE_ROLE_MEMBER_MANAGE action once the backend has
+  // it; until then the manage endpoint checks its own permission on submit.
+  "wt013-members": [],
+
   //? OTHERS
 };
 

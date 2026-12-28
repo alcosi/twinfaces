@@ -136,7 +136,7 @@ export function WorklogFormDialog({
         onOpenChange(next);
       }}
     >
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-md" aria-describedby={undefined}>
         <DialogHeader>
           <DialogTitle>{worklog ? "Edit worklog" : "Log time"}</DialogTitle>
         </DialogHeader>
@@ -144,47 +144,51 @@ export function WorklogFormDialog({
         <Form {...form}>
           <form
             onSubmit={form.handleSubmit(handleSubmit)}
-            className="flex flex-col gap-4"
+            className="flex flex-col"
           >
-            <div className="grid grid-cols-2 gap-3">
-              <TextFormField
+            {/* The dialog brings no padding of its own: the body sets it,
+                like the header and the footer do. */}
+            <div className="flex flex-col gap-4 px-6 py-5">
+              <div className="grid grid-cols-2 gap-3">
+                <TextFormField
+                  control={form.control}
+                  name="duration"
+                  label="Time spent"
+                  placeholder="1h 30m"
+                  autoFocus
+                  required
+                />
+                <TextFormField
+                  control={form.control}
+                  name="loggedAt"
+                  label="Date"
+                  type="date"
+                  required
+                />
+              </div>
+
+              {userAdapter && (
+                <ComboboxFormField
+                  control={form.control}
+                  name="userId"
+                  label="Log for"
+                  description="Leave empty to log the time as yours."
+                  selectPlaceholder="Me"
+                  searchPlaceholder="Search users..."
+                  noItemsText="No users found"
+                  {...userAdapter}
+                />
+              )}
+
+              <TextAreaFormField
                 control={form.control}
-                name="duration"
-                label="Time spent"
-                placeholder="1h 30m"
-                autoFocus
-                required
-              />
-              <TextFormField
-                control={form.control}
-                name="loggedAt"
-                label="Date"
-                type="date"
-                required
+                name="description"
+                label="Description"
+                placeholder="What was done"
               />
             </div>
 
-            {userAdapter && (
-              <ComboboxFormField
-                control={form.control}
-                name="userId"
-                label="Log for"
-                description="Leave empty to log the time as yours."
-                selectPlaceholder="Me"
-                searchPlaceholder="Search users..."
-                noItemsText="No users found"
-                {...userAdapter}
-              />
-            )}
-
-            <TextAreaFormField
-              control={form.control}
-              name="description"
-              label="Description"
-              placeholder="What was done"
-            />
-
-            <DialogFooter>
+            <DialogFooter className="bg-background rounded-b-2xl p-4 sm:justify-end">
               <Button
                 type="button"
                 variant="outline"

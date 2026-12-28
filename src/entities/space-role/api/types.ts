@@ -48,3 +48,24 @@ export type SpaceRoleCountGroupField = NonNullable<
 
 export type SpaceRoleCreateRq = components["schemas"]["SpaceRoleCreateRqV1"];
 export type SpaceRoleUpdateRq = components["schemas"]["SpaceRoleUpdateRqV1"];
+
+/** A user in a space role of a twin (the twin is the space). */
+export type SpaceRoleUser = components["schemas"]["SpaceRoleUserV1"];
+export type SpaceRoleUser_DETAILED = SpaceRoleUser & {
+  user?: User;
+  spaceRole?: SpaceRole;
+  createdByUser?: User;
+};
+
+/** The `narrow` of a configured space-role-user search. */
+export type SpaceRoleUserFilters =
+  components["schemas"]["SpaceRoleUserSearchV1"];
+export type SpaceRoleUserSort = components["schemas"]["SpaceRoleUserSortV1"];
+export type SpaceRoleUserSortField = SpaceRoleUserSort["sortField"];
+
+export type SpaceRoleUserGroupField = NonNullable<
+  components["schemas"]["SpaceRoleUsersGroupConfiguredRqV1"]["groupFields"]
+>[number];
+/** One group of members; the role comes hydrated, users and twins as ids. */
+export type SpaceRoleUserGroup =
+  components["schemas"]["SpaceRoleUsersGroupV1"] & { spaceRole?: SpaceRole };
