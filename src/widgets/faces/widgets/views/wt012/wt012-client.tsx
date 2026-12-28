@@ -1,50 +1,64 @@
 "use client";
 
-import {
-  ArrowDown,
-  ArrowUp,
-  ChevronLeft,
-  ChevronRight,
-  Ellipsis,
-  Pencil,
-  Plus,
-  Trash2,
-} from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { ColumnDef, PaginationState } from "@tanstack/table-core";
+import { EllipsisVertical, Pencil, Trash2 } from "lucide-react";
+import { useMemo, useRef } from "react";
+import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
+import { AutoFormValueInfo, AutoFormValueType } from "@/components/auto-field";
+
+import { useUserConfiguredSelectAdapterFactory } from "@/entities/user";
 import {
+  WorklogFilters,
+  WorklogGroup,
   WorklogSort,
   WorklogSortField,
   Worklog_DETAILED,
   formatWorklogDate,
   formatWorklogMinutes,
+  parseWorklogDuration,
+  useWorklogGroupConfigured,
   useWorklogMutations,
   useWorklogSearchConfigured,
 } from "@/entities/worklog";
 import { useActionDialogs } from "@/features/ui/action-dialogs";
-import { UserResourceLink } from "@/features/user/ui";
-import { cn, isPopulatedString } from "@/shared/libs";
+import { UserIdResourceLink, UserResourceLink } from "@/features/user/ui";
+import { PagedResponse, SortV1 } from "@/shared/api";
+import {
+  isPopulatedString,
+  toArray,
+  toArrayOfString,
+  wrapWithPercent,
+} from "@/shared/libs";
 import {
   Button,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-  Skeleton,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
 } from "@/shared/ui";
 
-import { WorklogFormDialog } from "./worklog-form-dialog";
+import {
+  CrudDataTable,
+  CrudDataTableDialog,
+  CrudDataTableDialogRef,
+  DataTableHandle,
+  FiltersState,
+  SortableHeader,
+  buildCountGroupings,
+  narrowBy,
+} from "../../../../crud-data-table";
+import {
+  WORKLOG_FORM_SCHEMA,
+  WorklogFormFields,
+  WorklogFormInput,
+  WorklogFormValues,
+  toWorklogFormValues,
+} from "./worklog-form";
 
-const PAGE_SIZE = 20;
-
-// The configured search's own default; kept explicit so the header can show it.
+// The configured search's own default order; a clicked header replaces it.
 const DEFAULT_SORT: WorklogSort = {
   sortField: "loggedAt",
   sortDirection: "ASC",
@@ -63,8 +77,10 @@ type Props = {
   canAddAlien: boolean;
 };
 
-type FormState = { open: boolean; worklog?: Worklog_DETAILED };
-
+/**
+ * The worklog as the usual table: header with filters, grouping and columns,
+ * "+" opening the log time sheet, edit and delete in each row's menu.
+ */
 export function WT012Client({
   title,
   twinId,
@@ -75,70 +91,116 @@ export function WT012Client({
   canAdd,
   canAddAlien,
 }: Props) {
-  const { searchWorklogsConfigured } = useWorklogSearchConfigured();
-  const { deleteWorklog } = useWorklogMutations();
-  const { confirm } = useActionDialogs();
+  const tableRef = useRef<DataTableHandle>(null);
+  const editDialogRef = useRef<CrudDataTableDialogRef>(null);
+  // The entry being edited: its user decides whether the user is re-sent.
+  const editedRef = useRef<Worklog_DETAILED | undefined>(undefined);
 
-  const [rows, setRows] = useState<Worklog_DETAILED[]>([]);
-  const [total, setTotal] = useState(0);
-  const [pageIndex, setPageIndex] = useState(0);
-  const [sort, setSort] = useState<WorklogSort>(DEFAULT_SORT);
-  const [loading, setLoading] = useState(true);
-  const [failed, setFailed] = useState(false);
-  const [formState, setFormState] = useState<FormState>({ open: false });
+  const { searchWorklogsConfigured } = useWorklogSearchConfigured();
+  const { groupWorklogs } = useWorklogGroupConfigured();
+  const { createWorklog, updateWorklog, deleteWorklog } = useWorklogMutations();
+  const { confirm } = useActionDialogs();
+  const userAdapterFactory = useUserConfiguredSelectAdapterFactory();
 
   // The search context goes to the backend exactly as the config delivered it.
-  const load = useCallback(
-    async (page: number) => {
-      setLoading(true);
-      setFailed(false);
-      try {
-        const result = await searchWorklogsConfigured({
-          searchId: worklogSearchId,
-          params: worklogSearchParams,
-          sorts: [sort],
-          pagination: { pageIndex: page, pageSize: PAGE_SIZE },
-        });
-        setRows(result.data);
-        setTotal(result.pagination.total ?? 0);
-        setPageIndex(page);
-      } catch {
-        setFailed(true);
-      } finally {
-        setLoading(false);
-      }
-    },
-    [searchWorklogsConfigured, worklogSearchId, worklogSearchParams, sort]
+  const worklogSearch = useMemo(
+    () => ({ searchId: worklogSearchId, params: worklogSearchParams }),
+    [worklogSearchId, worklogSearchParams]
   );
 
-  useEffect(() => {
-    load(0);
-  }, [load]);
-
-  // An entry may be logged for someone else only with WORKLOG_ADD_ALIEN, and
-  // the candidates come from the configured user search.
-  const alienUserSearch = useMemo(
+  // The configured user search: who time can be logged for, and whom the
+  // user filters offer. Only what it returns may be picked.
+  const userAdapter = useMemo(
     () =>
-      canAddAlien && isPopulatedString(alienUserSearchId)
-        ? { searchId: alienUserSearchId, params: alienUserSearchParams }
+      isPopulatedString(alienUserSearchId)
+        ? userAdapterFactory(alienUserSearchId, {
+            params: alienUserSearchParams,
+            strict: true,
+          })
         : undefined,
-    [canAddAlien, alienUserSearchId, alienUserSearchParams]
+    [userAdapterFactory, alienUserSearchId, alienUserSearchParams]
   );
+  // Logging for someone else also needs WORKLOG_ADD_ALIEN.
+  const logForAdapter = canAddAlien ? userAdapter : undefined;
 
-  const hasRowActions = rows.some((row) => row.worklogActions?.length);
-  const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  const firstShown = total === 0 ? 0 : pageIndex * PAGE_SIZE + 1;
-  const lastShown = pageIndex * PAGE_SIZE + rows.length;
+  const filtersInfo = useMemo(() => {
+    const info: Record<string, AutoFormValueInfo> = {
+      loggedAt: { type: AutoFormValueType.dateRange, label: "Date" },
+    };
+    if (userAdapter) {
+      info.userIdList = {
+        type: AutoFormValueType.combobox,
+        label: "User",
+        selectPlaceholder: "Select users",
+        searchPlaceholder: "Search users...",
+        noItemsText: "No users found",
+        multi: true,
+        ...userAdapter,
+      };
+      info.authorUserIdList = {
+        type: AutoFormValueType.combobox,
+        label: "Logged by",
+        selectPlaceholder: "Select users",
+        searchPlaceholder: "Search users...",
+        noItemsText: "No users found",
+        multi: true,
+        ...userAdapter,
+      };
+    }
+    info.descriptionLikeList = {
+      type: AutoFormValueType.tag,
+      label: "Description",
+      placeholder: "Search by description...",
+    };
+    return info;
+  }, [userAdapter]);
 
-  function toggleSort(field: WorklogSortField) {
-    setSort((current) =>
-      current.sortField === field
-        ? {
-            sortField: field,
-            sortDirection: current.sortDirection === "ASC" ? "DESC" : "ASC",
-          }
-        : { sortField: field, sortDirection: "ASC" }
-    );
+  const createForm = useForm<WorklogFormInput, unknown, WorklogFormValues>({
+    resolver: zodResolver(WORKLOG_FORM_SCHEMA),
+    defaultValues: toWorklogFormValues(),
+  });
+  const editForm = useForm<WorklogFormInput, unknown, WorklogFormValues>({
+    resolver: zodResolver(WORKLOG_FORM_SCHEMA),
+    defaultValues: toWorklogFormValues(),
+  });
+
+  // The form's resolver has already turned the picks into ids. A failure
+  // propagates: the sheet stays open and reports it.
+  async function handleCreate(values: WorklogFormValues) {
+    const description = values.description?.trim();
+    await createWorklog({
+      twinId,
+      minutesSpent: parseWorklogDuration(values.duration)!,
+      loggedAt: values.loggedAt,
+      description: description || undefined,
+      // Sent only when filled; otherwise the time is the current user's.
+      userId: logForAdapter ? values.userId : undefined,
+    });
+    toast.success("Time logged");
+  }
+
+  async function handleUpdate(id: string, values: WorklogFormValues) {
+    const original = editedRef.current;
+    await updateWorklog({
+      id,
+      minutesSpent: parseWorklogDuration(values.duration)!,
+      loggedAt: values.loggedAt,
+      description: values.description?.trim() ?? "",
+      // Reassigning needs extra rights: sent only when actually changed.
+      userId:
+        logForAdapter && values.userId && values.userId !== original?.userId
+          ? values.userId
+          : undefined,
+    });
+    toast.success("Worklog updated");
+  }
+
+  function openEdit(worklog: Worklog_DETAILED) {
+    editedRef.current = worklog;
+    editDialogRef.current?.open({
+      id: worklog.id,
+      ...toWorklogFormValues(worklog),
+    });
   }
 
   function askDelete(worklog: Worklog_DETAILED) {
@@ -149,8 +211,7 @@ export function WT012Client({
       onSuccess: async () => {
         try {
           await deleteWorklog(worklog.id!);
-          // Stay on the page unless it was its last entry.
-          load(rows.length === 1 && pageIndex > 0 ? pageIndex - 1 : pageIndex);
+          tableRef.current?.refresh();
         } catch {
           toast.error("Failed to delete the worklog.");
         }
@@ -158,211 +219,238 @@ export function WT012Client({
     });
   }
 
-  const sortableHead = (
-    field: WorklogSortField,
-    label: string,
-    end = false
-  ) => (
-    <SortableHead
-      label={label}
-      direction={sort.sortField === field ? sort.sortDirection : undefined}
-      onClick={() => toggleSort(field)}
-      align={end ? "end" : "start"}
-    />
+  async function fetchWorklogs(
+    pagination: PaginationState,
+    filters: FiltersState,
+    sort?: SortV1
+  ): Promise<PagedResponse<Worklog_DETAILED>> {
+    try {
+      return await searchWorklogsConfigured({
+        ...worklogSearch,
+        narrow: resolveNarrow(filters.filters),
+        sorts: toSorts(sort),
+        pagination,
+      });
+    } catch {
+      toast.error("Failed to load the worklog");
+      return { data: [], pagination: {} };
+    }
+  }
+
+  // Groups count on the server over the same configured search, narrowed by
+  // the filters and the groups opened above.
+  const { chartGroupings, grouping } = useMemo(
+    () =>
+      buildCountGroupings<
+        Worklog_DETAILED,
+        WorklogGroup & { count: number },
+        WorklogFilters
+      >({
+        fields: [
+          {
+            key: "user",
+            label: "User",
+            groupField: "userId",
+            getValue: (g) => g.userId,
+            // The group brings only the user's id.
+            renderLabel: (g) =>
+              g.userId && <UserIdResourceLink id={g.userId} />,
+            narrow: narrowBy.idList<WorklogFilters>("userIdList"),
+          },
+          {
+            key: "author",
+            label: "Logged by",
+            groupField: "authorUserId",
+            getValue: (g) => g.authorUserId,
+            renderLabel: (g) =>
+              g.authorUserId && <UserIdResourceLink id={g.authorUserId} />,
+            narrow: narrowBy.idList<WorklogFilters>("authorUserIdList"),
+          },
+        ],
+        resolveFilters: ({ filters }) => resolveNarrow(filters),
+        count: async ({ filters, groupField, offset, limit }) => {
+          const page = await groupWorklogs({
+            ...worklogSearch,
+            narrow: filters,
+            groupField: groupField as "userId" | "authorUserId",
+            offset,
+            limit,
+          });
+          return {
+            items: page.items.map((group) => ({
+              ...group,
+              count: group.count ?? 0,
+            })),
+            total: page.total,
+          };
+        },
+        fetchRows: ({ filters, pagination, sort }) =>
+          searchWorklogsConfigured({
+            ...worklogSearch,
+            narrow: filters,
+            sorts: toSorts(sort),
+            pagination,
+          }),
+      }),
+    [worklogSearch, groupWorklogs, searchWorklogsConfigured]
   );
 
-  return (
-    <section className="border-border bg-background flex flex-col overflow-hidden rounded-[9px] border">
-      <header className="bg-brand-soft flex h-11 shrink-0 items-center justify-between gap-3 pr-2 pl-4">
-        <h3 className="text-brand-500 truncate text-sm font-medium">{title}</h3>
-        {canAdd && (
-          <Button
-            variant="outline"
-            size="sm"
-            className="border-brand-soft text-brand-500 h-8 gap-1.5 rounded-lg font-normal"
-            onClick={() => setFormState({ open: true })}
-          >
-            <Plus className="size-4" />
-            Log time
-          </Button>
-        )}
-      </header>
-
-      <Table>
-        <TableHeader>
-          <TableRow className="hover:bg-transparent">
-            <TableHead className="w-36">
-              {sortableHead("loggedAt", "Date")}
-            </TableHead>
-            <TableHead className="w-56">
-              {sortableHead("userName", "User")}
-            </TableHead>
-            <TableHead className="w-28 text-right">
-              {sortableHead("minutesSpent", "Time spent", true)}
-            </TableHead>
-            <TableHead>Description</TableHead>
-            <TableHead className="w-56">
-              {sortableHead("authorUserName", "Logged by")}
-            </TableHead>
-            {hasRowActions && <TableHead className="w-12" />}
-          </TableRow>
-        </TableHeader>
-
-        <TableBody>
-          {loading &&
-            rows.length === 0 &&
-            Array.from({ length: 3 }).map((_, i) => (
-              <TableRow key={i} className="hover:bg-transparent">
-                <TableCell colSpan={hasRowActions ? 6 : 5}>
-                  <Skeleton className="h-5 w-full" />
-                </TableCell>
-              </TableRow>
-            ))}
-
-          {!loading && !failed && rows.length === 0 && (
-            <TableRow className="hover:bg-transparent">
-              <TableCell
-                colSpan={5}
-                className="text-muted-foreground py-6 text-center"
-              >
-                No time logged yet.
-              </TableCell>
-            </TableRow>
-          )}
-
-          {failed && (
-            <TableRow className="hover:bg-transparent">
-              <TableCell colSpan={hasRowActions ? 6 : 5} className="py-4">
-                <div className="flex items-center justify-center gap-3">
-                  <p className="text-destructive text-sm">
-                    Failed to load the worklog.
-                  </p>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => load(pageIndex)}
-                  >
-                    Retry
-                  </Button>
-                </div>
-              </TableCell>
-            </TableRow>
-          )}
-
-          {!failed &&
-            rows.map((row) => (
-              <TableRow
-                key={row.id}
-                className={cn(loading && "opacity-60 transition-opacity")}
-              >
-                <TableCell className="whitespace-nowrap">
-                  {formatWorklogDate(row.loggedAt)}
-                </TableCell>
-                <TableCell>
-                  {row.user && (
-                    <div className="inline-flex max-w-52">
-                      <UserResourceLink data={row.user} withTooltip />
-                    </div>
-                  )}
-                </TableCell>
-                <TableCell className="text-right whitespace-nowrap tabular-nums">
-                  {formatWorklogMinutes(row.minutesSpent)}
-                </TableCell>
-                <TableCell>
-                  <div className="line-clamp-2 max-w-md break-words whitespace-pre-wrap">
-                    {row.description}
-                  </div>
-                </TableCell>
-                <TableCell>
-                  {row.authorUser && (
-                    <div className="inline-flex max-w-52">
-                      <UserResourceLink data={row.authorUser} withTooltip />
-                    </div>
-                  )}
-                </TableCell>
-                {hasRowActions && (
-                  <TableCell className="py-1">
-                    <RowActions
-                      worklog={row}
-                      onEdit={() => setFormState({ open: true, worklog: row })}
-                      onDelete={() => askDelete(row)}
-                    />
-                  </TableCell>
-                )}
-              </TableRow>
-            ))}
-        </TableBody>
-      </Table>
-
-      {total > PAGE_SIZE && (
-        <footer className="border-border text-muted-foreground flex items-center justify-end gap-3 border-t px-4 py-2 text-sm">
-          <span className="tabular-nums">
-            {firstShown}–{lastShown} of {total}
-          </span>
-          <div className="flex gap-1">
-            <Button
-              variant="outline"
-              size="iconSm"
-              aria-label="Previous page"
-              disabled={loading || pageIndex === 0}
-              onClick={() => load(pageIndex - 1)}
-            >
-              <ChevronLeft className="size-4" />
-            </Button>
-            <Button
-              variant="outline"
-              size="iconSm"
-              aria-label="Next page"
-              disabled={loading || pageIndex >= pageCount - 1}
-              onClick={() => load(pageIndex + 1)}
-            >
-              <ChevronRight className="size-4" />
-            </Button>
+  const columns: ColumnDef<Worklog_DETAILED>[] = [
+    {
+      id: "loggedAt",
+      accessorKey: "loggedAt",
+      header: () => <SortableHeader title="Date" sortField="loggedAt" />,
+      cell: ({ row: { original } }) => (
+        <span className="whitespace-nowrap">
+          {formatWorklogDate(original.loggedAt)}
+        </span>
+      ),
+    },
+    {
+      id: "userId",
+      accessorKey: "userId",
+      header: () => <SortableHeader title="User" sortField="userName" />,
+      cell: ({ row: { original } }) =>
+        original.user && (
+          <div className="inline-flex max-w-56">
+            <UserResourceLink data={original.user} withTooltip />
           </div>
-        </footer>
-      )}
+        ),
+    },
+    {
+      id: "minutesSpent",
+      accessorKey: "minutesSpent",
+      header: () => (
+        <SortableHeader title="Time spent" sortField="minutesSpent" />
+      ),
+      meta: { align: "right" },
+      cell: ({ row: { original } }) => (
+        <span className="whitespace-nowrap tabular-nums">
+          {formatWorklogMinutes(original.minutesSpent)}
+        </span>
+      ),
+    },
+    {
+      id: "description",
+      accessorKey: "description",
+      header: "Description",
+      cell: ({ row: { original } }) =>
+        original.description && (
+          <div className="line-clamp-2 max-w-md break-words whitespace-pre-wrap">
+            {original.description}
+          </div>
+        ),
+    },
+    {
+      id: "authorUserId",
+      accessorKey: "authorUserId",
+      header: () => (
+        <SortableHeader title="Logged by" sortField="authorUserName" />
+      ),
+      cell: ({ row: { original } }) =>
+        original.authorUser && (
+          <div className="inline-flex max-w-56">
+            <UserResourceLink data={original.authorUser} withTooltip />
+          </div>
+        ),
+    },
+    {
+      id: "actions",
+      header: "",
+      cell: ({ row: { original } }) => (
+        <RowActions
+          worklog={original}
+          onEdit={() => openEdit(original)}
+          onDelete={() => askDelete(original)}
+        />
+      ),
+    },
+  ];
 
-      <WorklogFormDialog
-        open={formState.open}
-        onOpenChange={(open) => setFormState((s) => ({ ...s, open }))}
-        worklog={formState.worklog}
-        twinId={twinId}
-        alienUserSearch={alienUserSearch}
-        // A new entry lands wherever the sort puts it: start over from the
-        // first page; an edited one stays on the page it was on.
-        onSaved={() => load(formState.worklog ? pageIndex : 0)}
+  return (
+    <>
+      <CrudDataTable
+        ref={tableRef}
+        // Not an admin route: no route permission gates the table; logging is
+        // gated by the twin's WORKLOG_ADD, each row by its own actions.
+        permissionSegment="wt012-worklog"
+        title={title}
+        columns={columns}
+        defaultVisibleColumns={columns}
+        getRowId={(row) => row.id!}
+        fetcher={fetchWorklogs}
+        filters={{ filtersInfo }}
+        chartGroupings={chartGroupings}
+        grouping={grouping}
+        disableRowClick
+        dialogForm={canAdd ? createForm : undefined}
+        onCreateSubmit={
+          canAdd
+            ? (values) => handleCreate(values as WorklogFormValues)
+            : undefined
+        }
+        modalTitle="Log time"
+        submitButtonLabel="Log time"
+        renderFormFields={() => (
+          <WorklogFormFields form={createForm} userAdapter={logForAdapter} />
+        )}
       />
-    </section>
+
+      <CrudDataTableDialog
+        ref={editDialogRef}
+        dialogForm={editForm}
+        renderFormFields={() => (
+          <WorklogFormFields form={editForm} userAdapter={logForAdapter} />
+        )}
+        onUpdateSubmit={(id, values) =>
+          handleUpdate(id, values as WorklogFormValues)
+        }
+        onSubmitSuccess={() => tableRef.current?.refresh()}
+        title="Edit worklog"
+        submitButtonLabel="Save"
+      />
+    </>
   );
 }
 
-function SortableHead({
-  label,
-  direction,
-  onClick,
-  align,
-}: {
-  label: string;
-  direction?: "ASC" | "DESC";
-  onClick: () => void;
-  align: "start" | "end";
-}) {
-  const Icon = direction === "DESC" ? ArrowDown : ArrowUp;
-
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={cn(
-        "hover:text-foreground inline-flex items-center gap-1 transition-colors",
-        align === "end" && "flex-row-reverse",
-        direction && "text-foreground"
-      )}
-    >
-      {label}
-      <Icon className={cn("size-3.5", !direction && "invisible")} />
-    </button>
+// The filter panel narrows the configured search; groups open through the
+// same narrow.
+function resolveNarrow(filters: Record<string, unknown> = {}): WorklogFilters {
+  const loggedAt = filters.loggedAt as { from?: string; to?: string };
+  const userIdList = toArrayOfString(toArray(filters.userIdList), "id");
+  const authorUserIdList = toArrayOfString(
+    toArray(filters.authorUserIdList),
+    "id"
   );
+  const descriptionLikeList = toArrayOfString(
+    toArray(filters.descriptionLikeList),
+    "id"
+  ).map(wrapWithPercent);
+
+  return {
+    ...(loggedAt?.from || loggedAt?.to
+      ? {
+          loggedAt: {
+            ...(loggedAt.from ? { from: loggedAt.from } : {}),
+            ...(loggedAt.to ? { to: loggedAt.to } : {}),
+          },
+        }
+      : {}),
+    ...(userIdList.length ? { userIdList } : {}),
+    ...(authorUserIdList.length ? { authorUserIdList } : {}),
+    ...(descriptionLikeList.length ? { descriptionLikeList } : {}),
+  };
+}
+
+function toSorts(sort?: SortV1): WorklogSort[] {
+  return sort?.field
+    ? [
+        {
+          sortField: sort.field as WorklogSortField,
+          sortDirection: sort.direction ?? "ASC",
+        },
+      ]
+    : [DEFAULT_SORT];
 }
 
 function RowActions({
@@ -386,8 +474,9 @@ function RowActions({
           size="iconSm"
           aria-label="Worklog actions"
           className="text-muted-foreground"
+          onClick={(event) => event.stopPropagation()}
         >
-          <Ellipsis className="size-4" />
+          <EllipsisVertical className="size-4" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">

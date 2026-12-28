@@ -17,11 +17,7 @@ import {
   CascadeCreateButton,
   ComplexComboboxFormItem,
 } from "@/components/complex-combobox";
-import {
-  ComboboxFormField,
-  ComboboxFormItem,
-  RequiredFieldsGate,
-} from "@/components/form-fields";
+import { ComboboxFormItem, RequiredFieldsGate } from "@/components/form-fields";
 import {
   CascadeCreateDefinition,
   scopeCreateKey,
@@ -261,7 +257,10 @@ export function createFormResolver(
   };
 }
 
-/** Root sheet: picks one of the table's forms (when there are several). */
+/**
+ * Root sheet: the fields of the form picked from "+" (the first one when
+ * there is only one form).
+ */
 export function WT001CreateSheetFields({
   forms,
   control,
@@ -275,18 +274,6 @@ export function WT001CreateSheetFields({
 
   return (
     <div className="space-y-8">
-      {forms.length > 1 && (
-        <ComboboxFormField
-          control={control}
-          name={CREATE_FORM_PICKER_NAME}
-          label="Form"
-          getItems={async () => forms}
-          getById={async (id) => forms.find((form) => form.id === id)}
-          renderItem={(form) => form.label}
-          required
-        />
-      )}
-
       {selected && (
         <WT001CreateFormFields
           key={selected.id}
@@ -298,7 +285,10 @@ export function WT001CreateSheetFields({
   );
 }
 
-/** Form-state key of the form picker; holds the picked form (combobox list). */
+/**
+ * Form-state key of the picked form, set by the variant chosen from "+"; a
+ * list holding the form, as a combobox would.
+ */
 export const CREATE_FORM_PICKER_NAME = "__createForm";
 
 /**

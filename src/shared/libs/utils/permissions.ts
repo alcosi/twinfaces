@@ -91,6 +91,10 @@ const CORE_ROUTE_PERMISSION_PREFIX_MAP: Record<string, string[]> = {
   // it; until then the manage endpoint checks its own permission on submit.
   "wt013-members": [],
 
+  //? NOTE WT012 worklog (user area): no route permission. Logging is gated by
+  // the twin's WORKLOG_ADD, edit and delete by each entry's own actions.
+  "wt012-worklog": [],
+
   //? OTHERS
 };
 

@@ -65,6 +65,7 @@ import {
 import { GuidWithCopy } from "@/shared/ui";
 
 import {
+  CreateVariant,
   CrudDataTable,
   DataTableHandle,
   FiltersState,
@@ -164,6 +165,8 @@ export type TwinsTableCreateSheet = {
    * can't take: no create in head groups.
    */
   valuesForHead?: (headTwinId: string) => FieldValues | undefined;
+  /** Several forms: "+" asks which one first, then opens the sheet on it. */
+  variants?: CreateVariant[];
 };
 
 /** A filter panel that replaces the one built from the columns. */
@@ -912,6 +915,7 @@ export function TwinsTable({
             }
           : undefined
       }
+      createVariants={createSheet?.variants}
       dialogForm={createSheet?.form ?? form}
       onCreateSubmit={
         createSheet

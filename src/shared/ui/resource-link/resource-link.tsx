@@ -97,6 +97,10 @@ function ResourceLinkContent({
 
   return (
     <div
+      // Marks a link drawn as an outlined chip: its own border and padding
+      // already inset the text, which a container (an in-place editor) can
+      // read to drop its own inset.
+      data-resource-link-outlined={plain ? undefined : ""}
       className={cn(
         styles.base,
         styles.borderColor,

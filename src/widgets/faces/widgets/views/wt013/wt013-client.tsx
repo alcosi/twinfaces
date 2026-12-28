@@ -3,11 +3,12 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ColumnDef, PaginationState } from "@tanstack/table-core";
 import { EllipsisVertical, UserMinus } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 
+import { AutoFormValueInfo, AutoFormValueType } from "@/components/auto-field";
 import { ComboboxFormField } from "@/components/form-fields";
 
 import {
@@ -20,17 +21,14 @@ import {
   useSpaceRoleUserSearchConfigured,
   useSpaceRoleUsersManage,
 } from "@/entities/space-role";
-import {
-  User,
-  useDomainUserSearchV1,
-  useUserConfiguredSelectAdapterFactory,
-} from "@/entities/user";
+import { useUserConfiguredSelectAdapterFactory } from "@/entities/user";
 import { useActionDialogs } from "@/features/ui/action-dialogs";
-import { UserResourceLink } from "@/features/user/ui";
+import { UserIdResourceLink, UserResourceLink } from "@/features/user/ui";
 import { PagedResponse, SortV1 } from "@/shared/api";
 import {
   FIRST_ID_EXTRACTOR,
-  isPopulatedString,
+  toArray,
+  toArrayOfString,
   wrapWithPercent,
 } from "@/shared/libs";
 import {
@@ -120,6 +118,40 @@ export function WT013Client({
     [userAdapterFactory, userSearch]
   );
 
+  // The usual filter button and side panel. Role and user are picked from the
+  // same configured searches as in "Add"; without them, by name only.
+  const filtersInfo = useMemo(() => {
+    const info: Record<string, AutoFormValueInfo> = {};
+    if (roleAdapter) {
+      info.spaceRoleIdList = {
+        type: AutoFormValueType.combobox,
+        label: "Role",
+        selectPlaceholder: "Select roles",
+        searchPlaceholder: "Search roles...",
+        noItemsText: "No roles found",
+        multi: true,
+        ...roleAdapter,
+      };
+    }
+    if (userAdapter) {
+      info.userIdList = {
+        type: AutoFormValueType.combobox,
+        label: "User",
+        selectPlaceholder: "Select users",
+        searchPlaceholder: "Search users...",
+        noItemsText: "No users found",
+        multi: true,
+        ...userAdapter,
+      };
+    }
+    info.userNameLikeList = {
+      type: AutoFormValueType.tag,
+      label: "User name",
+      placeholder: "Search by name...",
+    };
+    return info;
+  }, [roleAdapter, userAdapter]);
+
   const form = useForm<AddMemberInput>({
     resolver: zodResolver(ADD_MEMBER_SCHEMA),
     defaultValues: { roleId: [], userIds: [] } as unknown as AddMemberInput,
@@ -133,7 +165,7 @@ export function WT013Client({
     try {
       return await searchMembers({
         ...memberSearch,
-        narrow: resolveNarrow(spaceId, filters.search),
+        narrow: resolveNarrow(spaceId, filters.filters),
         sorts: toSorts(sort),
         pagination,
       });
@@ -167,11 +199,12 @@ export function WT013Client({
             groupField: "userId",
             getValue: (g) => g.userId,
             // The group brings only the user's id.
-            renderLabel: (g) => g.userId && <MemberUserLabel id={g.userId} />,
+            renderLabel: (g) =>
+              g.userId && <UserIdResourceLink id={g.userId} />,
             narrow: narrowBy.idList<SpaceRoleUserFilters>("userIdList"),
           },
         ],
-        resolveFilters: ({ search }) => resolveNarrow(spaceId, search),
+        resolveFilters: ({ filters }) => resolveNarrow(spaceId, filters),
         count: async ({ filters, groupField, offset, limit }) => {
           const page = await groupMembers({
             ...memberSearch,
@@ -313,7 +346,7 @@ export function WT013Client({
       defaultVisibleColumns={columns}
       getRowId={(row) => row.id!}
       fetcher={fetchMembers}
-      search={{ enabled: true, placeholder: "Search users..." }}
+      filters={{ filtersInfo }}
       chartGroupings={chartGroupings}
       grouping={grouping}
       defaultGroupFieldKeys={["role"]}
@@ -357,14 +390,27 @@ export function WT013Client({
 }
 
 // Members of the widget's space only — the one "Add" puts users in; the
-// configured search alone spans every space of the domain. The search box
-// narrows by user name; groups open through the same narrow.
-function resolveNarrow(spaceId: string, search?: string): SpaceRoleUserFilters {
+// configured search alone spans every space of the domain. The filter panel
+// narrows further; groups open through the same narrow.
+function resolveNarrow(
+  spaceId: string,
+  filters: Record<string, unknown> = {}
+): SpaceRoleUserFilters {
+  const spaceRoleIdList = toArrayOfString(
+    toArray(filters.spaceRoleIdList),
+    "id"
+  );
+  const userIdList = toArrayOfString(toArray(filters.userIdList), "id");
+  const userNameLikeList = toArrayOfString(
+    toArray(filters.userNameLikeList),
+    "id"
+  ).map(wrapWithPercent);
+
   return {
     twinIdList: [spaceId],
-    ...(isPopulatedString(search)
-      ? { userNameLikeList: [wrapWithPercent(search)] }
-      : {}),
+    ...(spaceRoleIdList.length ? { spaceRoleIdList } : {}),
+    ...(userIdList.length ? { userIdList } : {}),
+    ...(userNameLikeList.length ? { userNameLikeList } : {}),
   };
 }
 
@@ -378,37 +424,3 @@ function toSorts(sort?: SortV1) {
       ]
     : [DEFAULT_SORT];
 }
-
-/** A user group's caption: the group brings only the id. */
-function MemberUserLabel({ id }: { id: string }) {
-  const { searchUsers } = useDomainUserSearchV1();
-  const [user, setUser] = useState<User | undefined>(() =>
-    userLabelCache.get(id)
-  );
-
-  useEffect(() => {
-    if (userLabelCache.has(id)) return;
-    let active = true;
-
-    searchUsers({
-      filters: { userIdList: [id] },
-      pagination: { pageIndex: 0, pageSize: 1 },
-    })
-      .then(({ data }) => {
-        const found = data[0]?.user;
-        if (!found) return;
-        userLabelCache.set(id, found);
-        if (active) setUser(found);
-      })
-      .catch(() => {});
-
-    return () => {
-      active = false;
-    };
-  }, [id, searchUsers]);
-
-  return user ? <UserResourceLink data={user} withTooltip /> : <>{id}</>;
-}
-
-// Users of the group captions, shared across groups and re-renders.
-const userLabelCache = new Map<string, User>();
