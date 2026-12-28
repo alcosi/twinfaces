@@ -13,9 +13,12 @@ import {
   createFormResolver,
 } from "./create-form-fields";
 import {
+  GROUP_HEAD_NAME,
   WT001CreateFormModel,
   buildCreateTwinBody,
+  createFieldName,
   createFormDefaults,
+  findHeadField,
 } from "./model";
 
 /**
@@ -78,6 +81,19 @@ export function useWT001CreateSheet(
 
       await createTwin({ body: buildCreateTwinBody(selected, values) });
       toast.success(`${selected.label}: created successfully`);
+    },
+    // Only forms with a head row can create under a group's head; their head
+    // inputs show that twin too.
+    valuesForHead: (headTwinId) => {
+      const headFields = forms
+        .map(findHeadField)
+        .filter((field) => field !== undefined);
+      if (headFields.length === 0) return undefined;
+
+      return Object.fromEntries([
+        [GROUP_HEAD_NAME, headTwinId],
+        ...headFields.map((field) => [createFieldName(field), headTwinId]),
+      ]);
     },
   };
 }

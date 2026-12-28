@@ -25,6 +25,7 @@ import {
   WT008,
   WT010,
   WT011,
+  WT012,
 } from "./views";
 
 type Props = {
@@ -44,6 +45,7 @@ const WIDGETS: Record<string, FC<WidgetFaceProps>> = {
   WT008,
   WT010,
   WT011,
+  WT012,
 };
 
 const WIDGET_SKELETONS: Record<keyof typeof WIDGETS, FC> = {
@@ -62,6 +64,7 @@ const WIDGET_SKELETONS: Record<keyof typeof WIDGETS, FC> = {
   WT008: () => <Skeleton className="h-40 w-full rounded-lg" />,
   WT010: () => <Skeleton className="h-10 w-20 rounded-md" />,
   WT011: () => <Skeleton className="h-64 w-full rounded-lg" />,
+  WT012: () => <TableSkeleton />,
 };
 
 export async function WidgetRenderer({ twinId, widget, className }: Props) {

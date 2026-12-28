@@ -16,6 +16,7 @@ import {
   FaceWT008ViewRs,
   FaceWT010ViewRs,
   FaceWT011ViewRs,
+  FaceWT012ViewRs,
 } from "../types";
 
 type FetchFaceOptions = {
@@ -33,6 +34,7 @@ type FetchFaceOptions = {
     | "/private/face/wt008/{faceId}/v1"
     | "/private/face/wt010/{faceId}/v1"
     | "/private/face/wt011/{faceId}/v1"
+    | "/private/face/wt012/{faceId}/v1"
     | "/private/face/tc001/{faceId}/v1";
   query: Record<string, string>;
 };
@@ -53,7 +55,6 @@ async function fetchFace<T>({
       query: {
         twinId,
         lazyRelation: false,
-        showFaceMode: "DETAILED",
         ...query,
       },
     },
@@ -83,14 +84,20 @@ export async function fetchWT001Face(
       // configured search may return twins of several classes.
       showFaceWT001Column2TwinClassFieldMode: "DETAILED",
       showFaceWT001Filter2TwinClassFieldMode: "DETAILED",
-      // Create forms replaced the `showCreateButton` flag: a table offers
-      // creation when it has at least one.
-      showFaceWT001CreateFormCollectionMode: "SHOW",
+      // Create forms always come (TWINS-981) and replaced `showCreateButton`:
+      // a table offers creation when it has at least one.
       // The class fields of the create forms (inputs by their descriptor)
       // and the created classes (label fallback).
       showFaceWT001CreateFormField2TwinClassFieldMode: "DETAILED",
       showFaceWT001CreateForm2TwinClassMode: "SHORT",
       showFaceWT001Grouping2TwinClassFieldMode: "DETAILED",
+      // The objects behind the create forms' presets (a head twin, a user,
+      // an option, a status): locked preset fields show them as they are,
+      // without a lookup by id each.
+      showTwinByFieldMode: "GREEN",
+      showTwinField2UserMode: "DETAILED",
+      showTwinField2DataListOptionMode: "DETAILED",
+      showTwinField2StatusMode: "DETAILED",
     },
   });
 }
@@ -240,6 +247,23 @@ export async function fetchWT011Face(
     // twin's actions decide whether the form can be edited.
     query: {
       showFaceWT011Field2TwinClassFieldMode: "DETAILED",
+      showFaceWidget2TwinMode: "DETAILED",
+      showTwinActionMode: "SHOW",
+    },
+  });
+}
+
+export async function fetchWT012Face(
+  faceId: string,
+  twinId: string
+): Promise<FaceWT012ViewRs> {
+  return fetchFace<FaceWT012ViewRs>({
+    endpoint: "/private/face/wt012/{faceId}/v1",
+    twinId,
+    faceId,
+    // The pointed twin's actions decide whether time can be logged on it
+    // (WORKLOG_ADD) and for someone else (WORKLOG_ADD_ALIEN).
+    query: {
       showFaceWidget2TwinMode: "DETAILED",
       showTwinActionMode: "SHOW",
     },

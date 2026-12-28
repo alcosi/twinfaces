@@ -25,6 +25,12 @@ export interface InPlaceEditProps<T = unknown> {
   schema?: z.ZodType<any, any>;
   className?: string;
   canUpdate?: boolean;
+  /**
+   * For tight spots such as table cells: the cancel/confirm buttons float
+   * under the field instead of taking a line of their own, so the row keeps
+   * its height while the value is edited.
+   */
+  compact?: boolean;
 }
 
 export function InPlaceEdit<T>({
@@ -36,6 +42,7 @@ export function InPlaceEdit<T>({
   schema,
   className,
   canUpdate: canUpdateProp,
+  compact = false,
 }: InPlaceEditProps<T>) {
   const context = useContext(InPlaceEditContext);
   const { canForCurrentRoute } = usePermissionsAccess();
@@ -108,6 +115,9 @@ export function InPlaceEdit<T>({
           canUpdate
             ? "hover:border-brand-soft hover:bg-sidebar cursor-pointer pr-8"
             : "cursor-not-allowed",
+          // In a table, hovering the row outlines all of its editable cells,
+          // so what can be edited shows before the pointer finds it.
+          compact && canUpdate && "group-hover:border-brand-soft",
           className
         )}
       >
@@ -141,6 +151,7 @@ export function InPlaceEdit<T>({
         onAbort={handleCancel}
         className={cn(
           "flex w-full min-w-full flex-col gap-1",
+          compact && "relative",
           // The field being edited is outlined in the brand colour.
           "[&_:is(input,textarea,[role=combobox])]:border-brand-500"
         )}
@@ -154,7 +165,12 @@ export function InPlaceEdit<T>({
         />
 
         {/* Cancel and confirm sit under the field's right end. */}
-        <div className="flex w-full justify-end gap-[3px]">
+        <div
+          className={cn(
+            "flex w-full justify-end gap-[3px]",
+            compact && "absolute top-full right-0 z-30 mt-1 w-auto"
+          )}
+        >
           <Button
             type="reset"
             variant="outline"

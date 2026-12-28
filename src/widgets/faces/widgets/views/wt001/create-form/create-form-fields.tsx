@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, createContext, useContext, useMemo } from "react";
+import { ReactNode, useMemo } from "react";
 import {
   Control,
   FieldValues,
@@ -302,14 +302,6 @@ export function WT001CreateSheetFields({
 export const CREATE_FORM_PICKER_NAME = "__createForm";
 
 /**
- * The search params of the table's configured searches (`twinId` = the twin the
- * widget points to, …), which the pickers of its create forms run as well.
- */
-export const WT001SearchParamsContext = createContext<
-  Record<string, string> | undefined
->(undefined);
-
-/**
  * A field whose drop-down comes from a configured search. Without one the
  * field's own list is used — the class's valid heads, a link's valid twins —
  * which a filter form can't narrow (they take no `narrow`), so its panel is
@@ -391,7 +383,6 @@ function ConfiguredPickerField({
   twinClassId: string;
   control: Control<FieldValues>;
 }) {
-  const searchParams = useContext(WT001SearchParamsContext);
   const filters = useMemo<WT001Filter[]>(
     () => [
       {
@@ -399,13 +390,14 @@ function ConfiguredPickerField({
         label: field.label,
         twinClassFieldId: field.twinClassFieldId,
         searchId: field.searchId,
+        searchParams: field.searchParams,
         field: field.field,
         chainFilters: field.chainFilters,
       },
     ],
     [field]
   );
-  const { filtersInfo } = useWT001Filters({ filters, searchParams });
+  const { filtersInfo } = useWT001Filters({ filters });
 
   const info = useMemo(
     () => toPickerInfo(Object.values(filtersInfo)[0], field),

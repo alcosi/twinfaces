@@ -27,6 +27,11 @@ declare module "@tanstack/react-table" {
   interface ColumnMeta<TData extends RowData, TValue> {
     /** Numbers sit against the right edge, header and cells alike. */
     align?: "right";
+    /**
+     * Pinned to the left edge: always shown, first, out of the column
+     * manager, and it stays in place while the table scrolls sideways.
+     */
+    pinned?: boolean;
   }
 }
 

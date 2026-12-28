@@ -1,7 +1,13 @@
 import { flexRender, useReactTable } from "@tanstack/react-table";
 import { Row } from "@tanstack/table-core";
+import { Column } from "@tanstack/table-core";
 import { ChevronDown, ChevronRight } from "lucide-react";
-import React, { CSSProperties, ReactNode } from "react";
+import React, {
+  CSSProperties,
+  ReactNode,
+  useLayoutEffect,
+  useRef,
+} from "react";
 
 import { cn, isEmptyArray, isPopulatedArray } from "@/shared/libs";
 import {
@@ -33,6 +39,68 @@ function getStickyActionsClass(columnId: string, type: "head" | "cell") {
 }
 
 /**
+ * Left-pinned columns (`meta.pinned`) come first and stick to the left edge
+ * while the table scrolls sideways. Their offsets depend on the widths of the
+ * pinned columns before them, which only the rendered header knows: it
+ * measures them and publishes the offsets as CSS variables on the <table>,
+ * which every pinned cell — grouped rows included — reads.
+ */
+function isPinned<TData>(column: Column<TData>) {
+  return column.columnDef.meta?.pinned === true;
+}
+
+function getPinnedProps<TData>(
+  columns: Column<TData>[],
+  index: number,
+  type: "head" | "cell"
+): { className?: string; style?: CSSProperties } {
+  const column = columns[index];
+  if (!column || !isPinned(column)) return {};
+
+  const next = columns[index + 1];
+  const isLast = !next || !isPinned(next);
+
+  return {
+    className: cn(
+      "sticky",
+      type === "head" ? "top-0 z-30 bg-brand-soft" : "z-10 bg-background",
+      // A hairline marks where the scrolling part slides under.
+      isLast && "shadow-[inset_-1px_0_0_var(--color-border)]"
+    ),
+    style: { left: `var(--pin-left-${index}, 0px)` },
+  };
+}
+
+/** Measures the pinned header cells and publishes their left offsets. */
+function usePinnedOffsets(
+  theadRef: React.RefObject<HTMLTableSectionElement | null>,
+  pinnedKey: string
+) {
+  useLayoutEffect(() => {
+    const thead = theadRef.current;
+    const tableEl = thead?.closest("table");
+    if (!thead || !tableEl || !pinnedKey) return;
+
+    const cells = Array.from(
+      thead.querySelectorAll<HTMLElement>("th[data-pinned]")
+    );
+
+    function update() {
+      let left = 0;
+      cells.forEach((cell, index) => {
+        tableEl!.style.setProperty(`--pin-left-${index}`, `${left}px`);
+        left += cell.getBoundingClientRect().width;
+      });
+    }
+
+    update();
+    const observer = new ResizeObserver(update);
+    cells.forEach((cell) => observer.observe(cell));
+    return () => observer.disconnect();
+  }, [theadRef, pinnedKey]);
+}
+
+/**
  * The sticky header of the table view. Shared with the grouped table, which
  * renders its rows group by group under the same header.
  */
@@ -43,17 +111,32 @@ export function DataTableGridHeader<TData extends DataTableRow<TData>>({
   table: GridTable<TData>;
   columnManager?: ReactNode;
 }) {
+  const theadRef = useRef<HTMLTableSectionElement>(null);
+  const leafColumns = table.getVisibleLeafColumns();
+  const pinnedKey = leafColumns
+    .filter(isPinned)
+    .map((column) => column.id)
+    .join("|");
+  usePinnedOffsets(theadRef, pinnedKey);
+
   return (
-    <TableHeader className="[&_tr]:bg-brand-soft sticky top-0 z-20 [&_tr]:border-b-0">
+    <TableHeader
+      ref={theadRef}
+      className="[&_tr]:bg-brand-soft sticky top-0 z-20 [&_tr]:border-b-0"
+    >
       {table.getHeaderGroups().map((headerGroup) => (
         <TableRow key={headerGroup.id}>
-          {headerGroup.headers.map((header) => {
+          {headerGroup.headers.map((header, index) => {
             const isActions = header.column.id === "actions";
+            const pinned = getPinnedProps(leafColumns, index, "head");
 
             return (
               <TableHead
                 key={header.id}
+                data-pinned={pinned.style ? "" : undefined}
+                style={pinned.style}
                 className={cn(
+                  pinned.className,
                   getStickyActionsClass(header.column.id, "head"),
                   header.column.columnDef.meta?.align === "right" &&
                     "text-right"
@@ -103,26 +186,38 @@ export function DataTableGridRow<TData extends DataTableRow<TData>>({
         onClick={() => onRowClick?.(row.original)}
         className={cn(onRowClick && "cursor-pointer", "group")}
       >
-        {row.getVisibleCells().map((cell, index) => (
-          <TableCell
-            key={cell.id}
-            style={index === 0 ? firstCellStyle : undefined}
-            className={cn(
-              getStickyActionsClass(cell.column.id, "cell"),
-              cell.column.columnDef.meta?.align === "right" && "text-right",
-              // The sticky actions cell keeps an opaque base so scrolled
-              // content can't show through it. The row-hover tint is layered
-              // via an overlay (instead of a semi-transparent cell bg) so it
-              // doesn't double up over the row's own hover background and the
-              // column stays seamless with the rest of the row.
-              cell.column.id === "actions" &&
-                onRowClick &&
-                "before:bg-muted/50 before:pointer-events-none before:absolute before:inset-0 before:opacity-0 group-hover:before:opacity-100"
-            )}
-          >
-            {flexRender(cell.column.columnDef.cell, cell.getContext())}
-          </TableCell>
-        ))}
+        {row.getVisibleCells().map((cell, index, cells) => {
+          const pinned = getPinnedProps(
+            cells.map((c) => c.column),
+            index,
+            "cell"
+          );
+
+          return (
+            <TableCell
+              key={cell.id}
+              style={{
+                ...pinned.style,
+                ...(index === 0 ? firstCellStyle : {}),
+              }}
+              className={cn(
+                pinned.className,
+                getStickyActionsClass(cell.column.id, "cell"),
+                cell.column.columnDef.meta?.align === "right" && "text-right",
+                // The sticky actions cell keeps an opaque base so scrolled
+                // content can't show through it. The row-hover tint is layered
+                // via an overlay (instead of a semi-transparent cell bg) so it
+                // doesn't double up over the row's own hover background and the
+                // column stays seamless with the rest of the row.
+                (cell.column.id === "actions" || pinned.style) &&
+                  onRowClick &&
+                  "before:bg-muted/50 before:pointer-events-none before:absolute before:inset-0 before:opacity-0 group-hover:before:opacity-100"
+              )}
+            >
+              {flexRender(cell.column.columnDef.cell, cell.getContext())}
+            </TableCell>
+          );
+        })}
       </TableRow>
     </RowContextMenu>
   );

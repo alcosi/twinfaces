@@ -42,7 +42,6 @@ export async function WT001({ widget, twinId }: WidgetFaceProps) {
       createForms,
       searchId,
       searchParams,
-      pointedTwinId,
     },
     relatedObjects,
   } = wtResult.data as {
@@ -121,9 +120,15 @@ export async function WT001({ widget, twinId }: WidgetFaceProps) {
       createForms={createFormModels}
       isAdmin={isAdmin}
       searchId={searchId}
-      // Configured searches take the twin the widget points to as their
-      // `twinId` param (same as WT008); an explicit config value wins.
-      searchParams={{ twinId: pointedTwinId ?? twinId, ...searchParams }}
+      // The rows' search context comes ready (TWINS-990): re-sent as is, the
+      // pointed-twin restriction already inside. A table that lists nothing is
+      // a backend config matter (no search context), not one for the FE.
+      searchParams={searchParams ?? {}}
+      presetObjects={{
+        twinMap: relatedObjects?.twinMap,
+        userMap: relatedObjects?.userMap,
+        dataListsOptionMap: relatedObjects?.dataListsOptionMap,
+      }}
     />
   );
 }
@@ -139,6 +144,7 @@ function toGroupField(
     {
       twinClassFieldId: fieldId,
       label: grouping.label,
+      displayMode: grouping.displayMode,
       field: isSelfField(fieldId)
         ? undefined
         : (fieldMap[fieldId] as TwinClassField | undefined),

@@ -9,6 +9,7 @@ import {
   DataListOptionV1,
   useDatalistOptionSearch,
 } from "../../api";
+import { DatalistOptionItem } from "../option-item";
 
 export function useDatalistOptionSelectAdapter(): SelectAdapter<DataListOptionV1> {
   const { searchDatalistOptions } = useDatalistOptionSearch();
@@ -48,7 +49,11 @@ export function useDatalistOptionSelectAdapter(): SelectAdapter<DataListOptionV1
     // Since `SelectAdapter<T>` doesn't support `T & string`, consider extending `T` with `id` and `name`
     // or updating `SelectAdapter<T>` to handle string values properly.
     // refer to `src/shared/ui/combobox/combobox.tsx`
-    return isPopulatedString(item) ? item : item.name;
+    return isPopulatedString(item) ? (
+      item
+    ) : (
+      <DatalistOptionItem option={item} />
+    );
   }
 
   return {

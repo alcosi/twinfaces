@@ -44,7 +44,7 @@ import {
   TwinFiltersBySearchId,
   Twin_DETAILED,
 } from "@/entities/twin/server";
-import { TwinFieldUI } from "@/entities/twinField";
+import { TwinFieldUI, isTwinFieldEditable } from "@/entities/twinField";
 import { User } from "@/entities/user";
 import { DatalistOptionResourceLink } from "@/features/datalist-option/ui";
 import { TwinClassResourceLink } from "@/features/twin-class/ui";
@@ -78,6 +78,7 @@ import {
   buildClassFieldGroupField,
   isOptionClassField,
   isReliablyGroupableClassField,
+  withHeadDisplayMode,
 } from "./grouping";
 
 // Default header titles for the twin self (static) columns, keyed by field id.
@@ -144,6 +145,8 @@ export type TwinsTableGroupField = {
   label?: string;
   /** The class field behind it; absent for base twin fields. */
   field?: TwinClassField;
+  /** How a twin-link group's caption reads (TWINS-987). */
+  displayMode?: string;
 };
 
 /**
@@ -155,6 +158,12 @@ export type TwinsTableCreateSheet = {
   title?: string;
   renderFields: () => ReactNode;
   onSubmit: (values: FieldValues) => Promise<void>;
+  /**
+   * Form values that create the twin under `headTwinId` — for "+" on a head
+   * group of the grouped view. Absent, or undefined for a head the forms
+   * can't take: no create in head groups.
+   */
+  valuesForHead?: (headTwinId: string) => FieldValues | undefined;
 };
 
 /** A filter panel that replaces the one built from the columns. */
@@ -166,6 +175,9 @@ export type TwinsTableFilterPanel = {
 };
 
 const NO_SEARCH_PARAMS: Record<string, string> = {};
+
+/** The key of the head grouping among `TWIN_GROUP_FIELDS`. */
+const HEAD_GROUP_KEY = "head";
 
 type Props = {
   title?: string;
@@ -186,6 +198,12 @@ type Props = {
   createSheet?: TwinsTableCreateSheet;
   showCreateButton?: boolean;
   resourceNavigationEnabled?: boolean;
+  /**
+   * Jira-style editing: a click on a class-field cell the user may change
+   * (EDIT on the twin, the field not locked) edits it in place; other cells
+   * keep the row click.
+   */
+  inlineEdit?: boolean;
   // === start === NOTE: Filtering criteria for retrieving related twins
   baseTwinClassId?: string;
   baseTwinClassIdList?: string[];
@@ -207,6 +225,7 @@ export function TwinsTable({
   targetHeadTwinId,
   showCreateButton = true,
   resourceNavigationEnabled = true,
+  inlineEdit = false,
   modalCreateData,
   onRowClick,
   getRowHref,
@@ -249,6 +268,11 @@ export function TwinsTable({
         return acc;
       }, [])
     : undefined;
+
+  // How the head column renders its twin (TWINS-987), from the face config.
+  const headDisplayMode = enabledColumns?.find(
+    (col) => col.twinClassFieldId === TWIN_SELF_FIELD_KEY_TO_ID_MAP.headTwinId
+  )?.displayMode;
 
   const staticColDefs: Record<string, ColumnDef<Twin_DETAILED>> = {
     [TWIN_SELF_FIELD_KEY_TO_ID_MAP.id]: {
@@ -434,6 +458,7 @@ export function TwinsTable({
               data={original.headTwin}
               withTooltip
               disabled={!resourceNavigationEnabled}
+              displayMode={headDisplayMode}
             />
           </div>
         ) : null,
@@ -528,7 +553,7 @@ export function TwinsTable({
   const [columnMap, setColumnMap] = useState(staticFieldColumnMap);
   const defaultVisibleColumns = isPopulatedArray(enabledColumns)
     ? enabledColumns.reduce<ColumnDef<Twin_DETAILED>[]>((acc, col) => {
-        if (col.showByDefault && col.twinClassFieldId) {
+        if (getColumnVisibility(col) !== "HIDE" && col.twinClassFieldId) {
           const def = columnMap[col.twinClassFieldId];
           if (def) acc.push(def);
         }
@@ -547,6 +572,8 @@ export function TwinsTable({
           fields: resolvedTwinClassFields,
           enabledColumns,
           resourceNavigationEnabled,
+          inlineEdit,
+          onCellEdited: () => tableRef.current?.refresh(),
         });
 
       setTwinClassFields(supportedFields);
@@ -573,6 +600,8 @@ export function TwinsTable({
           fields,
           enabledColumns,
           resourceNavigationEnabled,
+          inlineEdit,
+          onCellEdited: () => tableRef.current?.refresh(),
         });
 
       setTwinClassFields(supportedFields);
@@ -586,6 +615,7 @@ export function TwinsTable({
     enabledColumns,
     fetchTwinClassById,
     resolvedTwinClassFields,
+    inlineEdit,
   ]);
 
   // Resolves the table filters into a search payload, applying the
@@ -661,16 +691,24 @@ export function TwinsTable({
   const twinGroupFields = useMemo(
     () =>
       groupFields
-        ? groupFields.flatMap(({ twinClassFieldId, label, field }) => {
-            const staticField = TWIN_GROUP_FIELDS.find(
-              (item) => item.groupField === twinClassFieldId
-            );
-            if (staticField) {
-              return [{ ...staticField, label: label || staticField.label }];
+        ? groupFields.flatMap(
+            ({ twinClassFieldId, label, field, displayMode }) => {
+              const staticField = TWIN_GROUP_FIELDS.find(
+                (item) => item.groupField === twinClassFieldId
+              );
+              if (staticField) {
+                return [
+                  {
+                    ...withHeadDisplayMode(staticField, displayMode),
+                    label: label || staticField.label,
+                  },
+                ];
+              }
+              const classField =
+                field && buildClassFieldGroupField(field, label, displayMode);
+              return classField ? [classField] : [];
             }
-            const classField = field && buildClassFieldGroupField(field, label);
-            return classField ? [classField] : [];
-          })
+          )
         : [
             ...TWIN_GROUP_FIELDS,
             ...(resolvedTwinClassFields ?? [])
@@ -827,7 +865,13 @@ export function TwinsTable({
     ? enabledColumns.reduce<ColumnDef<Twin_DETAILED>[]>((acc, col) => {
         const fieldId = col.twinClassFieldId;
         const def = fieldId ? columnMap[fieldId] : undefined;
-        if (def) acc.push(def);
+        if (def) {
+          acc.push(
+            getColumnVisibility(col) === "PIN"
+              ? { ...def, meta: { ...def.meta, pinned: true } }
+              : def
+          );
+        }
         return acc;
       }, [])
     : [];
@@ -857,6 +901,17 @@ export function TwinsTable({
           : buildFilterFields(enabledFilters),
       }}
       defaultVisibleColumns={defaultVisibleColumns}
+      getCreateValuesForGroup={
+        createSheet?.valuesForHead
+          ? (path) => {
+              // The innermost head group the row would land in.
+              const headId = path.findLast(
+                (step) => step.fieldKey === HEAD_GROUP_KEY
+              )?.value;
+              return headId ? createSheet.valuesForHead!(headId) : undefined;
+            }
+          : undefined
+      }
       dialogForm={createSheet?.form ?? form}
       onCreateSubmit={
         createSheet
@@ -893,10 +948,14 @@ function extractTwinFieldColumnsAndFilters({
   fields,
   enabledColumns,
   resourceNavigationEnabled,
+  inlineEdit,
+  onCellEdited,
 }: {
   fields: TwinClassField[];
   enabledColumns: NonNullable<FaceWT001["columns"]>;
   resourceNavigationEnabled: boolean;
+  inlineEdit: boolean;
+  onCellEdited: () => void;
 }): {
   supportedFields: TwinClassField[];
   columnEntries: [string, ColumnDef<Twin_DETAILED>][];
@@ -938,20 +997,50 @@ function extractTwinFieldColumnsAndFilters({
           ),
           cell: ({ row: { original } }) => {
             const twinField = original.fields?.[field.key!] as TwinFieldUI;
+            if (isUndefined(twinField)) return "";
 
-            if (isUndefined(twinField) || isEmptyString(twinField.value)) {
-              return "";
+            const editable =
+              inlineEdit &&
+              (original.actions?.includes("EDIT") ?? false) &&
+              isTwinFieldEditable(twinField) &&
+              Boolean(twinField.descriptor);
+
+            if (!editable) {
+              if (isEmptyString(twinField.value)) return "";
+
+              return (
+                <TwinFieldEditor
+                  id={twinField.id}
+                  field={twinField}
+                  twinId={original.id}
+                  twin={original}
+                  editable={false}
+                  disabled={!resourceNavigationEnabled}
+                  displayMode={column.displayMode}
+                />
+              );
             }
 
             return (
-              <TwinFieldEditor
-                id={twinField.id}
-                field={twinField}
-                twinId={original.id}
-                twin={original}
-                editable={false}
-                disabled={!resourceNavigationEnabled}
-              />
+              // The cell is the field's editor: its clicks stay here and do
+              // not open the row.
+              <div onClick={(event) => event.stopPropagation()}>
+                <TwinFieldEditor
+                  // One editor open at a time across the whole table.
+                  id={`${original.id}:${field.key}`}
+                  field={twinField}
+                  twinId={original.id}
+                  twin={original}
+                  editable
+                  canUpdate
+                  compact
+                  disabled={!resourceNavigationEnabled}
+                  displayMode={column.displayMode}
+                  onSuccess={onCellEdited}
+                  // Jira-style: an empty cell says what it takes.
+                  placeholder={`Add ${lowerFirst(column.label || field.name || field.key!)}`}
+                />
+              </div>
             );
           },
         },
@@ -970,4 +1059,26 @@ function extractTwinFieldColumnsAndFilters({
     },
     { supportedFields: [], columnEntries: [] }
   );
+}
+
+type FaceColumn = NonNullable<FaceWT001["columns"]>[number];
+
+/**
+ * A face column's visibility: SHOW (on by default), HIDE (off by default, in
+ * the column manager) or PIN (always on, stuck to the left edge). A face that
+ * predates `visibility` still says it with `showByDefault`.
+ */
+function getColumnVisibility(
+  column: FaceColumn
+): NonNullable<FaceColumn["visibility"]> {
+  return column.visibility ?? (column.showByDefault ? "SHOW" : "HIDE");
+}
+
+/**
+ * "Actual end" → "actual end", for "Add actual end"; an abbreviation ("ID",
+ * "SKU") keeps its case.
+ */
+function lowerFirst(text: string) {
+  if (/^\p{Lu}{2}/u.test(text)) return text;
+  return text.charAt(0).toLowerCase() + text.slice(1);
 }

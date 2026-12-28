@@ -6,6 +6,7 @@
 // It should be refactored to allow consumers to define custom create behavior
 // (e.g., opening a modal, navigating to a page, showing a drawer, etc.).
 import { PaginationState } from "@tanstack/table-core";
+import { Plus } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import {
   ForwardedRef,
@@ -27,6 +28,7 @@ import {
   isPopulatedArray,
   usePermissionsAccess,
 } from "@/shared/libs";
+import { Button } from "@/shared/ui";
 
 import {
   ChartGrouping,
@@ -42,7 +44,7 @@ import {
   DataTableRow,
 } from "./data-table";
 import { CrudDataTableDialog, CrudDataTableDialogRef } from "./dialog";
-import { GroupedTable, TableGrouping } from "./grouped-table";
+import { GroupPathStep, GroupedTable, TableGrouping } from "./grouped-table";
 import {
   CrudDataTableHeader,
   CrudDataTableHeaderProps,
@@ -120,6 +122,14 @@ type CrudDataTableProps<
      * `<pathname>/<rowId>` target would lead nowhere.
      */
     disableRowClick?: boolean;
+    /**
+     * Values a new row created inside a group starts from (e.g. that group's
+     * head); undefined where a group offers no create. Shown as "+" on the
+     * group rows of the grouped view, behind the same CREATE permission.
+     */
+    getCreateValuesForGroup?: (
+      path: GroupPathStep[]
+    ) => Record<string, unknown> | undefined;
   };
 
 export const CrudDataTable = fixedForwardRef(CrudDataTableInternal);
@@ -326,6 +336,17 @@ function CrudDataTableInternal<TData extends DataTableRow<TData>, TValue>(
     [props.columns]
   );
 
+  // Pinned columns (`meta.pinned`) are not the user's to hide or move: always
+  // shown, first, in the order given, and left out of the column manager.
+  const pinnedColumns = useMemo(
+    () => contentColumns.filter((col) => col.meta?.pinned),
+    [contentColumns]
+  );
+  const unpinnedColumns = useMemo(
+    () => contentColumns.filter((col) => !col.meta?.pinned),
+    [contentColumns]
+  );
+
   const actionsColumn = useMemo(
     () => props.columns.find((col) => col.id === "actions"),
     [props.columns]
@@ -340,7 +361,7 @@ function CrudDataTableInternal<TData extends DataTableRow<TData>, TValue>(
 
     return (
       <ColumnManagerPopover
-        columns={contentColumns
+        columns={unpinnedColumns
           .map((column) => ({
             id: getColumnKey(column),
             name: getColumnLabel(column),
@@ -363,7 +384,7 @@ function CrudDataTableInternal<TData extends DataTableRow<TData>, TValue>(
     );
   }, [
     hasColumnManager,
-    contentColumns,
+    unpinnedColumns,
     viewSettings.visibleKeys,
     viewSettings.orderKeys,
     props.defaultVisibleColumns,
@@ -389,16 +410,19 @@ function CrudDataTableInternal<TData extends DataTableRow<TData>, TValue>(
 
   const visibleColumns = useMemo(() => {
     const visibleContentColumns = isPopulatedArray(props.defaultVisibleColumns)
-      ? contentColumns
-          .filter((column) =>
-            viewSettings.visibleKeys.includes(getColumnKey(column))
-          )
-          .sort(
-            (a, b) =>
-              viewSettings.orderKeys.indexOf(getColumnKey(a)) -
-              viewSettings.orderKeys.indexOf(getColumnKey(b))
-          )
-      : contentColumns;
+      ? [
+          ...pinnedColumns,
+          ...unpinnedColumns
+            .filter((column) =>
+              viewSettings.visibleKeys.includes(getColumnKey(column))
+            )
+            .sort(
+              (a, b) =>
+                viewSettings.orderKeys.indexOf(getColumnKey(a)) -
+                viewSettings.orderKeys.indexOf(getColumnKey(b))
+            ),
+        ]
+      : [...pinnedColumns, ...unpinnedColumns];
 
     return enhancedActionsColumn
       ? [...visibleContentColumns, enhancedActionsColumn]
@@ -406,13 +430,44 @@ function CrudDataTableInternal<TData extends DataTableRow<TData>, TValue>(
   }, [
     viewSettings.visibleKeys,
     viewSettings.orderKeys,
-    contentColumns,
+    pinnedColumns,
+    unpinnedColumns,
     enhancedActionsColumn,
     props.defaultVisibleColumns,
   ]);
 
   const handleOnCreateClick =
     onCreateSubmit && canCreate ? () => dialogRef.current?.open() : undefined;
+
+  const getCreateValuesForGroup = props.getCreateValuesForGroup;
+  const renderGroupActions = useMemo(() => {
+    if (!onCreateSubmit || !canCreate || !getCreateValuesForGroup) {
+      return undefined;
+    }
+
+    return function GroupCreateAction(path: GroupPathStep[]) {
+      const values = getCreateValuesForGroup(path);
+      if (!values) return null;
+
+      return (
+        <Button
+          variant="ghost"
+          size="iconSm"
+          aria-label="Create in this group"
+          title="Create in this group"
+          className="text-brand-500 size-6"
+          onClick={() =>
+            dialogRef.current?.open({
+              ...dialogForm?.formState.defaultValues,
+              ...values,
+            })
+          }
+        >
+          <Plus className="size-4" />
+        </Button>
+      );
+    };
+  }, [onCreateSubmit, canCreate, getCreateValuesForGroup, dialogForm]);
 
   function handleOnRowClick(row: TData) {
     if (onRowClick) {
@@ -485,6 +540,7 @@ function CrudDataTableInternal<TData extends DataTableRow<TData>, TValue>(
           columnManager={columnManager}
           sort={viewSettings.sort}
           onSortChange={(s) => updateViewSettings({ sort: s })}
+          renderGroupActions={renderGroupActions}
         />
       ) : (
         <DataTable

@@ -9,7 +9,7 @@ import { TwinFilters, Twin_DETAILED } from "@/entities/twin/server";
 import { User } from "@/entities/user";
 import { TwinClassResourceLink } from "@/features/twin-class/ui";
 import { TwinClassStatusResourceLink } from "@/features/twin-status/ui";
-import { TwinResourceLink } from "@/features/twin/ui";
+import { TwinResourceLink, getTwinLinkLabel } from "@/features/twin/ui";
 import { UserResourceLink } from "@/features/user/ui";
 import { NULLIFY_UUID_VALUE, formatIntlDate } from "@/shared/libs";
 
@@ -137,7 +137,9 @@ export function isOptionClassField(field: TwinClassField) {
  */
 export function buildClassFieldGroupField(
   field: TwinClassField,
-  label?: string
+  label?: string,
+  /** How a link group's twin reads (TWINS-987). */
+  displayMode?: string
 ): CountGroupField<TwinCountGroup, TwinFilters> | undefined {
   const fieldId = field.id;
   const kind = classFieldKind(field);
@@ -165,8 +167,10 @@ export function buildClassFieldGroupField(
         return object<DataListOptionV1>(g)?.name ?? String(value);
       case "user":
         return object<User>(g)?.fullName ?? String(value);
-      case "link":
-        return object<Twin_DETAILED>(g)?.name ?? String(value);
+      case "link": {
+        const twin = object<Twin_DETAILED>(g);
+        return twin ? getTwinLinkLabel(twin, displayMode) : String(value);
+      }
       default:
         return String(value);
     }
@@ -179,7 +183,11 @@ export function buildClassFieldGroupField(
     }
     if (kind === "link") {
       const twin = object<Twin_DETAILED>(g);
-      return twin && <TwinResourceLink data={twin} withTooltip />;
+      return (
+        twin && (
+          <TwinResourceLink data={twin} withTooltip displayMode={displayMode} />
+        )
+      );
     }
     return undefined;
   }
@@ -273,4 +281,28 @@ function safeDate(value: string) {
   } catch {
     return value;
   }
+}
+
+/**
+ * The head grouping with its twins read the way the face config asks
+ * (TWINS-987); other base fields have no display modes.
+ */
+export function withHeadDisplayMode(
+  field: CountGroupField<TwinCountGroup, TwinFilters>,
+  displayMode: string | undefined
+): CountGroupField<TwinCountGroup, TwinFilters> {
+  if (!displayMode || field.key !== "head") return field;
+
+  return {
+    ...field,
+    getText: (g) => g.headTwin && getTwinLinkLabel(g.headTwin, displayMode),
+    renderLabel: (g) =>
+      g.headTwin && (
+        <TwinResourceLink
+          data={g.headTwin}
+          withTooltip
+          displayMode={displayMode}
+        />
+      ),
+  };
 }

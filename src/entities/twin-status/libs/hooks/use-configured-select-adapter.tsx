@@ -17,7 +17,9 @@ import { useTwinStatusSelectAdapter } from "./use-select-adapter";
  * by the plain status search when there is none or it fails.
  */
 export function useTwinStatusConfiguredSelectAdapterFactory(): (
-  searchId?: string
+  searchId?: string,
+  /** The search context, passed on as the config delivers it. */
+  params?: Record<string, string>
 ) => SelectAdapter<TwinStatus> {
   const api = useContext(PrivateApiContext);
   // The plain adapter is rebuilt every render; reading it through a ref keeps
@@ -27,12 +29,13 @@ export function useTwinStatusConfiguredSelectAdapterFactory(): (
   plainRef.current = plain;
 
   return useCallback(
-    (searchId?: string) =>
+    (searchId?: string, params?: Record<string, string>) =>
       createConfiguredSelectAdapter<TwinStatus>({
         configured: searchId
           ? async (query, pagination) => {
               const { data, error } = await api.twinStatus.searchConfigured({
                 searchId,
+                params,
                 pagination,
                 narrow: isPopulatedString(query)
                   ? { nameI18nLikeList: [wrapWithPercent(query)] }

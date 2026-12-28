@@ -3824,6 +3824,125 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/private/space_role_user/search/{searchId}/v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Space role users by saved search id */
+        post: operations["spaceRoleUserSearchConfiguredV1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/private/space_role_user/search/v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Return a list of space role users matching the search */
+        post: operations["spaceRoleUserSearchListV1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/private/space_role_user/group/{searchId}/v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Returns space role user count grouped by specified fields, by saved search id */
+        post: operations["spaceRoleUserGroupBySearchIdV1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/private/space_role_user/group/v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Return count of space role users grouped by specified fields */
+        post: operations["spaceRoleUserGroupV1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/private/space_role_user/count/{searchId}/v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Total space role users count by saved search id */
+        post: operations["spaceRoleUserCountBySearchIdV1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/private/space_role_user/count/v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Total space role users count by search */
+        post: operations["spaceRoleUserCountV1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/private/space_role/search/{searchId}/v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Space roles by saved search id */
+        post: operations["spaceRoleSearchConfiguredV1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/private/space_role/search/v1": {
         parameters: {
             query?: never;
@@ -3841,6 +3960,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/private/space_role/group/{searchId}/v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Returns space role count grouped by specified fields, by saved search id */
+        post: operations["spaceRoleGroupBySearchIdV1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/private/space_role/group/v1": {
         parameters: {
             query?: never;
@@ -3852,6 +3988,23 @@ export interface paths {
         put?: never;
         /** Return count of space roles grouped by specified fields */
         post: operations["spaceRoleGroupV1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/private/space_role/count/{searchId}/v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Total space roles count by saved search id */
+        post: operations["spaceRoleCountBySearchIdV1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -7428,6 +7581,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/private/face/wt013/{faceId}/v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Returns WT013 widget config: twins space members widget */
+        get: operations["faceWT013ViewV1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/private/face/wt012/{faceId}/v1": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Returns WT012 widget config: twins worklog widget */
+        get: operations["faceWT012ViewV1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/private/face/wt011/{faceId}/v1": {
         parameters: {
             query?: never;
@@ -7625,7 +7812,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Returns WT001 widget config: table of twins of given class (create forms via showFaceWT001CreateFormCollectionMode, DETAILED/MANAGED face mode only) */
+        /** Returns WT001 widget config: table of twins of given class (columns, groupings, filter forms, create forms) */
         get: operations["faceWT001ViewV1"];
         put?: never;
         post?: never;
@@ -7659,7 +7846,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Returns PG002 page config: tabs */
+        /** Returns PG002 page config: widgets (above the tabs) and tabs */
         get: operations["facePG002ViewV1"];
         put?: never;
         post?: never;
@@ -7693,7 +7880,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Returns NB001 navbar config (menu items via showFaceNB001MenuItemCollectionMode); when the twinId param is given, the breadcrumbs variant for that twin is also resolved (showFaceNB001BreadcrumbsCollectionMode) together with the active menu item */
+        /** Returns NB001 navbar config (menu items); when the twinId param is given, the breadcrumbs variant for that twin is also resolved together with the active menu item */
         get: operations["faceNB001ViewV1"];
         put?: never;
         post?: never;
@@ -24410,6 +24597,208 @@ export interface components {
              */
             count?: number;
         };
+        SpaceRoleUserSearchConfiguredRqV1: {
+            /** @description Search named params values */
+            params?: {
+                [key: string]: string;
+            };
+            /** @description search narrow */
+            narrow?: components["schemas"]["SpaceRoleUserSearchV1"];
+            /** @description Sort rules. Max 2 fields; list order defines precedence. Default: createdAt DESC */
+            sorts?: components["schemas"]["SpaceRoleUserSortV1"][];
+        };
+        SpaceRoleUserSearchV1: {
+            /** @description id list */
+            idList?: string[];
+            /** @description id exclude list */
+            idExcludeList?: string[];
+            /** @description space twin id list */
+            twinIdList?: string[];
+            /** @description space twin id exclude list */
+            twinIdExcludeList?: string[];
+            /** @description space role id list */
+            spaceRoleIdList?: string[];
+            /** @description space role id exclude list */
+            spaceRoleIdExcludeList?: string[];
+            /** @description user id list */
+            userIdList?: string[];
+            /** @description user id exclude list */
+            userIdExcludeList?: string[];
+            /** @description user name like list */
+            userNameLikeList?: string[];
+            /** @description user name not like list */
+            userNameNotLikeList?: string[];
+        };
+        SpaceRoleUserSortV1: {
+            /**
+             * @description Sort direction: ASC or DESC. Default: ASC
+             * @enum {string}
+             */
+            sortDirection?: "ASC" | "DESC";
+            /**
+             * @description Sort field. Default: createdAt
+             * @enum {string}
+             */
+            sortField: "createdAt" | "twinName" | "spaceRoleName" | "userName";
+        };
+        SpaceRoleUserSearchRsV1: {
+            /**
+             * Format: int32
+             * @description request processing status (see ErrorCode enum)
+             * @example 0
+             */
+            status?: number;
+            /**
+             * @description User friendly, localized request processing status description
+             * @example success
+             */
+            msg?: string;
+            /**
+             * @description request processing status description, technical
+             * @example success
+             */
+            statusDetails?: string;
+            /** @description results - related objects, if lazeRelation is false */
+            relatedObjects?: components["schemas"]["RelatedObjectsV1"];
+            /** @description space role users */
+            spaceRoleUsers?: components["schemas"]["SpaceRoleUserV1"][];
+            /** @description pagination data */
+            pagination?: components["schemas"]["PaginationV1"];
+        };
+        SpaceRoleUserSearchRqV1: {
+            /** @description search params */
+            search?: components["schemas"]["SpaceRoleUserSearchV1"];
+            /**
+             * @description Sort field. Default: createdAt
+             * @enum {string}
+             */
+            sortField?: "createdAt" | "twinName" | "spaceRoleName" | "userName";
+            /**
+             * @description Sort direction: ASC or DESC. Default: DESC
+             * @enum {string}
+             */
+            sortDirection?: "ASC" | "DESC";
+        };
+        SpaceRoleUsersGroupConfiguredRqV1: {
+            /** @description Search named params values */
+            params?: {
+                [key: string]: string;
+            };
+            /**
+             * @description Groups sorting
+             * @enum {string}
+             */
+            sort?: "VALUE" | "COUNT";
+            /**
+             * @description Groups sort direction
+             * @enum {string}
+             */
+            sortDirection?: "ASC" | "DESC";
+            /** @description search narrowing */
+            narrow?: components["schemas"]["SpaceRoleUserSearchV1"];
+            /** @description Group by fields */
+            groupFields?: ("twinId" | "spaceRoleId" | "userId")[];
+        };
+        SpaceRoleUsersGroupRsV1: {
+            /**
+             * Format: int32
+             * @description request processing status (see ErrorCode enum)
+             * @example 0
+             */
+            status?: number;
+            /**
+             * @description User friendly, localized request processing status description
+             * @example success
+             */
+            msg?: string;
+            /**
+             * @description request processing status description, technical
+             * @example success
+             */
+            statusDetails?: string;
+            /** @description results - related objects, if lazeRelation is false */
+            relatedObjects?: components["schemas"]["RelatedObjectsV1"];
+            /** @description pagination data */
+            pagination?: components["schemas"]["PaginationV1"];
+            /** @description count results grouped by requested fields */
+            groups?: components["schemas"]["SpaceRoleUsersGroupV1"][];
+        };
+        SpaceRoleUsersGroupV1: {
+            /**
+             * Format: int64
+             * @description count of records in this group
+             */
+            count?: number;
+            /**
+             * Format: uuid
+             * @description space twin id
+             * @example 1b2091e3-971a-41bc-b343-1f980227d02f
+             */
+            twinId?: string;
+            /**
+             * Format: uuid
+             * @description space role id
+             * @example creator
+             */
+            spaceRoleId?: string;
+            /**
+             * Format: uuid
+             * @description user id
+             * @example 608c6d7d-99c8-4d87-89c6-2f72d0f5d673
+             */
+            userId?: string;
+        };
+        SpaceRoleUsersGroupRqV1: {
+            /**
+             * @description Groups sorting
+             * @enum {string}
+             */
+            sort?: "VALUE" | "COUNT";
+            /**
+             * @description Groups sort direction
+             * @enum {string}
+             */
+            sortDirection?: "ASC" | "DESC";
+            /** @description search params */
+            search?: components["schemas"]["SpaceRoleUserSearchV1"];
+            /** @description Group by fields */
+            groupFields?: ("twinId" | "spaceRoleId" | "userId")[];
+        };
+        SpaceRoleUserCountConfiguredRqV1: {
+            /** @description Search named params values */
+            params?: {
+                [key: string]: string;
+            };
+            /** @description search narrowing */
+            narrow?: components["schemas"]["SpaceRoleUserSearchV1"];
+        };
+        SpaceRoleUserCountRsV1: {
+            /**
+             * Format: int32
+             * @description request processing status (see ErrorCode enum)
+             * @example 0
+             */
+            status?: number;
+            /**
+             * @description User friendly, localized request processing status description
+             * @example success
+             */
+            msg?: string;
+            /**
+             * @description request processing status description, technical
+             * @example success
+             */
+            statusDetails?: string;
+            /**
+             * Format: int64
+             * @description space role users count matching the search
+             */
+            count?: number;
+        };
+        SpaceRoleUserCountRqV1: {
+            /** @description Search params */
+            search?: components["schemas"]["SpaceRoleUserSearchV1"];
+        };
         SpaceRoleCreateRqV1: {
             /** @description space roles */
             spaceRoles?: components["schemas"]["SpaceRoleCreateV1"][];
@@ -24437,19 +24826,15 @@ export interface components {
              */
             businessAccountId?: string;
         };
-        SpaceRoleSearchRqV1: {
-            /** @description search params */
-            search?: components["schemas"]["SpaceRoleSearchV1"];
-            /**
-             * @description Sort field. Default: key
-             * @enum {string}
-             */
-            sortField?: "key" | "name" | "description" | "twinClassName" | "businessAccountName";
-            /**
-             * @description Sort direction: ASC or DESC. Default: ASC
-             * @enum {string}
-             */
-            sortDirection?: "ASC" | "DESC";
+        SpaceRoleSearchConfiguredRqV1: {
+            /** @description Search named params values */
+            params?: {
+                [key: string]: string;
+            };
+            /** @description search narrow */
+            narrow?: components["schemas"]["SpaceRoleSearchV1"];
+            /** @description Sort rules. Max 2 fields; list order defines precedence. Default: key ASC */
+            sorts?: components["schemas"]["SpaceRoleSortV1"][];
         };
         SpaceRoleSearchV1: {
             /** @description id list */
@@ -24477,6 +24862,18 @@ export interface components {
             /** @description description i18n not like list */
             descriptionI18nNotLikeList?: string[];
         };
+        SpaceRoleSortV1: {
+            /**
+             * @description Sort direction: ASC or DESC. Default: ASC
+             * @enum {string}
+             */
+            sortDirection?: "ASC" | "DESC";
+            /**
+             * @description Sort field. Default: key
+             * @enum {string}
+             */
+            sortField: "key" | "name" | "description" | "twinClassName" | "businessAccountName";
+        };
         SpaceRoleSearchRsV1: {
             /**
              * Format: int32
@@ -24501,7 +24898,25 @@ export interface components {
             /** @description pagination data */
             pagination?: components["schemas"]["PaginationV1"];
         };
-        SpaceRoleGroupRqV1: {
+        SpaceRoleSearchRqV1: {
+            /** @description search params */
+            search?: components["schemas"]["SpaceRoleSearchV1"];
+            /**
+             * @description Sort field. Default: key
+             * @enum {string}
+             */
+            sortField?: "key" | "name" | "description" | "twinClassName" | "businessAccountName";
+            /**
+             * @description Sort direction: ASC or DESC. Default: ASC
+             * @enum {string}
+             */
+            sortDirection?: "ASC" | "DESC";
+        };
+        SpaceRoleGroupConfiguredRqV1: {
+            /** @description Search named params values */
+            params?: {
+                [key: string]: string;
+            };
             /**
              * @description Groups sorting
              * @enum {string}
@@ -24512,8 +24927,8 @@ export interface components {
              * @enum {string}
              */
             sortDirection?: "ASC" | "DESC";
-            /** @description search params */
-            search?: components["schemas"]["SpaceRoleSearchV1"];
+            /** @description search narrowing */
+            narrow?: components["schemas"]["SpaceRoleSearchV1"];
             /** @description Group by fields */
             groupFields?: ("twinClassId" | "businessAccountId")[];
         };
@@ -24560,9 +24975,29 @@ export interface components {
              */
             businessAccountId?: string;
         };
-        SpaceRoleCountRqV1: {
-            /** @description Search params */
+        SpaceRoleGroupRqV1: {
+            /**
+             * @description Groups sorting
+             * @enum {string}
+             */
+            sort?: "VALUE" | "COUNT";
+            /**
+             * @description Groups sort direction
+             * @enum {string}
+             */
+            sortDirection?: "ASC" | "DESC";
+            /** @description search params */
             search?: components["schemas"]["SpaceRoleSearchV1"];
+            /** @description Group by fields */
+            groupFields?: ("twinClassId" | "businessAccountId")[];
+        };
+        SpaceRoleCountConfiguredRqV1: {
+            /** @description Search named params values */
+            params?: {
+                [key: string]: string;
+            };
+            /** @description search narrowing */
+            narrow?: components["schemas"]["SpaceRoleSearchV1"];
         };
         SpaceRoleCountRsV1: {
             /**
@@ -24586,6 +25021,10 @@ export interface components {
              * @description space roles count matching the search
              */
             count?: number;
+        };
+        SpaceRoleCountRqV1: {
+            /** @description Search params */
+            search?: components["schemas"]["SpaceRoleSearchV1"];
         };
         UserRefSpaceRoleSearchV1: {
             /**
@@ -32323,7 +32762,174 @@ export interface components {
             /** @description result - factory */
             factory?: components["schemas"]["FactoryV1"];
         };
-        FaceWT011ColumnV1: {
+        FaceConfigWT013ViewRsV1: {
+            /**
+             * Format: int32
+             * @description request processing status (see ErrorCode enum)
+             * @example 0
+             */
+            status?: number;
+            /**
+             * @description User friendly, localized request processing status description
+             * @example success
+             */
+            msg?: string;
+            /**
+             * @description request processing status description, technical
+             * @example success
+             */
+            statusDetails?: string;
+            /** @description results - related objects, if lazeRelation is false */
+            relatedObjects?: components["schemas"]["RelatedObjectsV1"];
+            /** @description result - widget details */
+            widget?: components["schemas"]["FaceConfigWT013v1"];
+        };
+        FaceConfigWT013v1: {
+            /**
+             * Format: uuid
+             * @description config id
+             * @example 9a3f6075-f175-41cd-a804-934201ec969c
+             */
+            id?: string;
+            /**
+             * @description component
+             * @example some domain
+             */
+            component?: string;
+            /** @description name */
+            name?: string;
+            /** @description description */
+            description?: string;
+            /**
+             * Format: date-time
+             * @description created at
+             * @example 2023-09-13T09:32:08
+             */
+            createdAt?: string;
+            /**
+             * Format: uuid
+             * @description createdByUserId
+             */
+            createdByUserId?: string;
+            /**
+             * Format: uuid
+             * @description an id of twin, for which current config is pointed. It can bu useful when we want to display widget witch some head twin data on current twin page.
+             */
+            pointedTwinId?: string;
+            /** @description widget key */
+            key?: string;
+            /** @description widget label, empty falls back to FE default "Members" */
+            label?: string;
+            /**
+             * Format: uuid
+             * @description configured space role user search id; the members table rows are fetched via /private/space_role_user/search/{searchId}/v1 with params = spaceRoleUserSearchParams
+             */
+            spaceRoleUserSearchId?: string;
+            /** @description space role user search named params values — the ready-to-re-send members search context: the FE passes this map as params without changes; the pointed twin restriction is already applied here by the backend */
+            spaceRoleUserSearchParams?: {
+                [key: string]: string;
+            };
+            /**
+             * Format: uuid
+             * @description configured space role search id feeding the "add user to role" role options (the pointed twin — the space where a user is added in the new role); options are fetched via /private/space_role/search/{searchId}/v1 with params = spaceRoleSearchParams
+             */
+            spaceRoleSearchId?: string;
+            /** @description space role search named params values — the ready-to-re-send context of the role options search: the FE passes this map as params without changes */
+            spaceRoleSearchParams?: {
+                [key: string]: string;
+            };
+            /**
+             * Format: uuid
+             * @description configured user search id feeding the "add user to role" user options; options are fetched via /private/user/search/{searchId}/v1 with params = userSearchParams. Adding goes via POST /private/space/{spaceId}/role/{roleId}/users/manage/v1 with spaceId = pointedTwinId. The add permission will be gated by the twin action SPACE_ROLE_MEMBER_MANAGE (a separate ticket); until the action exists the add control is rendered without a permission check
+             */
+            userSearchId?: string;
+            /** @description user search named params values — the ready-to-re-send context of the user options search: the FE passes this map as params without changes */
+            userSearchParams?: {
+                [key: string]: string;
+            };
+            /** @description styles, converted to css classes */
+            styleClasses?: string[];
+        };
+        FaceConfigWT012ViewRsV1: {
+            /**
+             * Format: int32
+             * @description request processing status (see ErrorCode enum)
+             * @example 0
+             */
+            status?: number;
+            /**
+             * @description User friendly, localized request processing status description
+             * @example success
+             */
+            msg?: string;
+            /**
+             * @description request processing status description, technical
+             * @example success
+             */
+            statusDetails?: string;
+            /** @description results - related objects, if lazeRelation is false */
+            relatedObjects?: components["schemas"]["RelatedObjectsV1"];
+            /** @description result - widget details */
+            widget?: components["schemas"]["FaceConfigWT012v1"];
+        };
+        FaceConfigWT012v1: {
+            /**
+             * Format: uuid
+             * @description config id
+             * @example 9a3f6075-f175-41cd-a804-934201ec969c
+             */
+            id?: string;
+            /**
+             * @description component
+             * @example some domain
+             */
+            component?: string;
+            /** @description name */
+            name?: string;
+            /** @description description */
+            description?: string;
+            /**
+             * Format: date-time
+             * @description created at
+             * @example 2023-09-13T09:32:08
+             */
+            createdAt?: string;
+            /**
+             * Format: uuid
+             * @description createdByUserId
+             */
+            createdByUserId?: string;
+            /**
+             * Format: uuid
+             * @description an id of twin, for which current config is pointed. It can bu useful when we want to display widget witch some head twin data on current twin page.
+             */
+            pointedTwinId?: string;
+            /** @description widget key */
+            key?: string;
+            /** @description widget label, empty falls back to FE default "Worklog" */
+            label?: string;
+            /**
+             * Format: uuid
+             * @description configured worklog search id; worklog entries are fetched via /private/worklog/search/{searchId}/v1 with params = worklogSearchParams
+             */
+            worklogSearchId?: string;
+            /** @description worklog search named params values — the ready-to-re-send worklog search context: the FE passes this map as params without changes; the pointed twin restriction is already applied here by the backend */
+            worklogSearchParams?: {
+                [key: string]: string;
+            };
+            /**
+             * Format: uuid
+             * @description configured user search id feeding the "log time for another user" input (the input is shown only when the pointed twin's actions contain WORKLOG_ADD_ALIEN); options are fetched via /private/user/search/{searchId}/v1 with params = alienUserSearchParams
+             */
+            alienUserSearchId?: string;
+            /** @description user search named params values — the ready-to-re-send context of the "log time for another user" options search: the FE passes this map as params without changes */
+            alienUserSearchParams?: {
+                [key: string]: string;
+            };
+            /** @description styles, converted to css classes */
+            styleClasses?: string[];
+        };
+        FaceConfigWT011ColumnV1: {
             /**
              * Format: uuid
              * @description id
@@ -32347,19 +32953,14 @@ export interface components {
             /** @description styles, converted to css classes */
             styleClasses?: string[];
             /** @description column sections, sorted by order */
-            sections?: components["schemas"]["FaceWT011SectionV1"][];
+            sections?: components["schemas"]["FaceConfigWT011SectionV1"][];
             /**
              * Format: uuid
-             * @description parent face config id (mapped only in MANAGED face mode)
+             * @description parent face config id
              */
             faceWT011Id?: string;
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id, selecting this column among siblings (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
         };
-        FaceWT011FieldV1: {
+        FaceConfigWT011FieldV1: {
             /**
              * Format: uuid
              * @description id
@@ -32370,6 +32971,8 @@ export interface components {
              * @description twin class field id; the field descriptor (including editability) ships in relatedObjects
              */
             twinClassFieldId?: string;
+            /** @description how the field's value is rendered inside the widget; the vocabulary is client-defined, interpreted per field type; null = the default rendering for the field type */
+            displayMode?: string;
             /** @description label override; falls back to the twin class field's own label */
             label?: string;
             /**
@@ -32386,16 +32989,11 @@ export interface components {
             styleClasses?: string[];
             /**
              * Format: uuid
-             * @description parent row id (mapped only in MANAGED face mode)
+             * @description parent row id
              */
             faceWT011RowId?: string;
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id, selecting this field among siblings (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
         };
-        FaceWT011RowV1: {
+        FaceConfigWT011RowV1: {
             /**
              * Format: uuid
              * @description id
@@ -32411,19 +33009,14 @@ export interface components {
             /** @description styles, converted to css classes */
             styleClasses?: string[];
             /** @description row fields, sorted by order */
-            fields?: components["schemas"]["FaceWT011FieldV1"][];
+            fields?: components["schemas"]["FaceConfigWT011FieldV1"][];
             /**
              * Format: uuid
-             * @description parent section id (mapped only in MANAGED face mode)
+             * @description parent section id
              */
             faceWT011SectionId?: string;
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id, selecting this row among siblings (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
         };
-        FaceWT011SectionV1: {
+        FaceConfigWT011SectionV1: {
             /**
              * Format: uuid
              * @description id
@@ -32439,19 +33032,14 @@ export interface components {
             /** @description styles, converted to css classes */
             styleClasses?: string[];
             /** @description section rows, sorted by order */
-            rows?: components["schemas"]["FaceWT011RowV1"][];
+            rows?: components["schemas"]["FaceConfigWT011RowV1"][];
             /**
              * Format: uuid
-             * @description parent column id (mapped only in MANAGED face mode)
+             * @description parent column id
              */
             faceWT011ColumnId?: string;
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id, selecting this section among siblings (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
         };
-        FaceWT011ViewRsV1: {
+        FaceConfigWT011ViewRsV1: {
             /**
              * Format: int32
              * @description request processing status (see ErrorCode enum)
@@ -32471,9 +33059,9 @@ export interface components {
             /** @description results - related objects, if lazeRelation is false */
             relatedObjects?: components["schemas"]["RelatedObjectsV1"];
             /** @description result - widget details */
-            widget?: components["schemas"]["FaceWT011v1"];
+            widget?: components["schemas"]["FaceConfigWT011v1"];
         };
-        FaceWT011v1: {
+        FaceConfigWT011v1: {
             /**
              * Format: uuid
              * @description config id
@@ -32505,16 +33093,6 @@ export interface components {
              * @description an id of twin, for which current config is pointed. It can bu useful when we want to display widget witch some head twin data on current twin page.
              */
             pointedTwinId?: string;
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id, selecting this config among face variants (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
-            /**
-             * Format: uuid
-             * @description target twin pointer id (mapped only in MANAGED face mode)
-             */
-            targetTwinPointerId?: string;
             /** @description widget key */
             key?: string;
             /** @description form title */
@@ -32526,9 +33104,9 @@ export interface components {
             /** @description styles, converted to css classes */
             styleClasses?: string[];
             /** @description form columns, sorted by order */
-            columns?: components["schemas"]["FaceWT011ColumnV1"][];
+            columns?: components["schemas"]["FaceConfigWT011ColumnV1"][];
         };
-        FaceWT010ViewRsV1: {
+        FaceConfigWT010ViewRsV1: {
             /**
              * Format: int32
              * @description request processing status (see ErrorCode enum)
@@ -32548,9 +33126,9 @@ export interface components {
             /** @description results - related objects, if lazeRelation is false */
             relatedObjects?: components["schemas"]["RelatedObjectsV1"];
             /** @description results - widget details */
-            widget?: components["schemas"]["FaceWT010v1"];
+            widget?: components["schemas"]["FaceConfigWT010v1"];
         };
-        FaceWT010v1: {
+        FaceConfigWT010v1: {
             /**
              * Format: uuid
              * @description config id
@@ -32582,16 +33160,6 @@ export interface components {
              * @description an id of twin, for which current config is pointed. It can bu useful when we want to display widget witch some head twin data on current twin page.
              */
             pointedTwinId?: string;
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id, selecting this config among face variants (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
-            /**
-             * Format: uuid
-             * @description target twin pointer id (mapped only in MANAGED face mode)
-             */
-            targetTwinPointerId?: string;
             /**
              * Format: uuid
              * @description twin class search id
@@ -32607,19 +33175,22 @@ export interface components {
             saveChangesLabel?: string;
             /** @description label */
             label?: string;
-            /** @description icon url */
+            /**
+             * @deprecated
+             * @description icon url. Deprecated: use iconResourceId with the iconResource related object
+             */
             iconUrl?: string;
             /**
              * Format: uuid
-             * @description icon resource id (mapped only in MANAGED face mode)
+             * @description icon resource id
              */
             iconResourceId?: string;
         };
         /** @description WT009 action dto */
-        FaceWT009ActionV1: {
+        FaceConfigWT009ActionV1: {
             /**
              * Format: uuid
-             * @description id (mapped only in MANAGED face mode)
+             * @description id
              */
             id?: string;
             /** Format: uuid */
@@ -32628,7 +33199,7 @@ export interface components {
             actionId?: "CREATE" | "EDIT" | "DELETE" | "MOVE" | "COMMENT" | "WATCH" | "WORKLOG_ADD" | "WORKLOG_ADD_ALIEN" | "ATTACHMENT_ADD" | "HISTORY_VIEW";
             label?: string;
         };
-        FaceWT009ViewRsV1: {
+        FaceConfigWT009ViewRsV1: {
             /**
              * Format: int32
              * @description request processing status (see ErrorCode enum)
@@ -32648,9 +33219,9 @@ export interface components {
             /** @description results - related objects, if lazeRelation is false */
             relatedObjects?: components["schemas"]["RelatedObjectsV1"];
             /** @description results - widget details */
-            widget?: components["schemas"]["FaceWT009v1"];
+            widget?: components["schemas"]["FaceConfigWT009v1"];
         };
-        FaceWT009v1: {
+        FaceConfigWT009v1: {
             /**
              * Format: uuid
              * @description config id
@@ -32682,20 +33253,10 @@ export interface components {
              * @description an id of twin, for which current config is pointed. It can bu useful when we want to display widget witch some head twin data on current twin page.
              */
             pointedTwinId?: string;
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id, selecting this config among face variants (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
-            /**
-             * Format: uuid
-             * @description target twin pointer id (mapped only in MANAGED face mode)
-             */
-            targetTwinPointerId?: string;
             /** @description twin action */
-            actions?: components["schemas"]["FaceWT009ActionV1"][];
+            actions?: components["schemas"]["FaceConfigWT009ActionV1"][];
         };
-        FaceWT008ViewRsV1: {
+        FaceConfigWT008ViewRsV1: {
             /**
              * Format: int32
              * @description request processing status (see ErrorCode enum)
@@ -32715,9 +33276,9 @@ export interface components {
             /** @description results - related objects, if lazeRelation is false */
             relatedObjects?: components["schemas"]["RelatedObjectsV1"];
             /** @description result - widget details */
-            widget?: components["schemas"]["FaceWT008v1"];
+            widget?: components["schemas"]["FaceConfigWT008v1"];
         };
-        FaceWT008v1: {
+        FaceConfigWT008v1: {
             /**
              * Format: uuid
              * @description config id
@@ -32749,29 +33310,23 @@ export interface components {
              * @description an id of twin, for which current config is pointed. It can bu useful when we want to display widget witch some head twin data on current twin page.
              */
             pointedTwinId?: string;
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id, selecting this config among face variants (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
-            /**
-             * Format: uuid
-             * @description target twin pointer id (mapped only in MANAGED face mode)
-             */
-            targetTwinPointerId?: string;
             /** @description widget key */
             key?: string;
             /** @description widget label, empty falls back to FE default "Comments" */
             label?: string;
             /**
              * Format: uuid
-             * @description configured comment search id; comments are fetched via /private/comment/search/{searchId}/v1 with narrow.twinIdList = [pointedTwinId]
+             * @description configured comment search id; comments are fetched via /private/comment/search/{searchId}/v1 with params = twinCommentSearchParams
              */
             twinCommentSearchId?: string;
+            /** @description comment search named params values — the ready-to-re-send comment search context: the FE passes this map as params without changes; the pointed twin restriction is already applied here by the backend */
+            twinCommentSearchParams?: {
+                [key: string]: string;
+            };
             /** @description styles, converted to css classes */
             styleClasses?: string[];
         };
-        FaceWT007ButtonV1: {
+        FaceConfigWT007ButtonV1: {
             /**
              * Format: uuid
              * @description id
@@ -32789,29 +33344,27 @@ export interface components {
              * @description order
              */
             order?: number;
-            /** @description Icon url. Might be relative */
-            icon?: string;
             /** @description styles, converted to css classes */
             styleClasses?: string[];
             /** @description is showing needed when button inactive */
             showWhenInactive?: boolean;
             /**
              * Format: uuid
-             * @description parent widget config id (mapped only in MANAGED face mode)
+             * @description parent widget config id
              */
             faceWT007Id?: string;
             /**
-             * Format: uuid
-             * @description twin pointer validator rule id (mapped only in MANAGED face mode)
+             * @deprecated
+             * @description icon url. Deprecated: use iconResourceId with the iconResource related object
              */
-            twinPointerValidatorRuleId?: string;
+            icon?: string;
             /**
              * Format: uuid
-             * @description icon resource id (mapped only in MANAGED face mode)
+             * @description icon resource id
              */
             iconResourceId?: string;
         };
-        FaceWT007ViewRsV1: {
+        FaceConfigWT007ViewRsV1: {
             /**
              * Format: int32
              * @description request processing status (see ErrorCode enum)
@@ -32831,9 +33384,9 @@ export interface components {
             /** @description results - related objects, if lazeRelation is false */
             relatedObjects?: components["schemas"]["RelatedObjectsV1"];
             /** @description results - widget details */
-            widget?: components["schemas"]["FaceWT007v1"];
+            widget?: components["schemas"]["FaceConfigWT007v1"];
         };
-        FaceWT007v1: {
+        FaceConfigWT007v1: {
             /**
              * Format: uuid
              * @description config id
@@ -32865,16 +33418,6 @@ export interface components {
              * @description an id of twin, for which current config is pointed. It can bu useful when we want to display widget witch some head twin data on current twin page.
              */
             pointedTwinId?: string;
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id, selecting this config among face variants (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
-            /**
-             * Format: uuid
-             * @description target twin pointer id (mapped only in MANAGED face mode)
-             */
-            targetTwinPointerId?: string;
             /** @description twins of given twin class id */
             glue?: boolean;
             /** @description twins of given twin class id */
@@ -32887,10 +33430,10 @@ export interface components {
             /** @description styles, converted to css classes */
             styleClasses?: string[];
             /** @description show given columns from table and filter */
-            buttons?: components["schemas"]["FaceWT007ButtonV1"][];
+            buttons?: components["schemas"]["FaceConfigWT007ButtonV1"][];
         };
         /** @description WT006 field config */
-        FaceWT006FieldV1: {
+        FaceConfigWT006FieldV1: {
             /** @description uniq key */
             key?: string;
             /** @description some label for field */
@@ -32908,7 +33451,7 @@ export interface components {
              */
             order?: number;
         };
-        FaceWT006ViewRsV2: {
+        FaceConfigWT006ViewRsV2: {
             /**
              * Format: int32
              * @description request processing status (see ErrorCode enum)
@@ -32928,10 +33471,10 @@ export interface components {
             /** @description results - related objects, if lazeRelation is false */
             relatedObjects?: components["schemas"]["RelatedObjectsV1"];
             /** @description results - widget details */
-            widget?: components["schemas"]["FaceWT006v2"];
+            widget?: components["schemas"]["FaceConfigWT006v2"];
         };
         /** @description Twin single field view/edit widget */
-        FaceWT006v2: {
+        FaceConfigWT006v2: {
             /**
              * Format: uuid
              * @description config id
@@ -32963,38 +33506,23 @@ export interface components {
              * @description an id of twin, for which current config is pointed. It can bu useful when we want to display widget witch some head twin data on current twin page.
              */
             pointedTwinId?: string;
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id, selecting this config among face variants (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
-            /**
-             * Format: uuid
-             * @description target twin pointer id (mapped only in MANAGED face mode)
-             */
-            targetTwinPointerId?: string;
             /** @description widget label */
             label?: string;
             /** @description style classes */
             styleClasses?: string;
             /** @description twin fields */
-            fields?: components["schemas"]["FaceWT006FieldV1"][];
+            fields?: components["schemas"]["FaceConfigWT006FieldV1"][];
             /**
              * Format: uuid
-             * @description twin class field search id, selecting the widget field set (mapped only in MANAGED face mode)
+             * @description twin class field search id, selecting the widget field set
              */
             twinClassFieldSearchId?: string;
-            /**
-             * Format: int32
-             * @description featurer id of the editable-field filter (mapped only in MANAGED face mode)
-             */
-            fieldFilterFeaturerId?: number;
-            /** @description featurer params of the editable-field filter (mapped only in MANAGED face mode) */
-            fieldFilterParams?: {
+            /** @description twin class field search named params values — the ready-to-re-send field search context: the FE passes this map as params without changes; the pointed twin and its class are already applied here by the backend */
+            twinClassFieldSearchParams?: {
                 [key: string]: string;
             };
         };
-        FaceWT006ViewRsV1: {
+        FaceConfigWT006ViewRsV1: {
             /**
              * Format: int32
              * @description request processing status (see ErrorCode enum)
@@ -33014,10 +33542,10 @@ export interface components {
             /** @description results - related objects, if lazeRelation is false */
             relatedObjects?: components["schemas"]["RelatedObjectsV1"];
             /** @description results - widget details */
-            widget?: components["schemas"]["FaceWT006v1"];
+            widget?: components["schemas"]["FaceConfigWT006v1"];
         };
         /** @description Twin single field view/edit widget */
-        FaceWT006v1: {
+        FaceConfigWT006v1: {
             /**
              * Format: uuid
              * @description config id
@@ -33049,16 +33577,6 @@ export interface components {
              * @description an id of twin, for which current config is pointed. It can bu useful when we want to display widget witch some head twin data on current twin page.
              */
             pointedTwinId?: string;
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id, selecting this config among face variants (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
-            /**
-             * Format: uuid
-             * @description target twin pointer id (mapped only in MANAGED face mode)
-             */
-            targetTwinPointerId?: string;
             /** @description uniq key */
             key?: string;
             /** @description some label for widget */
@@ -33071,7 +33589,7 @@ export interface components {
             /** @description is editable */
             editable?: boolean;
         };
-        FaceWT005AccordionItemV1: {
+        FaceConfigWT005AccordionItemV1: {
             /**
              * Format: uuid
              * @description item id
@@ -33084,11 +33602,11 @@ export interface components {
             label?: string;
             /**
              * Format: uuid
-             * @description parent widget config id (mapped only in MANAGED face mode)
+             * @description parent widget config id
              */
             faceWT005Id?: string;
         };
-        FaceWT005ViewRsV1: {
+        FaceConfigWT005ViewRsV1: {
             /**
              * Format: int32
              * @description request processing status (see ErrorCode enum)
@@ -33108,10 +33626,10 @@ export interface components {
             /** @description results - related objects, if lazeRelation is false */
             relatedObjects?: components["schemas"]["RelatedObjectsV1"];
             /** @description results - widget details */
-            widget?: components["schemas"]["FaceWT005v1"];
+            widget?: components["schemas"]["FaceConfigWT005v1"];
         };
         /** @description Twin i18n field accordion widget */
-        FaceWT005v1: {
+        FaceConfigWT005v1: {
             /**
              * Format: uuid
              * @description config id
@@ -33143,16 +33661,6 @@ export interface components {
              * @description an id of twin, for which current config is pointed. It can bu useful when we want to display widget witch some head twin data on current twin page.
              */
             pointedTwinId?: string;
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id, selecting this config among face variants (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
-            /**
-             * Format: uuid
-             * @description target twin pointer id (mapped only in MANAGED face mode)
-             */
-            targetTwinPointerId?: string;
             /** @description uniq key */
             key?: string;
             /** @description label for widget */
@@ -33162,9 +33670,9 @@ export interface components {
              * @description widget should display an accordion with translations for given field [by id]
              */
             i18nTwinClassFieldId?: string;
-            accordionItems?: components["schemas"]["FaceWT005AccordionItemV1"][];
+            accordionItems?: components["schemas"]["FaceConfigWT005AccordionItemV1"][];
         };
-        FaceWT004ViewRsV1: {
+        FaceConfigWT004ViewRsV1: {
             /**
              * Format: int32
              * @description request processing status (see ErrorCode enum)
@@ -33184,10 +33692,10 @@ export interface components {
             /** @description results - related objects, if lazeRelation is false */
             relatedObjects?: components["schemas"]["RelatedObjectsV1"];
             /** @description results - widget details */
-            widget?: components["schemas"]["FaceWT004v1"];
+            widget?: components["schemas"]["FaceConfigWT004v1"];
         };
         /** @description Twin images simple gallery widget */
-        FaceWT004v1: {
+        FaceConfigWT004v1: {
             /**
              * Format: uuid
              * @description config id
@@ -33219,16 +33727,6 @@ export interface components {
              * @description an id of twin, for which current config is pointed. It can bu useful when we want to display widget witch some head twin data on current twin page.
              */
             pointedTwinId?: string;
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id, selecting this config among face variants (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
-            /**
-             * Format: uuid
-             * @description target twin pointer id (mapped only in MANAGED face mode)
-             */
-            targetTwinPointerId?: string;
             /** @description uniq key */
             key?: string;
             /** @description some label for widget */
@@ -33246,7 +33744,7 @@ export interface components {
              */
             restrictionId?: string;
         };
-        FaceWT003DTOv1: {
+        FaceConfigWT003DTOv1: {
             /**
              * Format: uuid
              * @description config id
@@ -33278,16 +33776,6 @@ export interface components {
              * @description an id of twin, for which current config is pointed. It can bu useful when we want to display widget witch some head twin data on current twin page.
              */
             pointedTwinId?: string;
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id, selecting this config among face variants (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
-            /**
-             * Format: uuid
-             * @description target twin pointer id (mapped only in MANAGED face mode)
-             */
-            targetTwinPointerId?: string;
             /**
              * @description level (info, warn, etc.)
              * @enum {string}
@@ -33297,32 +33785,30 @@ export interface components {
             title?: string;
             /** @description message */
             message?: string;
-            /** @description icon */
-            icon?: string;
             /** @description styles, converted to css classes */
             styleClasses?: string[];
             /**
+             * @deprecated
+             * @description icon url. Deprecated: use iconResourceId with the iconResource related object
+             */
+            icon?: string;
+            /**
              * Format: uuid
-             * @description icon resource id (mapped only in MANAGED face mode)
+             * @description icon resource id
              */
             iconResourceId?: string;
             /**
              * Format: uuid
-             * @description twin pointer id, resolving the twin for field.value substitutions (mapped only in MANAGED face mode)
-             */
-            substitutionFromTwinPointerId?: string;
-            /**
-             * Format: uuid
-             * @description twin class field id, used for title substitutions (mapped only in MANAGED face mode)
+             * @description twin class field id, used for title substitutions
              */
             titleSubstitutionTwinClassFieldId?: string;
             /**
              * Format: uuid
-             * @description twin class field id, used for message substitutions (mapped only in MANAGED face mode)
+             * @description twin class field id, used for message substitutions
              */
             messageSubstitutionTwinClassFieldId?: string;
         };
-        FaceWT003ViewRsV1: {
+        FaceConfigWT003ViewRsV1: {
             /**
              * Format: int32
              * @description request processing status (see ErrorCode enum)
@@ -33342,9 +33828,9 @@ export interface components {
             /** @description results - related objects, if lazeRelation is false */
             relatedObjects?: components["schemas"]["RelatedObjectsV1"];
             /** @description result - widget details */
-            widget?: components["schemas"]["FaceWT003DTOv1"];
+            widget?: components["schemas"]["FaceConfigWT003DTOv1"];
         };
-        FaceWT002ButtonV1: {
+        FaceConfigWT002ButtonV1: {
             /**
              * Format: uuid
              * @description id
@@ -33354,8 +33840,6 @@ export interface components {
             key?: string;
             /** @description label */
             label?: string;
-            /** @description Icon url. Might be relative */
-            icon?: string;
             /** @description widget layout */
             styleClasses?: string[];
             /**
@@ -33365,21 +33849,21 @@ export interface components {
             modalFaceId?: string;
             /**
              * Format: uuid
-             * @description parent widget config id (mapped only in MANAGED face mode)
+             * @description parent widget config id
              */
             faceWT002Id?: string;
             /**
-             * Format: uuid
-             * @description twin pointer validator rule id, selecting this button among variants (mapped only in MANAGED face mode)
+             * @deprecated
+             * @description icon url. Deprecated: use iconResourceId with the iconResource related object
              */
-            twinPointerValidatorRuleId?: string;
+            icon?: string;
             /**
              * Format: uuid
-             * @description icon resource id (mapped only in MANAGED face mode)
+             * @description icon resource id
              */
             iconResourceId?: string;
         };
-        FaceWT002ViewRsV1: {
+        FaceConfigWT002ViewRsV1: {
             /**
              * Format: int32
              * @description request processing status (see ErrorCode enum)
@@ -33399,9 +33883,9 @@ export interface components {
             /** @description results - related objects, if lazeRelation is false */
             relatedObjects?: components["schemas"]["RelatedObjectsV1"];
             /** @description result - widget details */
-            widget?: components["schemas"]["FaceWT002v1"];
+            widget?: components["schemas"]["FaceConfigWT002v1"];
         };
-        FaceWT002v1: {
+        FaceConfigWT002v1: {
             /**
              * Format: uuid
              * @description config id
@@ -33433,24 +33917,14 @@ export interface components {
              * @description an id of twin, for which current config is pointed. It can bu useful when we want to display widget witch some head twin data on current twin page.
              */
             pointedTwinId?: string;
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id, selecting this config among face variants (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
-            /**
-             * Format: uuid
-             * @description target twin pointer id (mapped only in MANAGED face mode)
-             */
-            targetTwinPointerId?: string;
             /** @description uniq key */
             key?: string;
             /** @description widget layout */
             styleClasses?: string[];
             /** @description creat twin buttons array */
-            buttons?: components["schemas"]["FaceWT002ButtonV1"][];
+            buttons?: components["schemas"]["FaceConfigWT002ButtonV1"][];
         };
-        FaceWT001ColumnV1: {
+        FaceConfigWT001ColumnV1: {
             /**
              * Format: uuid
              * @description id
@@ -33463,25 +33937,30 @@ export interface components {
              * @description twin class field id
              */
             twinClassFieldId?: string;
+            /** @description how the field's value is rendered inside the widget; the vocabulary is client-defined, interpreted per field type; null = the default rendering for the field type */
+            displayMode?: string;
             /**
              * Format: int32
              * @description order
              */
             order?: number;
-            /** @description show by default */
+            /**
+             * @description column visibility: SHOW — visible by default, HIDE — hidden until the user turns it on, PIN — visible and stays in place during horizontal scrolling
+             * @enum {string}
+             */
+            visibility?: "SHOW" | "HIDE" | "PIN";
+            /**
+             * @deprecated
+             * @description deprecated: replaced by visibility — true when SHOW or PIN, false when HIDE
+             */
             showByDefault?: boolean;
             /**
              * Format: uuid
-             * @description parent widget config id (mapped only in MANAGED face mode)
+             * @description parent widget config id
              */
             faceWT001Id?: string;
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id, selecting this column among variants (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
         };
-        FaceWT001CreateFormFieldV1: {
+        FaceConfigWT001CreateFormFieldV1: {
             /**
              * Format: uuid
              * @description id
@@ -33513,46 +33992,21 @@ export interface components {
              * @description pre-configured search id, narrowing the dropdown options of the field (abstract reference: twin_search / user_search / data_list_option_search - resolved by the field type; null for scalar fields and for fields the user fills freely). No server-side integrity check is possible: if the referenced search was deleted or its type does not match the field, the client MUST degrade gracefully (fall back to an unrestricted search), not fail
              */
             searchId?: string;
-            /** @description chain create form bound to this field (the "+ create" affordance on the field): the twin created through the chain form is sent as the value of exactly this field, so no client-side matching of a form to a field is needed (e.g. creating a task, the needed project is missing - create the project through the chain form, then create the task). A full form config (fields with presets and effective modes); a chain, not a tree: a field of the chain form can carry a chainCreateForm of its own. A chain form whose variant rule is not valid for the twin is not sent. The binding is only correct when the twin class field points to a twin (works by a link) of the chain form's twin class. Null when the field has no chain form bound or the bound form's variant rule is not valid for the twin. A binding to the base_head field row creates the head itself ("+ create" for the head) - the created twin is then sent as headTwinId of the create call */
-            chainCreateForm?: components["schemas"]["FaceWT001CreateFormV1"];
-            /** @description chain filter form bound to this field (the filter panel narrowing the dropdown options of the field - a field the user picks a twin for, e.g. choosing the project in a create task form, the panel offers the project class fields to filter the options by). A full filter form config (fields of the linked twin class, each with its own chainFilterForm). The same filter form can narrow several fields and be a top-level filterForms panel of the widget at the same time. Null when the field has no filter form bound or the bound form's variant rule is not valid for the twin */
-            chainFilterForm?: components["schemas"]["FaceWT001FilterFormV1"];
-            /**
-             * Format: uuid
-             * @description parent create form config id (mapped only in MANAGED face mode)
-             */
-            faceWT001CreateFormId?: string;
-            /**
-             * Format: uuid
-             * @description the create form this field opens (the "+ create" affordance; the binding is stored on the field). Null => the field opens no form (raw config for the admin area, mapped only in MANAGED face mode)
-             */
-            chainFaceWT001CreateFormId?: string;
-            /**
-             * Format: uuid
-             * @description the filter form this field is bound to (the filter panel narrowing the dropdown options of the field; the binding is stored on the field). Null => no filter form bound (raw config for the admin area, mapped only in MANAGED face mode)
-             */
-            chainFaceWT001FilterFormId?: string;
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id, selecting this field among variants (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
-            /**
-             * Format: int32
-             * @description field initializer featurer id defining the preset (raw config for the admin area, mapped only in MANAGED face mode)
-             */
-            fieldInitializerFeaturerId?: number;
-            /** @description field initializer params defining the preset (raw config for the admin area, mapped only in MANAGED face mode) */
-            fieldInitializerParams?: {
+            /** @description the params of the field's dropdown search: the values collected from the field's configured search context for the current request twin - re-send as the params of the search call as is; empty when the field configures no search context */
+            searchParams?: {
                 [key: string]: string;
             };
+            /** @description chain create form bound to this field (the "+ create" affordance on the field): the twin created through the chain form is sent as the value of exactly this field, so no client-side matching of a form to a field is needed (e.g. creating a task, the needed project is missing - create the project through the chain form, then create the task). A full form config (fields with presets and effective modes); a chain, not a tree: a field of the chain form can carry a chainCreateForm of its own. A chain form whose variant rule is not valid for the twin is not sent. The binding is only correct when the twin class field points to a twin (works by a link) of the chain form's twin class. Null when the field has no chain form bound or the bound form's variant rule is not valid for the twin. A binding to the base_head field row creates the head itself ("+ create" for the head) - the created twin is then sent as headTwinId of the create call */
+            chainCreateForm?: components["schemas"]["FaceConfigWT001CreateFormV1"];
+            /** @description chain filter form bound to this field (the filter panel narrowing the dropdown options of the field - a field the user picks a twin for, e.g. choosing the project in a create task form, the panel offers the project class fields to filter the options by). A full filter form config (fields of the linked twin class, each with its own chainFilterForm). The same filter form can narrow several fields and be a top-level filterForms panel of the widget at the same time. Null when the field has no filter form bound or the bound form's variant rule is not valid for the twin */
+            chainFilterForm?: components["schemas"]["FaceConfigWT001FilterFormV1"];
             /**
              * Format: uuid
-             * @description twin pointer the field initializer's root twin is resolved from (against the twin of the request): the RootTwin initializer returns it as the preset value. The base_head field row of a create form is built this way - the resolved twin is the head of the created twin. Null when the initializer needs no root twin (raw config for the admin area, mapped only in MANAGED face mode)
+             * @description parent create form config id
              */
-            fieldInitializerRootTwinPointerId?: string;
+            faceWT001CreateFormId?: string;
         };
-        FaceWT001CreateFormV1: {
+        FaceConfigWT001CreateFormV1: {
             /**
              * Format: uuid
              * @description id
@@ -33571,21 +34025,14 @@ export interface components {
              */
             twinClassId?: string;
             /** @description fields of the create form: the variants valid for the twin, sorted by order. Sent regardless of the rights of the current user on the fields — see mode of a field. The head of the created twin travels as the field row on the system field base_head (twinClassFieldId = 00000000-0000-0000-0011-000000000009) — a configured row with the RootTwin initializer and the row's root twin pointer: its presetValue is the head twin to send as headTwinId on create (in grouped mode the client sends the group twin instead); the row's mode / searchId / chainCreateForm are the regular field row config. A field bound to a chain create form carries it as its chainCreateForm, except when the bound form's variant rule is not valid for the twin (then chainCreateForm is null) */
-            fields?: components["schemas"]["FaceWT001CreateFormFieldV1"][];
+            fields?: components["schemas"]["FaceConfigWT001CreateFormFieldV1"][];
             /**
              * Format: uuid
-             * @description parent widget config id (mapped only in MANAGED face mode)
+             * @description parent widget config id
              */
             faceWT001Id?: string;
-            /** @description true => the form is listed among the top-level createForms of the widget (a root); false => the form is reached only as the chainCreateForm of a field. Independent of the chain bindings: a root can be the chain form of several fields at the same time (raw config for the admin area, mapped only in MANAGED face mode) */
-            root?: boolean;
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id, selecting this form among variants (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
         };
-        FaceWT001FilterFormFieldV1: {
+        FaceConfigWT001FilterFormFieldV1: {
             /**
              * Format: uuid
              * @description id
@@ -33608,25 +34055,19 @@ export interface components {
              * @description pre-configured search id, narrowing the filter dropdown options (abstract reference: twin_search / user_search / data_list_option_search — resolved by the field type; null for scalar fields). No server-side integrity check is possible: if the referenced search was deleted or its type does not match the field, the client MUST degrade gracefully (fall back to an unrestricted search), not fail
              */
             searchId?: string;
+            /** @description the params of the field's dropdown search: the values collected from the field's configured search context for the current request twin — re-send as the params of the search call as is; empty when the field configures no search context */
+            searchParams?: {
+                [key: string]: string;
+            };
             /** @description chain filter form bound to this field: the panel that narrows the dropdown of a link field. A full form config (fields of the linked twin class). A chain, not a tree: a field of the chain form can carry a chainFilterForm of its own. A chain form whose variant rule is not valid for the twin is not sent. Null when the field has no chain form bound */
-            chainFilterForm?: components["schemas"]["FaceWT001FilterFormV1"];
+            chainFilterForm?: components["schemas"]["FaceConfigWT001FilterFormV1"];
             /**
              * Format: uuid
-             * @description parent filter form config id (mapped only in MANAGED face mode)
+             * @description parent filter form config id
              */
             faceWT001FilterFormId?: string;
-            /**
-             * Format: uuid
-             * @description the filter form this field is bound to (the panel narrowing the dropdown of the field; the binding is stored on the field). Null => no chain form bound (raw config for the admin area, mapped only in MANAGED face mode)
-             */
-            chainFaceWT001FilterFormId?: string;
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id, selecting this filter among variants (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
         };
-        FaceWT001FilterFormV1: {
+        FaceConfigWT001FilterFormV1: {
             /**
              * Format: uuid
              * @description id
@@ -33640,21 +34081,14 @@ export interface components {
              */
             order?: number;
             /** @description fields of the filter form: the variants valid for the twin, sorted by order. A field bound to a chain filter form carries it as its chainFilterForm, except when the bound form's variant rule is not valid for the twin */
-            fields?: components["schemas"]["FaceWT001FilterFormFieldV1"][];
+            fields?: components["schemas"]["FaceConfigWT001FilterFormFieldV1"][];
             /**
              * Format: uuid
-             * @description parent widget config id (mapped only in MANAGED face mode)
+             * @description parent widget config id
              */
             faceWT001Id?: string;
-            /** @description true => the form is listed among the top-level filterForms of the widget (a root); false => the form is reached only as the chainFilterForm of a field. Independent of the chain binding: a root can be the chain form of several fields at the same time (raw config for the admin area, mapped only in MANAGED face mode) */
-            root?: boolean;
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id, selecting this form among variants (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
         };
-        FaceWT001GroupingV1: {
+        FaceConfigWT001GroupingV1: {
             /**
              * Format: uuid
              * @description id
@@ -33667,6 +34101,8 @@ export interface components {
              * @description twin class field id, available for row grouping
              */
             twinClassFieldId?: string;
+            /** @description how the group's caption — the grouped value — is rendered; the vocabulary is client-defined, interpreted per field type; null = the default rendering for the field type */
+            displayMode?: string;
             /**
              * Format: int32
              * @description order
@@ -33676,16 +34112,11 @@ export interface components {
             byDefault?: boolean;
             /**
              * Format: uuid
-             * @description parent widget config id (mapped only in MANAGED face mode)
+             * @description parent widget config id
              */
             faceWT001Id?: string;
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id, selecting this grouping among variants (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
         };
-        FaceWT001ViewRsV1: {
+        FaceConfigWT001ViewRsV1: {
             /**
              * Format: int32
              * @description request processing status (see ErrorCode enum)
@@ -33705,9 +34136,9 @@ export interface components {
             /** @description results - related objects, if lazeRelation is false */
             relatedObjects?: components["schemas"]["RelatedObjectsV1"];
             /** @description results - widget details */
-            widget?: components["schemas"]["FaceWT001v1"];
+            widget?: components["schemas"]["FaceConfigWT001v1"];
         };
-        FaceWT001v1: {
+        FaceConfigWT001v1: {
             /**
              * Format: uuid
              * @description config id
@@ -33739,16 +34170,6 @@ export interface components {
              * @description an id of twin, for which current config is pointed. It can bu useful when we want to display widget witch some head twin data on current twin page.
              */
             pointedTwinId?: string;
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id, selecting this config among face variants (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
-            /**
-             * Format: uuid
-             * @description target twin pointer id (mapped only in MANAGED face mode)
-             */
-            targetTwinPointerId?: string;
             /** @description uniq key */
             key?: string;
             /** @description UI label for item */
@@ -33773,25 +34194,20 @@ export interface components {
              */
             defaultViewMode?: "TABLE" | "CARD" | "PIE_CHART";
             /** @description show given columns from table and filter */
-            columns?: components["schemas"]["FaceWT001ColumnV1"][];
+            columns?: components["schemas"]["FaceConfigWT001ColumnV1"][];
             /** @description twin class fields, available for row grouping */
-            groupings?: components["schemas"]["FaceWT001GroupingV1"][];
+            groupings?: components["schemas"]["FaceConfigWT001GroupingV1"][];
             /** @description top-level filter forms of this table: the root forms (root = true) valid for the twin. A filter form that is no root is reached only as the chainFilterForm of the field it is bound to (a filter form field or a create form field); a root can be such a chain form at the same time and then arrives both ways */
-            filterForms?: components["schemas"]["FaceWT001FilterFormV1"][];
+            filterForms?: components["schemas"]["FaceConfigWT001FilterFormV1"][];
             /** @description top-level twin create forms of this table: the root forms (root = true) valid for the twin (one per creatable twin class), with fields with required / preset flags. A create form that is no root is reached only as the chainCreateForm of the field it is bound to; a root can be such a chain form at the same time and then arrives both ways */
-            createForms?: components["schemas"]["FaceWT001CreateFormV1"][];
+            createForms?: components["schemas"]["FaceConfigWT001CreateFormV1"][];
             /**
              * Format: uuid
              * @description face modal id
              */
             modalFaceId?: string;
-            /**
-             * Format: uuid
-             * @description context id, providing named search params values (mapped only in MANAGED face mode)
-             */
-            contextId?: string;
         };
-        FaceTC001OptionV1: {
+        FaceConfigTC001OptionV1: {
             /**
              * Format: uuid
              * @description id
@@ -33833,21 +34249,11 @@ export interface components {
             };
             /**
              * Format: uuid
-             * @description parent config id (mapped only in MANAGED face mode)
+             * @description parent config id
              */
             faceTC001Id?: string;
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
-            /**
-             * Format: uuid
-             * @description head twin pointer id (mapped only in MANAGED face mode)
-             */
-            headTwinPointerId?: string;
         };
-        FaceTC001ViewRsV1: {
+        FaceConfigTC001ViewRsV1: {
             /**
              * Format: int32
              * @description request processing status (see ErrorCode enum)
@@ -33867,9 +34273,9 @@ export interface components {
             /** @description results - related objects, if lazeRelation is false */
             relatedObjects?: components["schemas"]["RelatedObjectsV1"];
             /** @description result - face twin create */
-            faceTwinCreate?: components["schemas"]["FaceTC001v1"];
+            faceTwinCreate?: components["schemas"]["FaceConfigTC001v1"];
         };
-        FaceTC001v1: {
+        FaceConfigTC001v1: {
             /**
              * Format: uuid
              * @description config id
@@ -33904,8 +34310,6 @@ export interface components {
             headerLabel?: string;
             /** @description optionSelectLabel */
             optionSelectLabel?: string;
-            /** @description Header icon url. Might be relative */
-            icon?: string;
             /** @description Style classes */
             styleClasses?: string[];
             /** @description Sketch mode */
@@ -33913,19 +34317,19 @@ export interface components {
             /** @description Single option silent mode */
             singleOptionSilentMode?: boolean;
             /** @description options */
-            options?: components["schemas"]["FaceTC001OptionV1"][];
+            options?: components["schemas"]["FaceConfigTC001OptionV1"][];
             /**
-             * Format: uuid
-             * @description twin pointer validator rule id (mapped only in MANAGED face mode)
+             * @deprecated
+             * @description icon url. Deprecated: use iconResourceId with the iconResource related object
              */
-            twinPointerValidatorRuleId?: string;
+            icon?: string;
             /**
              * Format: uuid
-             * @description header icon resource id (mapped only in MANAGED face mode)
+             * @description header icon resource id
              */
             iconResourceId?: string;
         };
-        FacePG002TabV1: {
+        FaceConfigPG002TabV1: {
             /**
              * Format: uuid
              * @description id
@@ -33933,51 +34337,73 @@ export interface components {
             id?: string;
             /** @description page title */
             title?: string;
-            /** @description Icon url. Might be relative */
-            icon?: string;
             /** @description page layout */
             styleClasses?: string[];
             /** @description tab widgets list */
-            widgets?: components["schemas"]["FacePG002WidgetV1"][];
+            widgets?: components["schemas"]["FaceConfigPG002TabWidgetV1"][];
             /**
              * Format: uuid
              * @description parent face tab id - a tab can be nested in another tab
              */
             parentFaceTabId?: string;
             /** @description children */
-            children?: components["schemas"]["FacePG002TabV1"][];
+            children?: components["schemas"]["FaceConfigPG002TabV1"][];
             /**
              * Format: uuid
              * @description saved twin search id for the counter badge
              * @example 8c580967-c050-47cf-ac27-4096c6dda2d1
              */
             counterTwinSearchId?: string;
-            /** @description when true and no counterTwinSearchId is set, the counter badge is computed as the sum of direct children counters (no extra search execution) */
-            counterAggregate?: boolean;
+            /** @description the params of the counter badge search: the values collected from the tab's configured search context for the current request twin - the backend counts the badge with the same params; re-send the map as the params of the twin search call to recount a single badge; empty when the tab configures no search context */
+            counterTwinSearchParams?: {
+                [key: string]: string;
+            };
             /**
              * Format: int64
-             * @description twins count matching the saved search; filled only when counterTwinSearchId is set or counterAggregate is true
+             * @description twins count matching the saved search; null when the tab has no own search and no aggregate
              */
             counter?: number;
             /** Format: int32 */
             order?: number;
             /**
              * Format: uuid
-             * @description parent page config id (mapped only in MANAGED face mode)
+             * @description parent page config id
              */
             facePG002Id?: string;
             /**
-             * Format: uuid
-             * @description twin pointer validator rule id (mapped only in MANAGED face mode)
+             * @deprecated
+             * @description icon url. Deprecated: use iconResourceId with the iconResource related object; never filled today
              */
-            twinPointerValidatorRuleId?: string;
+            icon?: string;
             /**
              * Format: uuid
-             * @description icon resource id (mapped only in MANAGED face mode)
+             * @description icon resource id
              */
             iconResourceId?: string;
         };
-        FacePG002ViewRsV1: {
+        FaceConfigPG002TabWidgetV1: {
+            /**
+             * Format: uuid
+             * @description uniq id
+             * @example 9a3f6075-f175-41cd-a804-934201ec969c
+             */
+            id?: string;
+            /** @description page layout */
+            styleClasses?: string[];
+            /** @description is widget active */
+            active?: boolean;
+            /**
+             * Format: uuid
+             * @description widget face pointer
+             */
+            widgetFaceId?: string;
+            /**
+             * Format: uuid
+             * @description parent tab config id
+             */
+            facePG002TabId?: string;
+        };
+        FaceConfigPG002ViewRsV1: {
             /**
              * Format: int32
              * @description request processing status (see ErrorCode enum)
@@ -33997,9 +34423,9 @@ export interface components {
             /** @description results - related objects, if lazeRelation is false */
             relatedObjects?: components["schemas"]["RelatedObjectsV1"];
             /** @description results - page details */
-            page?: components["schemas"]["FacePG002v1"];
+            page?: components["schemas"]["FaceConfigPG002v1"];
         };
-        FacePG002WidgetV1: {
+        FaceConfigPG002WidgetV1: {
             /**
              * Format: uuid
              * @description uniq id
@@ -34017,16 +34443,11 @@ export interface components {
             widgetFaceId?: string;
             /**
              * Format: uuid
-             * @description parent tab config id (mapped only in MANAGED face mode)
+             * @description parent page config id
              */
-            facePG002TabId?: string;
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
+            facePG002Id?: string;
         };
-        FacePG002v1: {
+        FaceConfigPG002v1: {
             /**
              * Format: uuid
              * @description config id
@@ -34060,15 +34481,12 @@ export interface components {
              * @enum {string}
              */
             layout?: "TOP" | "BOTTOM" | "LEFT" | "RIGHT";
-            /** @description page widgets list */
-            tabs?: components["schemas"]["FacePG002TabV1"][];
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
+            /** @description page widgets list - rendered above the tabs */
+            widgets?: components["schemas"]["FaceConfigPG002WidgetV1"][];
+            /** @description page tabs list */
+            tabs?: components["schemas"]["FaceConfigPG002TabV1"][];
         };
-        FacePG001ViewRsV1: {
+        FaceConfigPG001ViewRsV1: {
             /**
              * Format: int32
              * @description request processing status (see ErrorCode enum)
@@ -34088,9 +34506,9 @@ export interface components {
             /** @description results - related objects, if lazeRelation is false */
             relatedObjects?: components["schemas"]["RelatedObjectsV1"];
             /** @description results - page details */
-            page?: components["schemas"]["FacePG001v1"];
+            page?: components["schemas"]["FaceConfigPG001v1"];
         };
-        FacePG001WidgetV1: {
+        FaceConfigPG001WidgetV1: {
             /**
              * Format: uuid
              * @description uniq id
@@ -34108,16 +34526,11 @@ export interface components {
             widgetFaceId?: string;
             /**
              * Format: uuid
-             * @description parent page config id (mapped only in MANAGED face mode)
+             * @description parent page config id
              */
             facePG001Id?: string;
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
         };
-        FacePG001v1: {
+        FaceConfigPG001v1: {
             /**
              * Format: uuid
              * @description config id
@@ -34149,15 +34562,10 @@ export interface components {
             /** @description page layout */
             styleClasses?: string[];
             /** @description page widgets list */
-            widgets?: components["schemas"]["FacePG001WidgetV1"][];
-            /**
-             * Format: uuid
-             * @description twin pointer validator rule id (mapped only in MANAGED face mode)
-             */
-            twinPointerValidatorRuleId?: string;
+            widgets?: components["schemas"]["FaceConfigPG001WidgetV1"][];
         };
         /** @description NB001 breadcrumbs item config */
-        FaceNB001BreadcrumbsItemV1: {
+        FaceConfigNB001BreadcrumbsItemV1: {
             /**
              * Format: uuid
              * @description id
@@ -34175,39 +34583,23 @@ export interface components {
             targetTwinId?: string;
             /** @description label */
             label?: string;
-            /** @description icon url */
-            iconUrl?: string;
             /**
              * Format: uuid
-             * @description parent config id (mapped only in MANAGED face mode)
+             * @description parent config id
              */
             faceNB001BreadcrumbsId?: string;
             /**
-             * Format: uuid
-             * @description target twin pointer id - the twin the user navigates to on click (mapped only in MANAGED face mode)
+             * @deprecated
+             * @description icon url. Deprecated: use iconResourceId with the iconResource related object
              */
-            targetTwinPointerId?: string;
+            iconUrl?: string;
             /**
              * Format: uuid
-             * @description icon resource id (mapped only in MANAGED face mode)
+             * @description icon resource id
              */
             iconResourceId?: string;
-            /**
-             * Format: uuid
-             * @description label i18n id - static label, used when no stringifier is set or it returns null (mapped only in MANAGED face mode)
-             */
-            labelI18nId?: string;
-            /**
-             * Format: int32
-             * @description stringifier featurer id - derives the label from the target twin (mapped only in MANAGED face mode)
-             */
-            stringifierFeaturerId?: number;
-            /** @description stringifier featurer params (mapped only in MANAGED face mode) */
-            stringifierParams?: {
-                [key: string]: string;
-            };
         };
-        FaceNB001MenuItemV1: {
+        FaceConfigNB001MenuItemV1: {
             /**
              * Format: uuid
              * @description item id
@@ -34220,8 +34612,6 @@ export interface components {
             description?: string;
             /** @description item is not selectable */
             disabled?: boolean;
-            /** @description Icon url. Might be relative */
-            icon?: string;
             /**
              * Format: uuid
              * @description permission id
@@ -34233,7 +34623,7 @@ export interface components {
              */
             parentFaceMenuItemId?: string;
             /** @description children */
-            children?: components["schemas"]["FaceNB001MenuItemV1"][];
+            children?: components["schemas"]["FaceConfigNB001MenuItemV1"][];
             /**
              * Format: uuid
              * @description target twin id - the twin DTO (with mainAlias, FE builds the navigation link from it) rides the related objects
@@ -34245,11 +34635,13 @@ export interface components {
              * @example 8c580967-c050-47cf-ac27-4096c6dda2d1
              */
             counterTwinSearchId?: string;
-            /** @description when true and no counterTwinSearchId is set, the counter badge is computed as the sum of direct children counters (no extra search execution) */
-            counterAggregate?: boolean;
+            /** @description the params of the counter badge search: the values collected from the item's configured search context for the current request twin - the backend counts the badge with the same params; re-send the map as the params of the twin search call to recount a single badge; empty when the item configures no search context */
+            counterTwinSearchParams?: {
+                [key: string]: string;
+            };
             /**
              * Format: int64
-             * @description twins count matching the saved search; filled only when counterTwinSearchId is set or counterAggregate is true
+             * @description twins count matching the saved search; null when the item has no own search and no aggregate
              */
             counter?: number;
             /**
@@ -34259,16 +34651,21 @@ export interface components {
             order?: number;
             /**
              * Format: uuid
-             * @description owning navbar config variant row id (mapped only in MANAGED face mode)
+             * @description owning navbar config variant row id
              */
             faceNB001Id?: string;
             /**
+             * @deprecated
+             * @description icon url. Deprecated: use iconResourceId with the iconResource related object
+             */
+            icon?: string;
+            /**
              * Format: uuid
-             * @description icon resource id (mapped only in MANAGED face mode)
+             * @description icon resource id
              */
             iconResourceId?: string;
         };
-        FaceNB001ViewRsV1: {
+        FaceConfigNB001ViewRsV1: {
             /**
              * Format: int32
              * @description request processing status (see ErrorCode enum)
@@ -34287,10 +34684,10 @@ export interface components {
             statusDetails?: string;
             /** @description results - related objects, if lazeRelation is false */
             relatedObjects?: components["schemas"]["RelatedObjectsV1"];
-            /** @description navbar config: menu items (showFaceNB001MenuItemCollectionMode), breadcrumbs for the current twin (showFaceNB001BreadcrumbsCollectionMode + twinId request param) */
-            navbar?: components["schemas"]["FaceNB001v1"];
+            /** @description navbar config: menu items, breadcrumbs for the current twin (twinId request param) */
+            navbar?: components["schemas"]["FaceConfigNB001v1"];
         };
-        FaceNB001v1: {
+        FaceConfigNB001v1: {
             /**
              * Format: uuid
              * @description config id
@@ -34319,29 +34716,35 @@ export interface components {
             createdByUserId?: string;
             /** @description label for admin area menu */
             adminAreaLabel?: string;
-            /** @description Icon for admin area menu */
-            adminAreaIcon?: string;
             /** @description label for user area menu */
             userAreaLabel?: string;
-            /** @description Icon for user area menu */
-            userAreaIcon?: string;
             /** @description menu items list */
-            userAreaMenuItems?: components["schemas"]["FaceNB001MenuItemV1"][];
-            /** @description breadcrumbs items for the current twin (mapped when showFaceNB001BreadcrumbsCollectionMode=SHOW and the twinId request param is given); null when no breadcrumbs variant applies to the twin */
-            breadcrumbs?: components["schemas"]["FaceNB001BreadcrumbsItemV1"][];
+            userAreaMenuItems?: components["schemas"]["FaceConfigNB001MenuItemV1"][];
+            /** @description breadcrumbs items for the current twin (mapped when the twinId request param is given); null when no breadcrumbs variant applies to the twin */
+            breadcrumbs?: components["schemas"]["FaceConfigNB001BreadcrumbsItemV1"][];
             /**
              * Format: uuid
              * @description menu item to highlight for the current twin (mapped together with breadcrumbs); when null the FE falls back to matching menu item targetTwinId against breadcrumbs twinIds
              */
             activeMenuItemId?: string;
             /**
+             * @deprecated
+             * @description icon url. Deprecated: use adminAreaIconResourceId with the iconResource related object
+             */
+            adminAreaIcon?: string;
+            /**
              * Format: uuid
-             * @description admin area icon resource id (mapped only in MANAGED face mode)
+             * @description admin area icon resource id
              */
             adminAreaIconResourceId?: string;
             /**
+             * @deprecated
+             * @description icon url. Deprecated: use userAreaIconResourceId with the iconResource related object
+             */
+            userAreaIcon?: string;
+            /**
              * Format: uuid
-             * @description user area icon resource id (mapped only in MANAGED face mode)
+             * @description user area icon resource id
              */
             userAreaIconResourceId?: string;
         };
@@ -64590,6 +64993,832 @@ export interface operations {
             };
         };
     };
+    spaceRoleUserSearchConfiguredV1: {
+        parameters: {
+            query?: {
+                lazyRelation?: unknown;
+                showAttachment2CommentModeMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachment2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachment2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showAttachment2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showAttachment2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachment2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachmentModificationMode?: "HIDE" | "SHOW";
+                showComment2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
+                showComment2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showComment2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showCommentActionMode?: "HIDE" | "SHOW";
+                showDataList2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showDataListOption2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
+                showDataListOption2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showFeaturerParamMode?: "HIDE" | "SHOW";
+                showFeaturerTypeMode?: "HIDE" | "SHOW";
+                showLinkDst2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showPermission2PermissionGroupMode?: "HIDE" | "SHORT" | "DETAILED";
+                showPermissionGroup2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showResource2StorageMode?: "HIDE" | "SHORT" | "DETAILED";
+                showResource2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showSpaceRole2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
+                showSpaceRole2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showSpaceRoleUser2SpaceRoleMode?: "HIDE" | "SHORT" | "DETAILED";
+                showSpaceRoleUserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showStorage2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
+                showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2TwinLinkMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinActionMode?: "HIDE" | "SHOW";
+                showTwinActionRestrictionMode?: "HIDE" | "SHOW";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
+                showTwinAttachmentActionMode?: "HIDE" | "SHOW";
+                showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
+                showTwinByHeadMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
+                showTwinByLinkMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
+                showTwinClass2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClass2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClass2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClass2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClass2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClass2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClass2TwinClassFreezeMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassExtends2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassField2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassField2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassField2TwinClassFieldRuleMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassFieldCollectionFilterRequiredMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinClassFieldCollectionFilterSystemMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinClassFieldCollectionMode?: "HIDE" | "SHOW";
+                showTwinClassFieldCondition2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassFieldDescriptor2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFieldDescriptor2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFieldDescriptor2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFieldRule2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFlavor2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassFreeze2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassHead2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassMarker2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassSegmentMode?: "HIDE" | "SHOW";
+                showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
+                showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinFieldAttributeMode?: "HIDE" | "SHOW";
+                showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinFieldCollectionFilterFieldScope?: "ANY" | "ONLY_DECLARED" | "ONLY_INHERITED";
+                showTwinFieldCollectionFilterRequiredMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinFieldCollectionFilterSystemMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinFieldCollectionMapMode?: "KEY" | "ID";
+                showTwinFieldCollectionMode?: "HIDE" | "SHOW" | "NO_FIELDS" | "NOT_EMPTY_FIELDS" | "ALL_FIELDS" | "NOT_EMPTY_FIELDS_WITH_ATTACHMENTS" | "ALL_FIELDS_WITH_ATTACHMENTS";
+                showTwinFlavor2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinLink2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinLink2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinMarker2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinRule2TwinClassFieldConditionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinRule2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinSegmentMode?: "HIDE" | "SHOW";
+                showTwinStatus2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinStatus2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinTag2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
+                offset?: unknown;
+                limit?: unknown;
+            };
+            header: {
+                /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
+                DomainId: string;
+                /** @example 608c6d7d-99c8-4d87-89c6-2f72d0f5d673,9a3f6075-f175-41cd-a804-934201ec969c */
+                AuthToken: string;
+                /** @example WEB */
+                Channel: string;
+                /**
+                 * @description optional client time zone used to resolve the current date for date-based saved searches: minutes offset from UTC, east positive (e.g. 180 for UTC+3), or ISO offset (+03:00), or IANA zone (Europe/Minsk)
+                 * @example 180
+                 */
+                TimeZone?: string;
+            };
+            path: {
+                /** @example 8c580967-c050-47cf-ac27-4096c6dda2d1 */
+                searchId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SpaceRoleUserSearchConfiguredRqV1"];
+            };
+        };
+        responses: {
+            /** @description Space role user list */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpaceRoleUserSearchRsV1"];
+                };
+            };
+            /** @description Access is denied */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": Record<string, never>;
+                };
+            };
+        };
+    };
+    spaceRoleUserSearchListV1: {
+        parameters: {
+            query?: {
+                lazyRelation?: unknown;
+                showAttachment2CommentModeMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachment2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachment2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showAttachment2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showAttachment2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachment2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachmentModificationMode?: "HIDE" | "SHOW";
+                showComment2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
+                showComment2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showComment2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showCommentActionMode?: "HIDE" | "SHOW";
+                showDataList2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showDataListOption2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
+                showDataListOption2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showFeaturerParamMode?: "HIDE" | "SHOW";
+                showFeaturerTypeMode?: "HIDE" | "SHOW";
+                showLinkDst2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showPermission2PermissionGroupMode?: "HIDE" | "SHORT" | "DETAILED";
+                showPermissionGroup2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showResource2StorageMode?: "HIDE" | "SHORT" | "DETAILED";
+                showResource2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showSpaceRole2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
+                showSpaceRole2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showSpaceRoleUser2SpaceRoleMode?: "HIDE" | "SHORT" | "DETAILED";
+                showSpaceRoleUserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showStorage2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
+                showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2TwinLinkMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinActionMode?: "HIDE" | "SHOW";
+                showTwinActionRestrictionMode?: "HIDE" | "SHOW";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
+                showTwinAttachmentActionMode?: "HIDE" | "SHOW";
+                showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
+                showTwinByHeadMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
+                showTwinByLinkMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
+                showTwinClass2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClass2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClass2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClass2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClass2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClass2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClass2TwinClassFreezeMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassExtends2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassField2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassField2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassField2TwinClassFieldRuleMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassFieldCollectionFilterRequiredMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinClassFieldCollectionFilterSystemMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinClassFieldCollectionMode?: "HIDE" | "SHOW";
+                showTwinClassFieldCondition2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassFieldDescriptor2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFieldDescriptor2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFieldDescriptor2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFieldRule2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFlavor2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassFreeze2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassHead2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassMarker2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassSegmentMode?: "HIDE" | "SHOW";
+                showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
+                showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinFieldAttributeMode?: "HIDE" | "SHOW";
+                showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinFieldCollectionFilterFieldScope?: "ANY" | "ONLY_DECLARED" | "ONLY_INHERITED";
+                showTwinFieldCollectionFilterRequiredMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinFieldCollectionFilterSystemMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinFieldCollectionMapMode?: "KEY" | "ID";
+                showTwinFieldCollectionMode?: "HIDE" | "SHOW" | "NO_FIELDS" | "NOT_EMPTY_FIELDS" | "ALL_FIELDS" | "NOT_EMPTY_FIELDS_WITH_ATTACHMENTS" | "ALL_FIELDS_WITH_ATTACHMENTS";
+                showTwinFlavor2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinLink2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinLink2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinMarker2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinRule2TwinClassFieldConditionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinRule2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinSegmentMode?: "HIDE" | "SHOW";
+                showTwinStatus2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinStatus2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinTag2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
+                offset?: unknown;
+                limit?: unknown;
+            };
+            header: {
+                /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
+                DomainId: string;
+                /** @example 608c6d7d-99c8-4d87-89c6-2f72d0f5d673,9a3f6075-f175-41cd-a804-934201ec969c */
+                AuthToken: string;
+                /** @example WEB */
+                Channel: string;
+                /**
+                 * @description optional client time zone used to resolve the current date for date-based saved searches: minutes offset from UTC, east positive (e.g. 180 for UTC+3), or ISO offset (+03:00), or IANA zone (Europe/Minsk)
+                 * @example 180
+                 */
+                TimeZone?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SpaceRoleUserSearchRqV1"];
+            };
+        };
+        responses: {
+            /** @description Space role user list */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpaceRoleUserSearchRsV1"];
+                };
+            };
+            /** @description Access is denied */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": Record<string, never>;
+                };
+            };
+        };
+    };
+    spaceRoleUserGroupBySearchIdV1: {
+        parameters: {
+            query?: {
+                lazyRelation?: unknown;
+                showAttachment2CommentModeMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachment2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachment2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showAttachment2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showAttachment2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachment2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachmentModificationMode?: "HIDE" | "SHOW";
+                showComment2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
+                showComment2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showComment2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showCommentActionMode?: "HIDE" | "SHOW";
+                showDataList2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showDataListOption2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
+                showDataListOption2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showFeaturerParamMode?: "HIDE" | "SHOW";
+                showFeaturerTypeMode?: "HIDE" | "SHOW";
+                showLinkDst2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showPermission2PermissionGroupMode?: "HIDE" | "SHORT" | "DETAILED";
+                showPermissionGroup2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showResource2StorageMode?: "HIDE" | "SHORT" | "DETAILED";
+                showResource2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showSpaceRole2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
+                showSpaceRole2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showSpaceRoleUser2SpaceRoleMode?: "HIDE" | "SHORT" | "DETAILED";
+                showSpaceRoleUserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showStorage2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
+                showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2TwinLinkMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinActionMode?: "HIDE" | "SHOW";
+                showTwinActionRestrictionMode?: "HIDE" | "SHOW";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
+                showTwinAttachmentActionMode?: "HIDE" | "SHOW";
+                showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
+                showTwinByHeadMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
+                showTwinByLinkMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
+                showTwinClass2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClass2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClass2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClass2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClass2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClass2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClass2TwinClassFreezeMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassExtends2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassField2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassField2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassField2TwinClassFieldRuleMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassFieldCollectionFilterRequiredMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinClassFieldCollectionFilterSystemMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinClassFieldCollectionMode?: "HIDE" | "SHOW";
+                showTwinClassFieldCondition2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassFieldDescriptor2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFieldDescriptor2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFieldDescriptor2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFieldRule2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFlavor2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassFreeze2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassHead2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassMarker2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassSegmentMode?: "HIDE" | "SHOW";
+                showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
+                showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinFieldAttributeMode?: "HIDE" | "SHOW";
+                showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinFieldCollectionFilterFieldScope?: "ANY" | "ONLY_DECLARED" | "ONLY_INHERITED";
+                showTwinFieldCollectionFilterRequiredMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinFieldCollectionFilterSystemMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinFieldCollectionMapMode?: "KEY" | "ID";
+                showTwinFieldCollectionMode?: "HIDE" | "SHOW" | "NO_FIELDS" | "NOT_EMPTY_FIELDS" | "ALL_FIELDS" | "NOT_EMPTY_FIELDS_WITH_ATTACHMENTS" | "ALL_FIELDS_WITH_ATTACHMENTS";
+                showTwinFlavor2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinLink2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinLink2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinMarker2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinRule2TwinClassFieldConditionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinRule2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinSegmentMode?: "HIDE" | "SHOW";
+                showTwinStatus2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinStatus2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinTag2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
+                offset?: unknown;
+                limit?: unknown;
+            };
+            header: {
+                /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
+                DomainId: string;
+                /** @example 608c6d7d-99c8-4d87-89c6-2f72d0f5d673,9a3f6075-f175-41cd-a804-934201ec969c */
+                AuthToken: string;
+                /** @example WEB */
+                Channel: string;
+                /**
+                 * @description optional client time zone used to resolve the current date for date-based saved searches: minutes offset from UTC, east positive (e.g. 180 for UTC+3), or ISO offset (+03:00), or IANA zone (Europe/Minsk)
+                 * @example 180
+                 */
+                TimeZone?: string;
+            };
+            path: {
+                /** @example 8c580967-c050-47cf-ac27-4096c6dda2d1 */
+                searchId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SpaceRoleUsersGroupConfiguredRqV1"];
+            };
+        };
+        responses: {
+            /** @description Space role users grouped count */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpaceRoleUsersGroupRsV1"];
+                };
+            };
+            /** @description Access is denied */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": Record<string, never>;
+                };
+            };
+        };
+    };
+    spaceRoleUserGroupV1: {
+        parameters: {
+            query?: {
+                lazyRelation?: unknown;
+                showAttachment2CommentModeMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachment2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachment2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showAttachment2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showAttachment2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachment2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachmentModificationMode?: "HIDE" | "SHOW";
+                showComment2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
+                showComment2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showComment2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showCommentActionMode?: "HIDE" | "SHOW";
+                showDataList2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showDataListOption2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
+                showDataListOption2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showFeaturerParamMode?: "HIDE" | "SHOW";
+                showFeaturerTypeMode?: "HIDE" | "SHOW";
+                showLinkDst2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showPermission2PermissionGroupMode?: "HIDE" | "SHORT" | "DETAILED";
+                showPermissionGroup2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showResource2StorageMode?: "HIDE" | "SHORT" | "DETAILED";
+                showResource2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showSpaceRole2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
+                showSpaceRole2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showSpaceRoleUser2SpaceRoleMode?: "HIDE" | "SHORT" | "DETAILED";
+                showSpaceRoleUserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showStorage2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
+                showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2TwinLinkMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinActionMode?: "HIDE" | "SHOW";
+                showTwinActionRestrictionMode?: "HIDE" | "SHOW";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
+                showTwinAttachmentActionMode?: "HIDE" | "SHOW";
+                showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
+                showTwinByHeadMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
+                showTwinByLinkMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
+                showTwinClass2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClass2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClass2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClass2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClass2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClass2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClass2TwinClassFreezeMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassExtends2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassField2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassField2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassField2TwinClassFieldRuleMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassFieldCollectionFilterRequiredMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinClassFieldCollectionFilterSystemMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinClassFieldCollectionMode?: "HIDE" | "SHOW";
+                showTwinClassFieldCondition2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassFieldDescriptor2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFieldDescriptor2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFieldDescriptor2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFieldRule2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFlavor2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassFreeze2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassHead2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassMarker2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassSegmentMode?: "HIDE" | "SHOW";
+                showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
+                showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinFieldAttributeMode?: "HIDE" | "SHOW";
+                showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinFieldCollectionFilterFieldScope?: "ANY" | "ONLY_DECLARED" | "ONLY_INHERITED";
+                showTwinFieldCollectionFilterRequiredMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinFieldCollectionFilterSystemMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinFieldCollectionMapMode?: "KEY" | "ID";
+                showTwinFieldCollectionMode?: "HIDE" | "SHOW" | "NO_FIELDS" | "NOT_EMPTY_FIELDS" | "ALL_FIELDS" | "NOT_EMPTY_FIELDS_WITH_ATTACHMENTS" | "ALL_FIELDS_WITH_ATTACHMENTS";
+                showTwinFlavor2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinLink2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinLink2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinMarker2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinRule2TwinClassFieldConditionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinRule2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinSegmentMode?: "HIDE" | "SHOW";
+                showTwinStatus2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinStatus2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinTag2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
+                offset?: unknown;
+                limit?: unknown;
+            };
+            header: {
+                /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
+                DomainId: string;
+                /** @example 608c6d7d-99c8-4d87-89c6-2f72d0f5d673,9a3f6075-f175-41cd-a804-934201ec969c */
+                AuthToken: string;
+                /** @example WEB */
+                Channel: string;
+                /**
+                 * @description optional client time zone used to resolve the current date for date-based saved searches: minutes offset from UTC, east positive (e.g. 180 for UTC+3), or ISO offset (+03:00), or IANA zone (Europe/Minsk)
+                 * @example 180
+                 */
+                TimeZone?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SpaceRoleUsersGroupRqV1"];
+            };
+        };
+        responses: {
+            /** @description Space role users grouped count */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpaceRoleUsersGroupRsV1"];
+                };
+            };
+            /** @description Access is denied */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": Record<string, never>;
+                };
+            };
+        };
+    };
+    spaceRoleUserCountBySearchIdV1: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
+                DomainId: string;
+                /** @example 608c6d7d-99c8-4d87-89c6-2f72d0f5d673,9a3f6075-f175-41cd-a804-934201ec969c */
+                AuthToken: string;
+                /** @example WEB */
+                Channel: string;
+                /**
+                 * @description optional client time zone used to resolve the current date for date-based saved searches: minutes offset from UTC, east positive (e.g. 180 for UTC+3), or ISO offset (+03:00), or IANA zone (Europe/Minsk)
+                 * @example 180
+                 */
+                TimeZone?: string;
+            };
+            path: {
+                /** @example 8c580967-c050-47cf-ac27-4096c6dda2d1 */
+                searchId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SpaceRoleUserCountConfiguredRqV1"];
+            };
+        };
+        responses: {
+            /** @description Space role users count */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpaceRoleUserCountRsV1"];
+                };
+            };
+            /** @description Access is denied */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": Record<string, never>;
+                };
+            };
+        };
+    };
+    spaceRoleUserCountV1: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
+                DomainId: string;
+                /** @example 608c6d7d-99c8-4d87-89c6-2f72d0f5d673,9a3f6075-f175-41cd-a804-934201ec969c */
+                AuthToken: string;
+                /** @example WEB */
+                Channel: string;
+                /**
+                 * @description optional client time zone used to resolve the current date for date-based saved searches: minutes offset from UTC, east positive (e.g. 180 for UTC+3), or ISO offset (+03:00), or IANA zone (Europe/Minsk)
+                 * @example 180
+                 */
+                TimeZone?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SpaceRoleUserCountRqV1"];
+            };
+        };
+        responses: {
+            /** @description Space role users count */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpaceRoleUserCountRsV1"];
+                };
+            };
+            /** @description Access is denied */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": Record<string, never>;
+                };
+            };
+        };
+    };
+    spaceRoleSearchConfiguredV1: {
+        parameters: {
+            query?: {
+                lazyRelation?: unknown;
+                showAttachment2CommentModeMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachment2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachment2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showAttachment2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showAttachment2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachment2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachmentModificationMode?: "HIDE" | "SHOW";
+                showComment2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
+                showComment2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showComment2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showCommentActionMode?: "HIDE" | "SHOW";
+                showDataList2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showDataListOption2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
+                showDataListOption2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showFeaturerParamMode?: "HIDE" | "SHOW";
+                showFeaturerTypeMode?: "HIDE" | "SHOW";
+                showLinkDst2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showPermission2PermissionGroupMode?: "HIDE" | "SHORT" | "DETAILED";
+                showPermissionGroup2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showResource2StorageMode?: "HIDE" | "SHORT" | "DETAILED";
+                showResource2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showSpaceRole2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
+                showSpaceRole2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showSpaceRoleMode?: "HIDE" | "SHORT" | "DETAILED";
+                showStorage2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
+                showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2TwinLinkMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinActionMode?: "HIDE" | "SHOW";
+                showTwinActionRestrictionMode?: "HIDE" | "SHOW";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
+                showTwinAttachmentActionMode?: "HIDE" | "SHOW";
+                showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
+                showTwinByHeadMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
+                showTwinByLinkMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
+                showTwinClass2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClass2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClass2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClass2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClass2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClass2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClass2TwinClassFreezeMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassExtends2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassField2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassField2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassField2TwinClassFieldRuleMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassFieldCollectionFilterRequiredMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinClassFieldCollectionFilterSystemMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinClassFieldCollectionMode?: "HIDE" | "SHOW";
+                showTwinClassFieldCondition2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassFieldDescriptor2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFieldDescriptor2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFieldDescriptor2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFieldRule2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFlavor2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassFreeze2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassHead2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassMarker2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassSegmentMode?: "HIDE" | "SHOW";
+                showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
+                showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinFieldAttributeMode?: "HIDE" | "SHOW";
+                showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinFieldCollectionFilterFieldScope?: "ANY" | "ONLY_DECLARED" | "ONLY_INHERITED";
+                showTwinFieldCollectionFilterRequiredMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinFieldCollectionFilterSystemMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinFieldCollectionMapMode?: "KEY" | "ID";
+                showTwinFieldCollectionMode?: "HIDE" | "SHOW" | "NO_FIELDS" | "NOT_EMPTY_FIELDS" | "ALL_FIELDS" | "NOT_EMPTY_FIELDS_WITH_ATTACHMENTS" | "ALL_FIELDS_WITH_ATTACHMENTS";
+                showTwinFlavor2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinLink2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinLink2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinMarker2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinRule2TwinClassFieldConditionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinRule2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinSegmentMode?: "HIDE" | "SHOW";
+                showTwinStatus2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinStatus2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinTag2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
+                offset?: unknown;
+                limit?: unknown;
+            };
+            header: {
+                /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
+                DomainId: string;
+                /** @example 608c6d7d-99c8-4d87-89c6-2f72d0f5d673,9a3f6075-f175-41cd-a804-934201ec969c */
+                AuthToken: string;
+                /** @example WEB */
+                Channel: string;
+                /**
+                 * @description optional client time zone used to resolve the current date for date-based saved searches: minutes offset from UTC, east positive (e.g. 180 for UTC+3), or ISO offset (+03:00), or IANA zone (Europe/Minsk)
+                 * @example 180
+                 */
+                TimeZone?: string;
+            };
+            path: {
+                /** @example 8c580967-c050-47cf-ac27-4096c6dda2d1 */
+                searchId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SpaceRoleSearchConfiguredRqV1"];
+            };
+        };
+        responses: {
+            /** @description Space role list */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpaceRoleSearchRsV1"];
+                };
+            };
+            /** @description Access is denied */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": Record<string, never>;
+                };
+            };
+        };
+    };
     spaceRoleSearchListV1: {
         parameters: {
             query?: {
@@ -64734,6 +65963,153 @@ export interface operations {
             };
         };
     };
+    spaceRoleGroupBySearchIdV1: {
+        parameters: {
+            query?: {
+                lazyRelation?: unknown;
+                showAttachment2CommentModeMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachment2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachment2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showAttachment2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showAttachment2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachment2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachmentModificationMode?: "HIDE" | "SHOW";
+                showComment2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
+                showComment2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showComment2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showCommentActionMode?: "HIDE" | "SHOW";
+                showDataList2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showDataListOption2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
+                showDataListOption2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showFeaturerParamMode?: "HIDE" | "SHOW";
+                showFeaturerTypeMode?: "HIDE" | "SHOW";
+                showLinkDst2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showPermission2PermissionGroupMode?: "HIDE" | "SHORT" | "DETAILED";
+                showPermissionGroup2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showResource2StorageMode?: "HIDE" | "SHORT" | "DETAILED";
+                showResource2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showSpaceRole2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
+                showSpaceRole2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showSpaceRoleMode?: "HIDE" | "SHORT" | "DETAILED";
+                showStorage2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
+                showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2TwinLinkMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinActionMode?: "HIDE" | "SHOW";
+                showTwinActionRestrictionMode?: "HIDE" | "SHOW";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
+                showTwinAttachmentActionMode?: "HIDE" | "SHOW";
+                showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
+                showTwinByHeadMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
+                showTwinByLinkMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
+                showTwinClass2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClass2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClass2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClass2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClass2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClass2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClass2TwinClassFreezeMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassExtends2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassField2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassField2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassField2TwinClassFieldRuleMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassFieldCollectionFilterRequiredMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinClassFieldCollectionFilterSystemMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinClassFieldCollectionMode?: "HIDE" | "SHOW";
+                showTwinClassFieldCondition2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassFieldDescriptor2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFieldDescriptor2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFieldDescriptor2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFieldRule2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFlavor2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassFreeze2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassHead2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassMarker2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassSegmentMode?: "HIDE" | "SHOW";
+                showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
+                showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinFieldAttributeMode?: "HIDE" | "SHOW";
+                showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinFieldCollectionFilterFieldScope?: "ANY" | "ONLY_DECLARED" | "ONLY_INHERITED";
+                showTwinFieldCollectionFilterRequiredMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinFieldCollectionFilterSystemMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinFieldCollectionMapMode?: "KEY" | "ID";
+                showTwinFieldCollectionMode?: "HIDE" | "SHOW" | "NO_FIELDS" | "NOT_EMPTY_FIELDS" | "ALL_FIELDS" | "NOT_EMPTY_FIELDS_WITH_ATTACHMENTS" | "ALL_FIELDS_WITH_ATTACHMENTS";
+                showTwinFlavor2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinLink2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinLink2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinMarker2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinRule2TwinClassFieldConditionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinRule2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinSegmentMode?: "HIDE" | "SHOW";
+                showTwinStatus2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinStatus2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinTag2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
+                offset?: unknown;
+                limit?: unknown;
+            };
+            header: {
+                /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
+                DomainId: string;
+                /** @example 608c6d7d-99c8-4d87-89c6-2f72d0f5d673,9a3f6075-f175-41cd-a804-934201ec969c */
+                AuthToken: string;
+                /** @example WEB */
+                Channel: string;
+                /**
+                 * @description optional client time zone used to resolve the current date for date-based saved searches: minutes offset from UTC, east positive (e.g. 180 for UTC+3), or ISO offset (+03:00), or IANA zone (Europe/Minsk)
+                 * @example 180
+                 */
+                TimeZone?: string;
+            };
+            path: {
+                /** @example 8c580967-c050-47cf-ac27-4096c6dda2d1 */
+                searchId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SpaceRoleGroupConfiguredRqV1"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpaceRoleGroupRsV1"];
+                };
+            };
+            /** @description Access is denied */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": Record<string, never>;
+                };
+            };
+        };
+    };
     spaceRoleGroupV1: {
         parameters: {
             query?: {
@@ -64865,6 +66241,54 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SpaceRoleGroupRsV1"];
+                };
+            };
+            /** @description Access is denied */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": Record<string, never>;
+                };
+            };
+        };
+    };
+    spaceRoleCountBySearchIdV1: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
+                DomainId: string;
+                /** @example 608c6d7d-99c8-4d87-89c6-2f72d0f5d673,9a3f6075-f175-41cd-a804-934201ec969c */
+                AuthToken: string;
+                /** @example WEB */
+                Channel: string;
+                /**
+                 * @description optional client time zone used to resolve the current date for date-based saved searches: minutes offset from UTC, east positive (e.g. 180 for UTC+3), or ISO offset (+03:00), or IANA zone (Europe/Minsk)
+                 * @example 180
+                 */
+                TimeZone?: string;
+            };
+            path: {
+                /** @example 8c580967-c050-47cf-ac27-4096c6dda2d1 */
+                searchId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SpaceRoleCountConfiguredRqV1"];
+            };
+        };
+        responses: {
+            /** @description Space roles count */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpaceRoleCountRsV1"];
                 };
             };
             /** @description Access is denied */
@@ -85669,7 +87093,7 @@ export interface operations {
             };
         };
     };
-    faceWT011ViewV1: {
+    faceWT013ViewV1: {
         parameters: {
             query: {
                 twinId: string;
@@ -85688,11 +87112,7 @@ export interface operations {
                 showDataList2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceVariant2TwinPointerValidatorRuleMode?: "HIDE" | "SHORT" | "DETAILED";
-                showFaceWT011Field2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFaceWidget2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
-                showFaceWidget2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFeaturerParamMode?: "HIDE" | "SHOW";
                 showFeaturerTypeMode?: "HIDE" | "SHOW";
                 showLinkDst2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -85764,11 +87184,287 @@ export interface operations {
                 showTwinLink2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinLink2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinMarker2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinPointer2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinValidatorSetMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinRule2TwinClassFieldConditionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinRule2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinSegmentMode?: "HIDE" | "SHOW";
+                showTwinStatus2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinStatus2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinTag2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
+            };
+            header: {
+                /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
+                DomainId: string;
+                /** @example 608c6d7d-99c8-4d87-89c6-2f72d0f5d673,9a3f6075-f175-41cd-a804-934201ec969c */
+                AuthToken: string;
+                /** @example WEB */
+                Channel: string;
+                /**
+                 * @description optional client time zone used to resolve the current date for date-based saved searches: minutes offset from UTC, east positive (e.g. 180 for UTC+3), or ISO offset (+03:00), or IANA zone (Europe/Minsk)
+                 * @example 180
+                 */
+                TimeZone?: string;
+            };
+            path: {
+                /** @example 9a3f6075-f175-41cd-a804-934201ec969c */
+                faceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description WT013 face config */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FaceConfigWT013ViewRsV1"];
+                };
+            };
+            /** @description Access is denied */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": Record<string, never>;
+                };
+            };
+        };
+    };
+    faceWT012ViewV1: {
+        parameters: {
+            query: {
+                twinId: string;
+                lazyRelation?: unknown;
+                showAttachment2CommentModeMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachment2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachment2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showAttachment2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showAttachment2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachment2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachmentModificationMode?: "HIDE" | "SHOW";
+                showComment2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
+                showComment2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showComment2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showCommentActionMode?: "HIDE" | "SHOW";
+                showDataList2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showDataListOption2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
+                showDataListOption2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showFaceWidget2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showFeaturerParamMode?: "HIDE" | "SHOW";
+                showFeaturerTypeMode?: "HIDE" | "SHOW";
+                showLinkDst2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showPermission2PermissionGroupMode?: "HIDE" | "SHORT" | "DETAILED";
+                showPermissionGroup2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showResource2StorageMode?: "HIDE" | "SHORT" | "DETAILED";
+                showResource2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showStorage2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
+                showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2TwinLinkMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinActionMode?: "HIDE" | "SHOW";
+                showTwinActionRestrictionMode?: "HIDE" | "SHOW";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
+                showTwinAttachmentActionMode?: "HIDE" | "SHOW";
+                showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
+                showTwinByHeadMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
+                showTwinByLinkMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
+                showTwinClass2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClass2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClass2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClass2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClass2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClass2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClass2TwinClassFreezeMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassExtends2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassField2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassField2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassField2TwinClassFieldRuleMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassFieldCollectionFilterRequiredMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinClassFieldCollectionFilterSystemMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinClassFieldCollectionMode?: "HIDE" | "SHOW";
+                showTwinClassFieldCondition2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassFieldDescriptor2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFieldDescriptor2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFieldDescriptor2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFieldRule2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFlavor2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassFreeze2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassHead2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassMarker2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassSegmentMode?: "HIDE" | "SHOW";
+                showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
+                showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinFieldAttributeMode?: "HIDE" | "SHOW";
+                showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinFieldCollectionFilterFieldScope?: "ANY" | "ONLY_DECLARED" | "ONLY_INHERITED";
+                showTwinFieldCollectionFilterRequiredMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinFieldCollectionFilterSystemMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinFieldCollectionMapMode?: "KEY" | "ID";
+                showTwinFieldCollectionMode?: "HIDE" | "SHOW" | "NO_FIELDS" | "NOT_EMPTY_FIELDS" | "ALL_FIELDS" | "NOT_EMPTY_FIELDS_WITH_ATTACHMENTS" | "ALL_FIELDS_WITH_ATTACHMENTS";
+                showTwinFlavor2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinLink2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinLink2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinMarker2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinRule2TwinClassFieldConditionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinRule2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinSegmentMode?: "HIDE" | "SHOW";
+                showTwinStatus2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinStatus2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinTag2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
+            };
+            header: {
+                /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
+                DomainId: string;
+                /** @example 608c6d7d-99c8-4d87-89c6-2f72d0f5d673,9a3f6075-f175-41cd-a804-934201ec969c */
+                AuthToken: string;
+                /** @example WEB */
+                Channel: string;
+                /**
+                 * @description optional client time zone used to resolve the current date for date-based saved searches: minutes offset from UTC, east positive (e.g. 180 for UTC+3), or ISO offset (+03:00), or IANA zone (Europe/Minsk)
+                 * @example 180
+                 */
+                TimeZone?: string;
+            };
+            path: {
+                /** @example 9a3f6075-f175-41cd-a804-934201ec969c */
+                faceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description WT012 face config */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FaceConfigWT012ViewRsV1"];
+                };
+            };
+            /** @description Access is denied */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": Record<string, never>;
+                };
+            };
+        };
+    };
+    faceWT011ViewV1: {
+        parameters: {
+            query: {
+                twinId: string;
+                lazyRelation?: unknown;
+                showAttachment2CommentModeMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachment2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachment2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showAttachment2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showAttachment2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachment2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showAttachmentModificationMode?: "HIDE" | "SHOW";
+                showComment2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
+                showComment2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showComment2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showCommentActionMode?: "HIDE" | "SHOW";
+                showDataList2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showDataListOption2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
+                showDataListOption2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showFaceWT011Field2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showFaceWidget2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showFeaturerParamMode?: "HIDE" | "SHOW";
+                showFeaturerTypeMode?: "HIDE" | "SHOW";
+                showLinkDst2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showPermission2PermissionGroupMode?: "HIDE" | "SHORT" | "DETAILED";
+                showPermissionGroup2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showResource2StorageMode?: "HIDE" | "SHORT" | "DETAILED";
+                showResource2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showStorage2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
+                showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwin2TwinLinkMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinActionMode?: "HIDE" | "SHOW";
+                showTwinActionRestrictionMode?: "HIDE" | "SHOW";
+                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
+                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
+                showTwinAttachmentActionMode?: "HIDE" | "SHOW";
+                showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
+                showTwinByHeadMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
+                showTwinByLinkMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
+                showTwinClass2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClass2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClass2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClass2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClass2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClass2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClass2TwinClassFreezeMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassExtends2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassField2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassField2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassField2TwinClassFieldRuleMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassFieldCollectionFilterRequiredMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinClassFieldCollectionFilterSystemMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinClassFieldCollectionMode?: "HIDE" | "SHOW";
+                showTwinClassFieldCondition2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassFieldDescriptor2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFieldDescriptor2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFieldDescriptor2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFieldRule2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinClassFlavor2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassFreeze2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassHead2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassMarker2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassSegmentMode?: "HIDE" | "SHOW";
+                showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
+                showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinFieldAttributeMode?: "HIDE" | "SHOW";
+                showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinFieldCollectionFilterFieldScope?: "ANY" | "ONLY_DECLARED" | "ONLY_INHERITED";
+                showTwinFieldCollectionFilterRequiredMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinFieldCollectionFilterSystemMode?: "ANY" | "ONLY_NOT" | "ONLY";
+                showTwinFieldCollectionMapMode?: "KEY" | "ID";
+                showTwinFieldCollectionMode?: "HIDE" | "SHOW" | "NO_FIELDS" | "NOT_EMPTY_FIELDS" | "ALL_FIELDS" | "NOT_EMPTY_FIELDS_WITH_ATTACHMENTS" | "ALL_FIELDS_WITH_ATTACHMENTS";
+                showTwinFlavor2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinLink2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
+                showTwinLink2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showTwinMarker2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldConditionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinSegmentMode?: "HIDE" | "SHOW";
@@ -85804,7 +87500,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FaceWT011ViewRsV1"];
+                    "application/json": components["schemas"]["FaceConfigWT011ViewRsV1"];
                 };
             };
             /** @description Access is denied */
@@ -85837,11 +87533,8 @@ export interface operations {
                 showDataList2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFaceVariant2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
-                showFaceVariant2TwinPointerValidatorRuleMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFaceWidget2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
-                showFaceWidget2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFeaturerParamMode?: "HIDE" | "SHOW";
                 showFeaturerTypeMode?: "HIDE" | "SHOW";
                 showLinkDst2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -85913,11 +87606,6 @@ export interface operations {
                 showTwinLink2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinLink2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinMarker2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinPointer2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinValidatorSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldConditionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinSegmentMode?: "HIDE" | "SHOW";
@@ -85953,7 +87641,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FaceWT010ViewRsV1"];
+                    "application/json": components["schemas"]["FaceConfigWT010ViewRsV1"];
                 };
             };
             /** @description Access is denied */
@@ -85986,10 +87674,7 @@ export interface operations {
                 showDataList2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceVariant2TwinPointerValidatorRuleMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFaceWidget2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
-                showFaceWidget2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFeaturerParamMode?: "HIDE" | "SHOW";
                 showFeaturerTypeMode?: "HIDE" | "SHOW";
                 showLinkDst2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -86061,11 +87746,6 @@ export interface operations {
                 showTwinLink2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinLink2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinMarker2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinPointer2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinValidatorSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldConditionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinSegmentMode?: "HIDE" | "SHOW";
@@ -86101,7 +87781,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FaceWT009ViewRsV1"];
+                    "application/json": components["schemas"]["FaceConfigWT009ViewRsV1"];
                 };
             };
             /** @description Access is denied */
@@ -86134,10 +87814,7 @@ export interface operations {
                 showDataList2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceVariant2TwinPointerValidatorRuleMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFaceWidget2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
-                showFaceWidget2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFeaturerParamMode?: "HIDE" | "SHOW";
                 showFeaturerTypeMode?: "HIDE" | "SHOW";
                 showLinkDst2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -86209,11 +87886,6 @@ export interface operations {
                 showTwinLink2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinLink2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinMarker2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinPointer2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinValidatorSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldConditionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinSegmentMode?: "HIDE" | "SHOW";
@@ -86249,7 +87921,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FaceWT008ViewRsV1"];
+                    "application/json": components["schemas"]["FaceConfigWT008ViewRsV1"];
                 };
             };
             /** @description Access is denied */
@@ -86282,12 +87954,9 @@ export interface operations {
                 showDataList2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFaceVariant2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
-                showFaceVariant2TwinPointerValidatorRuleMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFaceWT007Button2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFaceWidget2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
-                showFaceWidget2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFeaturerParamMode?: "HIDE" | "SHOW";
                 showFeaturerTypeMode?: "HIDE" | "SHOW";
                 showLinkDst2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -86295,6 +87964,7 @@ export interface operations {
                 showPermissionGroup2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showResource2StorageMode?: "HIDE" | "SHORT" | "DETAILED";
                 showResource2UserMode?: "HIDE" | "SHORT" | "DETAILED";
+                showStatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showStorage2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
                 showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
@@ -86359,11 +88029,6 @@ export interface operations {
                 showTwinLink2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinLink2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinMarker2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinPointer2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinValidatorSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldConditionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinSegmentMode?: "HIDE" | "SHOW";
@@ -86399,7 +88064,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FaceWT007ViewRsV1"];
+                    "application/json": components["schemas"]["FaceConfigWT007ViewRsV1"];
                 };
             };
             /** @description Access is denied */
@@ -86432,11 +88097,8 @@ export interface operations {
                 showDataList2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceVariant2TwinPointerValidatorRuleMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFaceWT0062TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFaceWidget2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
-                showFaceWidget2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFeaturerParamMode?: "HIDE" | "SHOW";
                 showFeaturerTypeMode?: "HIDE" | "SHOW";
                 showLinkDst2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -86508,11 +88170,6 @@ export interface operations {
                 showTwinLink2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinLink2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinMarker2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinPointer2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinValidatorSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldConditionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinSegmentMode?: "HIDE" | "SHOW";
@@ -86548,7 +88205,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FaceWT006ViewRsV2"];
+                    "application/json": components["schemas"]["FaceConfigWT006ViewRsV2"];
                 };
             };
             /** @description Access is denied */
@@ -86581,11 +88238,8 @@ export interface operations {
                 showDataList2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceVariant2TwinPointerValidatorRuleMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFaceWT0062TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFaceWidget2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
-                showFaceWidget2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFeaturerParamMode?: "HIDE" | "SHOW";
                 showFeaturerTypeMode?: "HIDE" | "SHOW";
                 showLinkDst2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -86657,11 +88311,6 @@ export interface operations {
                 showTwinLink2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinLink2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinMarker2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinPointer2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinValidatorSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldConditionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinSegmentMode?: "HIDE" | "SHOW";
@@ -86697,7 +88346,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FaceWT006ViewRsV1"];
+                    "application/json": components["schemas"]["FaceConfigWT006ViewRsV1"];
                 };
             };
             /** @description Access is denied */
@@ -86730,11 +88379,8 @@ export interface operations {
                 showDataList2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceVariant2TwinPointerValidatorRuleMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFaceWT0052TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFaceWidget2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
-                showFaceWidget2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFeaturerParamMode?: "HIDE" | "SHOW";
                 showFeaturerTypeMode?: "HIDE" | "SHOW";
                 showLinkDst2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -86806,11 +88452,6 @@ export interface operations {
                 showTwinLink2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinLink2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinMarker2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinPointer2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinValidatorSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldConditionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinSegmentMode?: "HIDE" | "SHOW";
@@ -86846,7 +88487,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FaceWT005ViewRsV1"];
+                    "application/json": components["schemas"]["FaceConfigWT005ViewRsV1"];
                 };
             };
             /** @description Access is denied */
@@ -86879,12 +88520,9 @@ export interface operations {
                 showDataList2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceVariant2TwinPointerValidatorRuleMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFaceWT0042AttachmentRestrictionMode?: "HIDE" | "SHOW";
                 showFaceWT0042TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFaceWidget2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
-                showFaceWidget2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFeaturerParamMode?: "HIDE" | "SHOW";
                 showFeaturerTypeMode?: "HIDE" | "SHOW";
                 showLinkDst2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -86956,11 +88594,6 @@ export interface operations {
                 showTwinLink2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinLink2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinMarker2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinPointer2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinValidatorSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldConditionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinSegmentMode?: "HIDE" | "SHOW";
@@ -86996,7 +88629,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FaceWT004ViewRsV1"];
+                    "application/json": components["schemas"]["FaceConfigWT004ViewRsV1"];
                 };
             };
             /** @description Access is denied */
@@ -87029,14 +88662,10 @@ export interface operations {
                 showDataList2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFaceVariant2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
-                showFaceVariant2TwinPointerValidatorRuleMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFaceWT0032MessageSubstitutionTwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
-                showFaceWT0032SubstitutionFromTwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFaceWT0032TitleSubstitutionTwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFaceWidget2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
-                showFaceWidget2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFeaturerParamMode?: "HIDE" | "SHOW";
                 showFeaturerTypeMode?: "HIDE" | "SHOW";
                 showLinkDst2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -87108,11 +88737,6 @@ export interface operations {
                 showTwinLink2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinLink2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinMarker2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinPointer2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinValidatorSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldConditionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinSegmentMode?: "HIDE" | "SHOW";
@@ -87148,7 +88772,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FaceWT003ViewRsV1"];
+                    "application/json": components["schemas"]["FaceConfigWT003ViewRsV1"];
                 };
             };
             /** @description Access is denied */
@@ -87181,12 +88805,8 @@ export interface operations {
                 showDataList2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFaceVariant2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
-                showFaceVariant2TwinPointerValidatorRuleMode?: "HIDE" | "SHORT" | "DETAILED";
-                showFaceWT002Button2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFaceWidget2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
-                showFaceWidget2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFeaturerParamMode?: "HIDE" | "SHOW";
                 showFeaturerTypeMode?: "HIDE" | "SHOW";
                 showLinkDst2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -87259,11 +88879,6 @@ export interface operations {
                 showTwinLink2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinLink2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinMarker2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinPointer2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinValidatorSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldConditionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinSegmentMode?: "HIDE" | "SHOW";
@@ -87299,7 +88914,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FaceWT002ViewRsV1"];
+                    "application/json": components["schemas"]["FaceConfigWT002ViewRsV1"];
                 };
             };
             /** @description Access is denied */
@@ -87332,16 +88947,12 @@ export interface operations {
                 showDataList2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceVariant2TwinPointerValidatorRuleMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFaceWT001Column2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFaceWT001CreateForm2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceWT001CreateFormCollectionMode?: "SHOW" | "HIDE";
                 showFaceWT001CreateFormField2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFaceWT001Filter2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFaceWT001Grouping2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFaceWidget2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
-                showFaceWidget2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFeaturerParamMode?: "HIDE" | "SHOW";
                 showFeaturerTypeMode?: "HIDE" | "SHOW";
                 showLinkDst2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
@@ -87414,11 +89025,6 @@ export interface operations {
                 showTwinLink2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinLink2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinMarker2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinPointer2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinValidatorSetMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldConditionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinSegmentMode?: "HIDE" | "SHOW";
@@ -87454,7 +89060,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FaceWT001ViewRsV1"];
+                    "application/json": components["schemas"]["FaceConfigWT001ViewRsV1"];
                 };
             };
             /** @description Access is denied */
@@ -87473,106 +89079,12 @@ export interface operations {
             query: {
                 twinId: string;
                 lazyRelation?: unknown;
-                showAttachment2CommentModeMode?: "HIDE" | "SHORT" | "DETAILED";
-                showAttachment2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showAttachment2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showAttachment2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showAttachment2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
-                showAttachment2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showAttachmentModificationMode?: "HIDE" | "SHOW";
-                showComment2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
-                showComment2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
-                showComment2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showCommentActionMode?: "HIDE" | "SHOW";
-                showDataList2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showDataListOption2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
-                showDataListOption2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceTC001Option2HeadTwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFaceVariant2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
-                showFaceVariant2TwinPointerValidatorRuleMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFeaturerParamMode?: "HIDE" | "SHOW";
                 showFeaturerTypeMode?: "HIDE" | "SHOW";
-                showLinkDst2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showPermission2PermissionGroupMode?: "HIDE" | "SHORT" | "DETAILED";
-                showPermissionGroup2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showResource2StorageMode?: "HIDE" | "SHORT" | "DETAILED";
                 showResource2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showStorage2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
-                showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwin2TwinLinkMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinActionMode?: "HIDE" | "SHOW";
-                showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
-                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
-                showTwinAttachmentActionMode?: "HIDE" | "SHOW";
-                showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
-                showTwinByHeadMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
-                showTwinByLinkMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
-                showTwinClass2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClass2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClass2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClass2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClass2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClass2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClass2TwinClassFreezeMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClassExtends2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassField2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClassField2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClassField2TwinClassFieldRuleMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassFieldCollectionFilterRequiredMode?: "ANY" | "ONLY_NOT" | "ONLY";
-                showTwinClassFieldCollectionFilterSystemMode?: "ANY" | "ONLY_NOT" | "ONLY";
-                showTwinClassFieldCollectionMode?: "HIDE" | "SHOW";
-                showTwinClassFieldCondition2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassFieldDescriptor2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClassFieldDescriptor2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClassFieldDescriptor2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClassFieldRule2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClassFlavor2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassFreeze2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassHead2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassMarker2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassSegmentMode?: "HIDE" | "SHOW";
-                showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
-                showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinFieldAttributeMode?: "HIDE" | "SHOW";
-                showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
-                showTwinFieldCollectionFilterFieldScope?: "ANY" | "ONLY_DECLARED" | "ONLY_INHERITED";
-                showTwinFieldCollectionFilterRequiredMode?: "ANY" | "ONLY_NOT" | "ONLY";
-                showTwinFieldCollectionFilterSystemMode?: "ANY" | "ONLY_NOT" | "ONLY";
-                showTwinFieldCollectionMapMode?: "KEY" | "ID";
-                showTwinFieldCollectionMode?: "HIDE" | "SHOW" | "NO_FIELDS" | "NOT_EMPTY_FIELDS" | "ALL_FIELDS" | "NOT_EMPTY_FIELDS_WITH_ATTACHMENTS" | "ALL_FIELDS_WITH_ATTACHMENTS";
-                showTwinFlavor2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinLink2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinLink2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinMarker2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinPointer2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinValidatorSetMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinRule2TwinClassFieldConditionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinRule2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinSegmentMode?: "HIDE" | "SHOW";
-                showTwinStatus2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinStatus2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinTag2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
             };
             header: {
@@ -87602,7 +89114,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FaceTC001ViewRsV1"];
+                    "application/json": components["schemas"]["FaceConfigTC001ViewRsV1"];
                 };
             };
             /** @description Access is denied */
@@ -87621,108 +89133,14 @@ export interface operations {
             query: {
                 twinId: string;
                 lazyRelation?: unknown;
-                showAttachment2CommentModeMode?: "HIDE" | "SHORT" | "DETAILED";
-                showAttachment2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showAttachment2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showAttachment2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showAttachment2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
-                showAttachment2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showAttachmentModificationMode?: "HIDE" | "SHOW";
-                showComment2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
-                showComment2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
-                showComment2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showCommentActionMode?: "HIDE" | "SHOW";
-                showDataList2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showDataListOption2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
-                showDataListOption2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFacePG002TabCollectionMode?: "HIDE" | "SHOW";
-                showFacePG002TabWidgetCollectionMode?: "HIDE" | "SHOW";
+                showFacePG002TabWidget2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFacePG002Widget2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFaceVariant2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
-                showFaceVariant2TwinPointerValidatorRuleMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFeaturerParamMode?: "HIDE" | "SHOW";
                 showFeaturerTypeMode?: "HIDE" | "SHOW";
-                showLinkDst2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showPermission2PermissionGroupMode?: "HIDE" | "SHORT" | "DETAILED";
-                showPermissionGroup2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showResource2StorageMode?: "HIDE" | "SHORT" | "DETAILED";
                 showResource2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showStorage2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
-                showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwin2TwinLinkMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinActionMode?: "HIDE" | "SHOW";
-                showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
-                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
-                showTwinAttachmentActionMode?: "HIDE" | "SHOW";
-                showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
-                showTwinByHeadMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
-                showTwinByLinkMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
-                showTwinClass2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClass2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClass2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClass2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClass2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClass2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClass2TwinClassFreezeMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClassExtends2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassField2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClassField2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClassField2TwinClassFieldRuleMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassFieldCollectionFilterRequiredMode?: "ANY" | "ONLY_NOT" | "ONLY";
-                showTwinClassFieldCollectionFilterSystemMode?: "ANY" | "ONLY_NOT" | "ONLY";
-                showTwinClassFieldCollectionMode?: "HIDE" | "SHOW";
-                showTwinClassFieldCondition2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassFieldDescriptor2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClassFieldDescriptor2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClassFieldDescriptor2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClassFieldRule2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClassFlavor2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassFreeze2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassHead2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassMarker2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassSegmentMode?: "HIDE" | "SHOW";
-                showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
-                showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinFieldAttributeMode?: "HIDE" | "SHOW";
-                showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
-                showTwinFieldCollectionFilterFieldScope?: "ANY" | "ONLY_DECLARED" | "ONLY_INHERITED";
-                showTwinFieldCollectionFilterRequiredMode?: "ANY" | "ONLY_NOT" | "ONLY";
-                showTwinFieldCollectionFilterSystemMode?: "ANY" | "ONLY_NOT" | "ONLY";
-                showTwinFieldCollectionMapMode?: "KEY" | "ID";
-                showTwinFieldCollectionMode?: "HIDE" | "SHOW" | "NO_FIELDS" | "NOT_EMPTY_FIELDS" | "ALL_FIELDS" | "NOT_EMPTY_FIELDS_WITH_ATTACHMENTS" | "ALL_FIELDS_WITH_ATTACHMENTS";
-                showTwinFlavor2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinLink2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinLink2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinMarker2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinPointer2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinValidatorSetMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinRule2TwinClassFieldConditionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinRule2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinSegmentMode?: "HIDE" | "SHOW";
-                showTwinStatus2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinStatus2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinTag2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
             };
             header: {
@@ -87752,7 +89170,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FacePG002ViewRsV1"];
+                    "application/json": components["schemas"]["FaceConfigPG002ViewRsV1"];
                 };
             };
             /** @description Access is denied */
@@ -87771,107 +89189,7 @@ export interface operations {
             query: {
                 twinId: string;
                 lazyRelation?: unknown;
-                showAttachment2CommentModeMode?: "HIDE" | "SHORT" | "DETAILED";
-                showAttachment2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showAttachment2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showAttachment2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showAttachment2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
-                showAttachment2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showAttachmentModificationMode?: "HIDE" | "SHOW";
-                showComment2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
-                showComment2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
-                showComment2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showCommentActionMode?: "HIDE" | "SHOW";
-                showDataList2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showDataListOption2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
-                showDataListOption2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showFacePG001Widget2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFacePG001WidgetCollectionMode?: "HIDE" | "SHOW";
-                showFaceVariant2TwinPointerValidatorRuleMode?: "HIDE" | "SHORT" | "DETAILED";
-                showFeaturerParamMode?: "HIDE" | "SHOW";
-                showFeaturerTypeMode?: "HIDE" | "SHOW";
-                showLinkDst2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showPermission2PermissionGroupMode?: "HIDE" | "SHORT" | "DETAILED";
-                showPermissionGroup2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showResource2StorageMode?: "HIDE" | "SHORT" | "DETAILED";
-                showResource2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showStorage2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwin2AttachmentCollectionMode?: "DIRECT" | "FROM_TRANSITIONS" | "FROM_COMMENTS" | "FROM_FIELDS" | "ALL";
-                showTwin2AttachmentMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwin2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwin2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwin2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwin2TransitionMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwin2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwin2TwinLinkMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwin2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinActionMode?: "HIDE" | "SHOW";
-                showTwinActionRestrictionMode?: "HIDE" | "SHOW";
-                showTwinAliasCollectionFilterArchivedMode?: "ONLY_NOT" | "ANY" | "ONLY";
-                showTwinAliasCollectionMode?: "HIDE" | "SHOW";
-                showTwinAttachmentActionMode?: "HIDE" | "SHOW";
-                showTwinAttachmentCountMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinByFieldMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
-                showTwinByHeadMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
-                showTwinByLinkMode?: "WHITE" | "GREEN" | "FOREST_GREEN" | "LIGHT_GREEN" | "DARK_GREEN" | "YELLOW" | "YELLOW_LIGHT" | "BLUE" | "BLACK" | "RED" | "GRAY" | "ORANGE" | "MAGENTA" | "PINK" | "ROSE" | "LAVENDER";
-                showTwinClass2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClass2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClass2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClass2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClass2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClass2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClass2TwinClassFreezeMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClassExtends2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassField2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClassField2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClassField2TwinClassFieldRuleMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassFieldCollectionFilterRequiredMode?: "ANY" | "ONLY_NOT" | "ONLY";
-                showTwinClassFieldCollectionFilterSystemMode?: "ANY" | "ONLY_NOT" | "ONLY";
-                showTwinClassFieldCollectionMode?: "HIDE" | "SHOW";
-                showTwinClassFieldCondition2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassFieldDescriptor2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClassFieldDescriptor2TwinMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClassFieldDescriptor2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClassFieldRule2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinClassFlavor2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassFreeze2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassHead2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassMarker2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassPage2FaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassSegmentMode?: "HIDE" | "SHOW";
-                showTwinClassTag2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinClassTwinCounterMode?: "HIDE" | "SHOW";
-                showTwinCreatableChild2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinField2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinField2StatusMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinField2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinField2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinFieldAttributeMode?: "HIDE" | "SHOW";
-                showTwinFieldCollectionFilterEmptyMode?: "ANY" | "ONLY_NOT" | "ONLY";
-                showTwinFieldCollectionFilterFieldScope?: "ANY" | "ONLY_DECLARED" | "ONLY_INHERITED";
-                showTwinFieldCollectionFilterRequiredMode?: "ANY" | "ONLY_NOT" | "ONLY";
-                showTwinFieldCollectionFilterSystemMode?: "ANY" | "ONLY_NOT" | "ONLY";
-                showTwinFieldCollectionMapMode?: "KEY" | "ID";
-                showTwinFieldCollectionMode?: "HIDE" | "SHOW" | "NO_FIELDS" | "NOT_EMPTY_FIELDS" | "ALL_FIELDS" | "NOT_EMPTY_FIELDS_WITH_ATTACHMENTS" | "ALL_FIELDS_WITH_ATTACHMENTS";
-                showTwinFlavor2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinLink2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinLink2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinMarker2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinPointer2UserMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointerValidatorRule2TwinValidatorSetMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinRule2TwinClassFieldConditionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinRule2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinSegmentMode?: "HIDE" | "SHOW";
-                showTwinStatus2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinStatus2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinTag2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showUser2UserGroupMode?: "HIDE" | "SHORT" | "DETAILED";
             };
             header: {
                 /** @example f67ad556-dd27-4871-9a00-16fb0e8a4102 */
@@ -87900,7 +89218,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FacePG001ViewRsV1"];
+                    "application/json": components["schemas"]["FaceConfigPG001ViewRsV1"];
                 };
             };
             /** @description Access is denied */
@@ -87934,13 +89252,9 @@ export interface operations {
                 showDataList2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2BusinessAccountMode?: "HIDE" | "SHORT" | "DETAILED";
                 showDataListOption2DataListMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showFaceNB001BreadcrumbsCollectionMode?: "HIDE" | "SHOW";
                 showFaceNB001BreadcrumbsItem2TwinMode?: "SHORT" | "HIDE" | "DETAILED";
-                showFaceNB001BreadcrumbsItem2TwinPointerMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFaceNB001MenuItem2PermissionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFaceNB001MenuItem2TwinMode?: "SHORT" | "HIDE" | "DETAILED";
-                showFaceNB001MenuItemCollectionMode?: "HIDE" | "SHOW";
                 showFaceVariant2ResourceMode?: "HIDE" | "SHORT" | "DETAILED";
                 showFeaturerParamMode?: "HIDE" | "SHOW";
                 showFeaturerTypeMode?: "HIDE" | "SHOW";
@@ -88014,9 +89328,6 @@ export interface operations {
                 showTwinLink2LinkMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
                 showTwinLink2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinMarker2DataListOptionMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2FeaturerMode?: "HIDE" | "SHORT" | "DETAILED";
-                showTwinPointer2TwinClassMode?: "HIDE" | "SHORT" | "DETAILED" | "MANAGED";
-                showTwinPointer2UserMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldConditionMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinRule2TwinClassFieldMode?: "HIDE" | "SHORT" | "DETAILED";
                 showTwinSegmentMode?: "HIDE" | "SHOW";
@@ -88052,7 +89363,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FaceNB001ViewRsV1"];
+                    "application/json": components["schemas"]["FaceConfigNB001ViewRsV1"];
                 };
             };
             /** @description Access is denied */

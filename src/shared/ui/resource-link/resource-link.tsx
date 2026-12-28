@@ -43,6 +43,13 @@ type ResourceLinkProps<T> = {
    * `disabled` only applies in the admin area.
    */
   userAreaLink?: boolean;
+  /**
+   * The icon in the user area, where only a resource's own picture is shown
+   * (a user's avatar, a twin's icon, an option's icon, a status's colour):
+   * without one the name goes alone, never a generic system icon. The admin
+   * area keeps `IconComponent`.
+   */
+  userAreaIcon?: ElementType;
 } & Pick<
   ResourceLinkContentProps,
   | "IconComponent"
@@ -150,11 +157,14 @@ export function ResourceLink<T>({
   hideIcon,
   pill,
   userAreaLink,
+  userAreaIcon,
 }: ResourceLinkProps<T>) {
   const { canForRoute } = usePermissionsAccess();
   const isAdminArea = isAdminAreaPath(usePathname());
   const plain = !isAdminArea && !userAreaLink;
   const displayName = getDisplayName(data);
+  const Icon = isAdminArea ? IconComponent : userAreaIcon;
+  const noIcon = hideIcon || !Icon;
 
   // The tooltip is controlled only so that a menu inside it can hold it open:
   // Radix dismisses a tooltip as soon as the pointer heads anywhere but back to
@@ -176,12 +186,12 @@ export function ResourceLink<T>({
 
   const ResourceLinkWrapper = isDisabled ? (
     <ResourceLinkContent
-      IconComponent={IconComponent}
+      IconComponent={Icon ?? IconComponent}
       displayName={displayName}
       disabled={isDisabled}
       backgroundColor={backgroundColor}
       fontColor={fontColor}
-      hideIcon={hideIcon}
+      hideIcon={noIcon}
       pill={pill}
       plain={plain}
     />
@@ -194,11 +204,11 @@ export function ResourceLink<T>({
       onClick={(e) => e.stopPropagation()}
     >
       <ResourceLinkContent
-        IconComponent={IconComponent}
+        IconComponent={Icon ?? IconComponent}
         displayName={displayName}
         backgroundColor={backgroundColor}
         fontColor={fontColor}
-        hideIcon={hideIcon}
+        hideIcon={noIcon}
         pill={pill}
       />
     </Link>

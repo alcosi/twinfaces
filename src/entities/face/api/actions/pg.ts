@@ -31,7 +31,6 @@ async function fetchPGFace<T>({
       query: {
         twinId,
         lazyRelation: false,
-        showFaceMode: "DETAILED",
         ...query,
       },
     },
@@ -53,9 +52,6 @@ export async function fetchPG001Face(
   return fetchPGFace<FacePG001>({
     faceId,
     endpoint: "/private/face/pg001/{faceId}/v1",
-    query: {
-      showFacePG001WidgetCollectionMode: "SHOW",
-    },
     twinId,
   });
 }
@@ -67,10 +63,6 @@ export async function fetchPG002Face(
   return fetchPGFace<FacePG002>({
     faceId,
     endpoint: "/private/face/pg002/{faceId}/v1",
-    query: {
-      showFacePG002TabCollectionMode: "SHOW",
-      showFacePG002TabWidgetCollectionMode: "SHOW",
-    },
     twinId,
   });
 }

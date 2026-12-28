@@ -31,8 +31,10 @@ export async function fetchSidebarFace(): Promise<FaceNB001> {
  *
  * A broken breadcrumbs config fails the whole response on the backend (e.g.
  * 12602, a required twin pointer with no target): then the navbar is loaded
- * again without breadcrumbs, keeping the twin-level menu; the active item is
- * found by the `targetTwinId` fallback.
+ * again without the breadcrumb twins, keeping the twin-level menu; the active
+ * item is found by the `targetTwinId` fallback. Since TWINS-981 the backend
+ * always serves the breadcrumbs themselves, so the retry helps only when the
+ * failure came from their twins.
  */
 export async function fetchTwinNavbarFace(
   navbarFaceId: string,
@@ -71,15 +73,14 @@ const fetchNavbarFaceCached = cache(
           query: {
             twinId,
             lazyRelation: false,
-            showFaceMode: "DETAILED",
-            showFaceNB001MenuItemCollectionMode: "SHOW",
-            showFaceNB001BreadcrumbsCollectionMode: withBreadcrumbs
-              ? "SHOW"
-              : "HIDE",
+            // The menu and the breadcrumbs always come as full objects
+            // (TWINS-981); only the twins behind the crumbs are optional.
             // DETAILED carries `twinClassId` next to `mainAlias`: PAGE twins
             // get the short route `/{alias}`.
             showFaceNB001MenuItem2TwinMode: "DETAILED",
-            showFaceNB001BreadcrumbsItem2TwinMode: "DETAILED",
+            showFaceNB001BreadcrumbsItem2TwinMode: withBreadcrumbs
+              ? "DETAILED"
+              : "HIDE",
           },
         },
       }

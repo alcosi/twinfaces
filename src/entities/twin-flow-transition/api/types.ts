@@ -44,7 +44,8 @@ export type TwinFlowTransitionCreate =
 export type TwinFlowTransitionUpdate =
   components["schemas"]["TransitionUpdateV1"];
 
-export type FaceWT001ButtonV1 = components["schemas"]["FaceWT001ColumnV1"];
+export type FaceWT001ButtonV1 =
+  components["schemas"]["FaceConfigWT001ColumnV1"];
 
 export type TwinFlowTransitionFilterKeys =
   | "idList"

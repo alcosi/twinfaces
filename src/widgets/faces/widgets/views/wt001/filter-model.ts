@@ -46,6 +46,7 @@ function toFilter(
     label: filter.label || field?.name || field?.key || fieldId,
     twinClassFieldId: fieldId,
     searchId: filter.searchId,
+    searchParams: filter.searchParams,
     field,
     chainFilters: filter.chainFilterForm
       ? toFormFilters(filter.chainFilterForm, fieldMap)

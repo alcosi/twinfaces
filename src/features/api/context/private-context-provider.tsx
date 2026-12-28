@@ -132,6 +132,7 @@ import {
   ValidatorSetApi,
   createValidatorSetApi,
 } from "@/entities/validator-set";
+import { WorklogApi, createWorklogApi } from "@/entities/worklog";
 import { ApiSettings, PrivateApiContext, TwinsAPI } from "@/shared/api";
 import { LoadingOverlay } from "@/shared/ui";
 
@@ -187,6 +188,7 @@ export interface PrivateApiContextProps {
   statusTrigger: StatusTriggerApi;
   system: SystemApi;
   history: HistoryApi;
+  worklog: WorklogApi;
 }
 
 export function PrivateApiContextProvider({
@@ -254,6 +256,7 @@ export function PrivateApiContextProvider({
         statusTrigger: createStatusTriggerApi(settings),
         system: createSystemApi(settings),
         history: createHistoryApi(settings),
+        worklog: createWorklogApi(settings),
       }
     : ({} as PrivateApiContextProps);
 

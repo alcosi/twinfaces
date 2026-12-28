@@ -66,9 +66,13 @@ export const SELF_FIELD_MAP: Record<TwinSelfFieldId, TwinSelfFieldMeta> = {
   "00000000-0000-0000-0011-000000000009": {
     key: "headTwinId",
     descriptor: FieldDescriptorSelectSharedInHeadV1,
-    renderPreview: (twin, { disabled }) => {
+    renderPreview: (twin, { disabled, displayMode }) => {
       return twin.headTwin ? (
-        <TwinResourceLink data={twin.headTwin as Twin} disabled={disabled} />
+        <TwinResourceLink
+          data={twin.headTwin as Twin}
+          disabled={disabled}
+          displayMode={displayMode}
+        />
       ) : (
         twin.headTwinId
       );

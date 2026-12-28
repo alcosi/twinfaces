@@ -34,6 +34,17 @@ export type TwinFieldEditorProps = {
   className?: string;
   disabled?: boolean;
   editable?: boolean;
+  /**
+   * How to render the value (TWINS-987): a face config string, read together
+   * with the field type. Absent or unknown: the type's default rendering.
+   */
+  displayMode?: string;
+  /** Overrides the route-based edit permission of the in-place editor. */
+  canUpdate?: boolean;
+  /** Table-cell editor: the buttons float, the row keeps its height. */
+  compact?: boolean;
+  /** Shown, muted, in place of an empty editable value (e.g. "Add date"). */
+  placeholder?: string;
 };
 
 export function TwinFieldEditor({
@@ -48,6 +59,10 @@ export function TwinFieldEditor({
   className,
   disabled,
   editable = false,
+  displayMode,
+  canUpdate,
+  compact,
+  placeholder,
 }: TwinFieldEditorProps) {
   const { updateTwin } = useTwinUpdate();
   const router = useRouter();
@@ -65,8 +80,14 @@ export function TwinFieldEditor({
     field.descriptor.fieldType === "booleanV1";
 
   function renderPreview() {
+    if (placeholder && isEmptyFieldValue(field.value)) {
+      return (
+        <span className="text-muted-foreground truncate">{placeholder}</span>
+      );
+    }
+
     if (selfFieldRenderPreview) {
-      return selfFieldRenderPreview(hydratedTwin, { disabled });
+      return selfFieldRenderPreview(hydratedTwin, { disabled, displayMode });
     }
 
     return (
@@ -74,6 +95,7 @@ export function TwinFieldEditor({
         field={field}
         disabled={disabled}
         editable={editable}
+        displayMode={displayMode}
         onChange={handleOnSubmit}
       />
     );
@@ -121,9 +143,17 @@ export function TwinFieldEditor({
           renderPreview={renderPreview}
           schema={schema ?? z.string().min(1)}
           onSubmit={handleOnSubmit}
+          canUpdate={canUpdate}
+          compact={compact}
           className={cn(className, staticFieldClassName)}
         />
       )}
     </div>
   );
+}
+
+function isEmptyFieldValue(value: TwinFieldUI["value"]) {
+  if (Array.isArray(value)) return value.length === 0;
+  if (typeof value === "string") return value.trim() === "";
+  return value == null;
 }

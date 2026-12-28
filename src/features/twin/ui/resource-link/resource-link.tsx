@@ -13,21 +13,51 @@ import { Avatar, ResourceLink } from "@/shared/ui";
 import { TwinIcon } from "../twin-icon";
 import { TwinResourceTooltip } from "./tooltip";
 
+/**
+ * How a twin link reads (TWINS-987 `displayMode`, FE-owned vocabulary).
+ * Unknown or absent: the default label.
+ */
+export type TwinLinkDisplayMode = "NAME" | "MAIN_ALIAS" | "MAIN_ALIAS_NAME";
+
 type Props = {
   data: Twin;
   disabled?: boolean;
   withTooltip?: boolean;
+  /** The face config's `displayMode` for this value. */
+  displayMode?: string;
 };
 
-/** The twin's main alias; its name, then a short id when it has none. */
-function getTwinLinkLabel({ mainAlias, name, id }: Twin): string {
-  if (isPopulatedString(mainAlias)) return mainAlias;
-  if (isPopulatedString(name)) return name;
+/**
+ * The label of a twin link. By default the main alias, else the name; a
+ * display mode picks the name, the alias, or both. A missing part falls back
+ * to the default, and a twin with neither shows a short id.
+ */
+export function getTwinLinkLabel(twin: Twin, displayMode?: string): string {
+  const { mainAlias, name, id } = twin;
+  const alias = isPopulatedString(mainAlias) ? mainAlias : undefined;
+  const title = isPopulatedString(name) ? name : undefined;
 
-  return id ? shortenUUID(id) : "N/A";
+  switch (displayMode as TwinLinkDisplayMode | undefined) {
+    case "NAME":
+      if (title) return title;
+      break;
+    case "MAIN_ALIAS":
+      if (alias) return alias;
+      break;
+    case "MAIN_ALIAS_NAME":
+      if (alias && title) return `${alias} ${title}`;
+      break;
+  }
+
+  return alias ?? title ?? (id ? shortenUUID(id) : "N/A");
 }
 
-export function TwinResourceLink({ data, disabled, withTooltip }: Props) {
+export function TwinResourceLink({
+  data,
+  disabled,
+  withTooltip,
+  displayMode,
+}: Props) {
   // Outside the admin area (/core) a twin opens on its user-facing page.
   const pathname = usePathname();
   const { resolvedTheme } = useTheme();
@@ -48,6 +78,12 @@ export function TwinResourceLink({ data, disabled, withTooltip }: Props) {
           ? () => <Avatar url={iconUrl} size="sm" unoptimized />
           : TwinIcon
       }
+      // User area: the twin's own icon only, no class or generic fallback.
+      userAreaIcon={
+        data.iconUrl
+          ? () => <Avatar url={data.iconUrl!} size="sm" unoptimized />
+          : undefined
+      }
       data={data}
       disabled={disabled}
       renderTooltip={
@@ -57,7 +93,7 @@ export function TwinResourceLink({ data, disabled, withTooltip }: Props) {
             )
           : undefined
       }
-      getDisplayName={getTwinLinkLabel}
+      getDisplayName={(twin) => getTwinLinkLabel(twin, displayMode)}
       userAreaLink
       link={link}
     />

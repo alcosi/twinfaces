@@ -29,6 +29,12 @@ export function DatalistOptionResourceLink({
       IconComponent={
         iconUrl ? () => <Avatar url={iconUrl} size="sm" unoptimized /> : Option
       }
+      // User area: the option's own icon only, no generic one.
+      userAreaIcon={
+        iconUrl
+          ? () => <Avatar url={iconUrl} size="sm" unoptimized />
+          : undefined
+      }
       data={data}
       disabled={disabled}
       renderTooltip={

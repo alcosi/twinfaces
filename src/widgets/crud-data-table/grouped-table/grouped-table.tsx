@@ -131,6 +131,11 @@ type GroupedTableProps<TData extends DataTableRow<TData>, TValue> = {
   columnManager?: ReactNode;
   sort?: SortV1;
   onSortChange?: (sort: SortV1 | undefined) => void;
+  /**
+   * Controls at the end of a group row (e.g. "+" to create a row in that
+   * group), given the path down to and including the group.
+   */
+  renderGroupActions?: (path: GroupPathStep[]) => ReactNode;
 };
 
 type GroupTreeContextValue<TData extends DataTableRow<TData>> = {
@@ -142,6 +147,7 @@ type GroupTreeContextValue<TData extends DataTableRow<TData>> = {
   onRowClick?: (row: TData) => void;
   getRowHref?: (row: TData) => string | undefined;
   colSpan: number;
+  renderGroupActions?: (path: GroupPathStep[]) => ReactNode;
   /** The scroll container, observed for infinite loading. */
   scrollRoot: HTMLElement | null;
   registry: GroupRegistry;
@@ -175,6 +181,7 @@ function GroupedTableInternal<TData extends DataTableRow<TData>, TValue>(
     columnManager,
     sort,
     onSortChange,
+    renderGroupActions,
   }: GroupedTableProps<TData, TValue>,
   ref: ForwardedRef<DataTableHandle>
 ) {
@@ -242,6 +249,7 @@ function GroupedTableInternal<TData extends DataTableRow<TData>, TValue>(
       onRowClick,
       getRowHref,
       colSpan,
+      renderGroupActions,
       scrollRoot,
       registry,
     }),
@@ -254,6 +262,7 @@ function GroupedTableInternal<TData extends DataTableRow<TData>, TValue>(
       onRowClick,
       getRowHref,
       colSpan,
+      renderGroupActions,
       scrollRoot,
       registry,
     ]
@@ -354,12 +363,14 @@ function GroupRowContent({
   fieldLabel,
   label,
   count,
+  actions,
 }: {
   open: boolean;
   expandable?: boolean;
   fieldLabel: string;
   label: ReactNode;
   count: number;
+  actions?: ReactNode;
 }) {
   return (
     <div className="flex items-center gap-2">
@@ -381,6 +392,15 @@ function GroupRowContent({
         {label}
       </span>
       <Badge variant="secondary">{count}</Badge>
+      {actions && (
+        // Their clicks act on their own, they do not toggle the group.
+        <span
+          className="ml-auto flex items-center"
+          onClick={(event) => event.stopPropagation()}
+        >
+          {actions}
+        </span>
+      )}
     </div>
   );
 }
@@ -395,7 +415,7 @@ function GroupNode({
   bucket: GroupBucket;
   path: GroupPathStep[];
 }) {
-  const { fields, colSpan, registry } = useGroupTree();
+  const { fields, colSpan, registry, renderGroupActions } = useGroupTree();
   const id = useId();
   const [open, setOpen] = useState(false);
   const toggle = useCallback(() => setOpen((prev) => !prev), []);
@@ -448,6 +468,7 @@ function GroupNode({
             fieldLabel={field.label}
             label={bucket.label}
             count={bucket.count}
+            actions={renderGroupActions?.(childPath)}
           />
         </TableCell>
       </TableRow>

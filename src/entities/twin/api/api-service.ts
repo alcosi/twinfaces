@@ -145,6 +145,8 @@ export function createTwinApi(settings: ApiSettings) {
           showAttachment2TwinMode: "DETAILED",
           showTwin2AttachmentMode: "DETAILED",
           showTwin2AttachmentCollectionMode: "FROM_FIELDS",
+          // EDIT among a row's actions lets its cells be edited in place.
+          showTwinActionMode: "SHOW",
         },
         path,
       },
