@@ -18,7 +18,7 @@ export type TwinSelfFieldMeta = {
   descriptor?: FieldDescriptor;
   renderPreview?: (
     twin: Twin_HYDRATED,
-    options: { disabled?: boolean }
+    options: { disabled?: boolean; displayMode?: string }
   ) => ReactNode;
   className?: string;
 };

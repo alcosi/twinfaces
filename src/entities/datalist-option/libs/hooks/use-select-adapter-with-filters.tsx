@@ -11,6 +11,7 @@ import {
   DataListOptionV1,
   useDatalistOptionSearch,
 } from "../../api";
+import { DatalistOptionItem } from "../option-item";
 
 export function useDatalistOptionSelectAdapterWithFilters(): SelectAdapterWithFilters<
   DataListOptionV1,
@@ -62,7 +63,11 @@ export function useDatalistOptionSelectAdapterWithFilters(): SelectAdapterWithFi
   }
 
   function renderItem(item: DataListOptionV1 | string) {
-    return isPopulatedString(item) ? item : item.name;
+    return isPopulatedString(item) ? (
+      item
+    ) : (
+      <DatalistOptionItem option={item} />
+    );
   }
 
   return {

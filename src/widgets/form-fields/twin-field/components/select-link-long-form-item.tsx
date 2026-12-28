@@ -7,6 +7,7 @@ import { useValidTwinsForLinkSelectAdapter as useByTwinClassIdAdapter } from "@/
 import { Twin } from "@/entities/twin/server";
 import { isPopulatedArray, isPopulatedString } from "@/shared/libs";
 
+import { useKnownFieldObjects } from "../known-objects";
 import { TwinFieldFormItemProps } from "../twin-field-item";
 
 type Props = FormItemProps &
@@ -26,6 +27,7 @@ export function TwinFieldSelectLinkLongFormItem({
   const adapter = twinId
     ? useByTwinIdAdapter({ twinId, linkId })
     : useByTwinClassIdAdapter({ twinClassId, linkId });
+  const known = useKnownFieldObjects();
 
   // Multi-valued fields are stored as one comma-separated string of ids.
   const handleOnSelect = (selected?: unknown) => {
@@ -44,7 +46,7 @@ export function TwinFieldSelectLinkLongFormItem({
   return (
     <ComboboxFormItem
       {...props}
-      getById={adapter.getById}
+      getById={known.twin(adapter.getById)}
       getItems={adapter.getItems}
       getItemsPaginated={adapter.getItemsPaginated}
       renderItem={adapter.renderItem}

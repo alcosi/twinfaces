@@ -25,7 +25,7 @@ type Props = {
 };
 
 export function TabsLayout({ tabs, rightSlot, nested = false }: Props) {
-  const hashKey = nested ? "" : window.location.hash.slice(1);
+  const hashKey = nested ? "" : getHashKey();
   const defaultActiveTab =
     isPopulatedString(hashKey) && tabs.some((tab) => tab.key === hashKey)
       ? hashKey
@@ -40,7 +40,7 @@ export function TabsLayout({ tabs, rightSlot, nested = false }: Props) {
   }, [tabs, nested]);
 
   function handleHashChange() {
-    const hashKey = window.location.hash.slice(1);
+    const hashKey = getHashKey();
 
     if (tabs.find((tab) => tab.key === hashKey)) {
       setActiveTab(hashKey);
@@ -112,6 +112,21 @@ export function TabsLayout({ tabs, rightSlot, nested = false }: Props) {
       ))}
     </Tabs>
   );
+}
+
+/**
+ * The tab key in the URL hash. The browser keeps the hash percent-encoded, so
+ * a key in another script ("зависимости_задачи" from a localized title) reads
+ * back as "%D0%B7…" and has to be decoded to match its tab.
+ */
+function getHashKey(): string {
+  const raw = window.location.hash.slice(1);
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    // A malformed escape: compare it as it is.
+    return raw;
+  }
 }
 
 const TRIGGER_CLASS_NAME = cn(

@@ -37,6 +37,18 @@ export function TwinClassStatusResourceLink({
   return (
     <ResourceLink
       IconComponent={() => Icon}
+      // User area: the status colour only.
+      userAreaIcon={
+        data.backgroundColor
+          ? () => (
+              <Square
+                className="h-4 w-4"
+                fill={data.backgroundColor}
+                stroke={data.backgroundColor}
+              />
+            )
+          : undefined
+      }
       data={data}
       disabled={disabled}
       pill

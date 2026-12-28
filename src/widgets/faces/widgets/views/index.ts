@@ -8,3 +8,5 @@ export * from "./wt007";
 export * from "./wt008";
 export * from "./wt010";
 export * from "./wt011";
+export * from "./wt012";
+export * from "./wt013";

@@ -14,6 +14,8 @@ type Props = {
   className?: string | string[];
   widgets: Widget[];
   twinId?: string;
+  /** Off where another container on the page already shows the button. */
+  showAdminButton?: boolean;
 };
 
 export async function WidgetsContainer({
@@ -21,10 +23,13 @@ export async function WidgetsContainer({
   className,
   widgets,
   twinId,
+  showAdminButton = true,
 }: Props) {
-  const isAdmin = await isAuthUserGranted({
-    permission: KEY_TO_ID_PERMISSION_MAP.DOMAIN_MANAGE,
-  });
+  const isAdmin =
+    showAdminButton &&
+    (await isAuthUserGranted({
+      permission: KEY_TO_ID_PERMISSION_MAP.DOMAIN_MANAGE,
+    }));
 
   return (
     <section data-face-id={faceId}>

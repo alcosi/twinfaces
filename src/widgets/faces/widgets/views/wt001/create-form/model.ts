@@ -37,6 +37,8 @@ export type WT001CreateFormFieldModel = {
   chainForm?: WT001CreateFormModel;
   /** Configured search that fills the field's drop-down. */
   searchId?: string;
+  /** Its context, re-sent as `params` exactly as the config delivers it. */
+  searchParams?: Record<string, string>;
   /**
    * The fields of the filter form bound to the field: the panel that narrows
    * its drop-down, as the table's filters do.
@@ -54,6 +56,22 @@ export type WT001CreateFormModel = {
 /** The form-state key of a field; row ids are UUIDs, so they get a prefix. */
 export function createFieldName(field: WT001CreateFormFieldModel) {
   return `f_${field.id}`;
+}
+
+/**
+ * Form-state key of the twin whose group the create was started from (the
+ * grouped view by head): it is sent as the head whatever the head row's mode.
+ */
+export const GROUP_HEAD_NAME = "__groupHeadTwinId";
+
+/** The form's head row — the one on the base field `base_head`. */
+export function findHeadField(form: WT001CreateFormModel) {
+  return form.fields.find(
+    (field) =>
+      TWIN_SELF_FIELD_ID_TO_KEY_MAP[
+        field.twinClassFieldId as TwinSelfFieldId
+      ] === "headTwinId"
+  );
 }
 
 /** Resolves the face config of the create forms against its related objects. */
@@ -101,6 +119,7 @@ function toCreateForm(
             ? toCreateForm(row.chainCreateForm, fieldMap, classMap)
             : undefined,
           searchId: row.searchId,
+          searchParams: row.searchParams,
           chainFilters: row.chainFilterForm
             ? toFormFilters(row.chainFilterForm, fieldMap)
             : undefined,
@@ -188,6 +207,13 @@ export function buildCreateTwinBody(
     }
 
     fields[field.field?.key ?? field.twinClassFieldId] = value;
+  }
+
+  // Created from a head group: the group's twin is the head, in place of the
+  // head row's preset — for a form that has a head row at all.
+  const groupHead = toValue(values[GROUP_HEAD_NAME]);
+  if (isPopulatedString(groupHead) && findHeadField(form)) {
+    body.headTwinId = groupHead;
   }
 
   return Object.keys(fields).length ? { ...body, fields } : body;

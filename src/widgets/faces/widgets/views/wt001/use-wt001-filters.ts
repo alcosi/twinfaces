@@ -29,6 +29,11 @@ export type WT001Filter = {
   twinClassFieldId: string;
   /** Configured search that fills the drop-down; none for scalar fields. */
   searchId?: string;
+  /**
+   * The context of that search, re-sent as its `params` exactly as the config
+   * delivers it (TWINS-990): the FE never assembles search params itself.
+   */
+  searchParams?: Record<string, string>;
   /** The class field behind the filter; absent for base twin fields. */
   field?: TwinClassField;
   /**
@@ -60,13 +65,7 @@ type FilterBinding = {
  * the table's configured search. Each filter comes from the widget config —
  * nothing is derived from the columns.
  */
-export function useWT001Filters({
-  filters,
-  searchParams,
-}: {
-  filters: WT001Filter[];
-  searchParams?: Record<string, string>;
-}) {
+export function useWT001Filters({ filters }: { filters: WT001Filter[] }) {
   const userAdapter = useUserConfiguredSelectAdapterFactory();
   const statusAdapter = useTwinStatusConfiguredSelectAdapterFactory();
   const optionAdapter = useDatalistOptionConfiguredSelectAdapterFactory();
@@ -200,7 +199,7 @@ export function useWT001Filters({
 
     function bindSelfField(
       key: TwinSelfFieldKey,
-      { label, searchId }: WT001Filter
+      { label, searchId, searchParams }: WT001Filter
     ): FilterBinding | undefined {
       switch (key) {
         case "id":
@@ -249,21 +248,28 @@ export function useWT001Filters({
             },
           };
         case "statusId": {
-          const adapter = statusAdapter(searchId) as SelectAdapter<unknown>;
+          const adapter = statusAdapter(
+            searchId,
+            searchParams
+          ) as SelectAdapter<unknown>;
           return {
             info: picker(label, adapter),
             apply: setList("statusIdList", adapter),
           };
         }
         case "assignerUserId": {
-          const adapter = userAdapter(searchId) as SelectAdapter<unknown>;
+          const adapter = userAdapter(searchId, {
+            params: searchParams,
+          }) as SelectAdapter<unknown>;
           return {
             info: picker(label, adapter),
             apply: setList("assignerUserIdList", adapter),
           };
         }
         case "authorUserId": {
-          const adapter = userAdapter(searchId) as SelectAdapter<unknown>;
+          const adapter = userAdapter(searchId, {
+            params: searchParams,
+          }) as SelectAdapter<unknown>;
           return {
             info: picker(label, adapter),
             apply: setList("createdByUserIdList", adapter),
@@ -283,7 +289,10 @@ export function useWT001Filters({
         case "twinClassId": {
           // The configured twin-class search narrows the options (e.g. to
           // document types); without one, or when it fails, every class.
-          const adapter = twinClassAdapter(searchId) as SelectAdapter<unknown>;
+          const adapter = twinClassAdapter(
+            searchId,
+            searchParams
+          ) as SelectAdapter<unknown>;
           return {
             info: picker(label, adapter),
             apply: setList("twinClassIdList", adapter),
@@ -292,7 +301,10 @@ export function useWT001Filters({
         case "tags":
         case "markers":
         case "flavorDataListOptionId": {
-          const adapter = optionAdapter({ searchId }) as SelectAdapter<unknown>;
+          const adapter = optionAdapter({
+            searchId,
+            params: searchParams,
+          }) as SelectAdapter<unknown>;
           const narrowKey = (
             {
               tags: "tagDataListOptionIdList",
@@ -313,6 +325,7 @@ export function useWT001Filters({
     function bindClassField({
       label,
       searchId,
+      searchParams,
       field,
     }: WT001Filter): FilterBinding | undefined {
       const fieldType = field?.descriptor?.fieldType as string | undefined;
@@ -375,6 +388,7 @@ export function useWT001Filters({
           // come from the field's own list, not from every list there is.
           const adapter = optionAdapter({
             searchId,
+            params: searchParams,
             dataListId: (
               field?.descriptor as { dataListId?: string } | undefined
             )?.dataListId,
@@ -391,7 +405,9 @@ export function useWT001Filters({
         }
         case "selectUserV1":
         case "selectUserLongV1": {
-          const adapter = userAdapter(searchId) as SelectAdapter<unknown>;
+          const adapter = userAdapter(searchId, {
+            params: searchParams,
+          }) as SelectAdapter<unknown>;
           return {
             info: picker(label, adapter),
             condition: (value) => {
@@ -425,7 +441,6 @@ export function useWT001Filters({
     }
   }, [
     filters,
-    searchParams,
     userAdapter,
     statusAdapter,
     optionAdapter,

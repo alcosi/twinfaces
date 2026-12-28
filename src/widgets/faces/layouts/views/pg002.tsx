@@ -42,13 +42,29 @@ export async function PG002({ pageFaceId, twinId }: PGFaceProps) {
     );
   }
 
-  const tabsItems = toTabs(pageResult.data.tabs, twinId, false);
+  const page = pageResult.data;
+  const tabsItems = toTabs(page.tabs, twinId, false);
+  const hasTabs = isPopulatedArray(tabsItems);
 
-  return isPopulatedArray(tabsItems) ? (
-    <Suspense fallback={<TabSkeleton />}>
-      <TabsLayout tabs={tabsItems} />
-    </Suspense>
-  ) : null;
+  return (
+    <>
+      {/* Page-level widgets (TWINS-981) sit above the tabs, whichever is
+          open. The tabs carry the admin button; without tabs, these do. */}
+      {isPopulatedArray<Widget>(page.widgets) && (
+        <WidgetsContainer
+          faceId={pageFaceId}
+          widgets={page.widgets}
+          twinId={twinId}
+          showAdminButton={!hasTabs}
+        />
+      )}
+      {hasTabs && (
+        <Suspense fallback={<TabSkeleton />}>
+          <TabsLayout tabs={tabsItems} />
+        </Suspense>
+      )}
+    </>
+  );
 }
 
 type FacePG002Tab = NonNullable<FacePG002["tabs"]>[number];

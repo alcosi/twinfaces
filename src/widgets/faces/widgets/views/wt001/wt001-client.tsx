@@ -1,14 +1,16 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { ComponentProps } from "react";
 
 import { FaceWT001 } from "@/entities/face";
 import { TwinClassField } from "@/entities/twin-class-field";
 import { buildTwinUrl } from "@/entities/twin/libs/url";
 import { Twin_DETAILED } from "@/entities/twin/server";
+import { InPlaceEditContextProvider } from "@/features/inPlaceEdit";
 
+import { KnownFieldObjectsProvider } from "../../../../form-fields";
 import { TwinsTable, TwinsTableGroupField } from "../../../../tables";
-import { WT001SearchParamsContext } from "./create-form/create-form-fields";
 import type { WT001CreateFormModel } from "./create-form/model";
 import { useWT001CreateSheet } from "./create-form/use-create-sheet";
 import { WT001Filter, useWT001Filters } from "./use-wt001-filters";
@@ -32,6 +34,8 @@ type WT001ClientProps = {
   isAdmin: boolean;
   searchId?: string;
   searchParams?: Record<string, string>;
+  /** The twins, users and options behind the create forms' presets. */
+  presetObjects?: ComponentProps<typeof KnownFieldObjectsProvider>["objects"];
 };
 
 export function WT001Client({
@@ -47,12 +51,10 @@ export function WT001Client({
   isAdmin,
   searchId,
   searchParams,
+  presetObjects,
 }: WT001ClientProps) {
   const router = useRouter();
-  const filterPanel = useWT001Filters({
-    filters: filters ?? NO_FILTERS,
-    searchParams,
-  });
+  const filterPanel = useWT001Filters({ filters: filters ?? NO_FILTERS });
   const createSheet = useWT001CreateSheet(createForms);
 
   // Straight to the canonical URL (alias), as the menu does: through
@@ -63,25 +65,29 @@ export function WT001Client({
   }
 
   return (
-    // The pickers of the create forms run the table's configured searches too.
-    <WT001SearchParamsContext.Provider value={searchParams}>
-      <TwinsTable
-        title={title}
-        baseTwinClassId={baseTwinClassId}
-        twinClassFields={twinClassFields}
-        enabledColumns={enabledColumns}
-        filterPanel={filters ? filterPanel : undefined}
-        groupFields={groupFields}
-        defaultGroupFieldIds={defaultGroupFieldIds}
-        defaultViewMode={defaultViewMode}
-        createSheet={createSheet}
-        showCreateButton={Boolean(createSheet)}
-        resourceNavigationEnabled={isAdmin}
-        searchId={searchId}
-        searchParams={searchParams}
-        onRowClick={handleRowClick}
-        getRowHref={(row) => buildTwinUrl(row)}
-      />
-    </WT001SearchParamsContext.Provider>
+    // One cell editor open at a time across the table.
+    <KnownFieldObjectsProvider objects={presetObjects}>
+      <InPlaceEditContextProvider>
+        <TwinsTable
+          title={title}
+          baseTwinClassId={baseTwinClassId}
+          twinClassFields={twinClassFields}
+          enabledColumns={enabledColumns}
+          filterPanel={filters ? filterPanel : undefined}
+          groupFields={groupFields}
+          defaultGroupFieldIds={defaultGroupFieldIds}
+          defaultViewMode={defaultViewMode}
+          createSheet={createSheet}
+          showCreateButton={Boolean(createSheet)}
+          resourceNavigationEnabled={isAdmin}
+          searchId={searchId}
+          searchParams={searchParams}
+          onRowClick={handleRowClick}
+          getRowHref={(row) => buildTwinUrl(row)}
+          // Jira-style: editable cells edit in place, the rest open the twin.
+          inlineEdit
+        />
+      </InPlaceEditContextProvider>
+    </KnownFieldObjectsProvider>
   );
 }

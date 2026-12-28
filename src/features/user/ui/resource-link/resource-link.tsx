@@ -35,6 +35,14 @@ export const UserResourceLink = ({
           <UserIcon className="h-4 w-4" />
         )
       }
+      // User area: the avatar only.
+      userAreaIcon={
+        !hideAvatar && isPopulatedString(data.avatar)
+          ? () => (
+              <Avatar url={data.avatar!} size="sm" className="rounded-full" />
+            )
+          : undefined
+      }
       data={data}
       disabled={disabled}
       renderTooltip={

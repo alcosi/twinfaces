@@ -130,10 +130,13 @@ export function createTwinStatusApi(settings: ApiSettings) {
   // statuses match, `narrow` only cuts its result further.
   function searchConfigured({
     searchId,
+    params,
     narrow,
     pagination,
   }: {
     searchId: string;
+    /** The search context, passed on as the config delivers it. */
+    params?: Record<string, string>;
     narrow?: TwinStatusFilters;
     pagination: PaginationState;
   }) {
@@ -148,7 +151,7 @@ export function createTwinStatusApi(settings: ApiSettings) {
           limit: pagination.pageSize,
         },
       },
-      body: { narrow },
+      body: { params, narrow },
     });
   }
 

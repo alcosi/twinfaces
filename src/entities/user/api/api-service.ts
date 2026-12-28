@@ -145,10 +145,13 @@ export function createUserApi(settings: ApiSettings) {
   // match, `narrow` only cuts its result further.
   function searchConfigured({
     searchId,
+    params,
     narrow,
     pagination,
   }: {
     searchId: string;
+    /** The search context, passed on as the config delivers it. */
+    params?: Record<string, string>;
     narrow?: components["schemas"]["UserSearchV1"];
     pagination: PaginationState;
   }) {
@@ -163,7 +166,7 @@ export function createUserApi(settings: ApiSettings) {
           limit: pagination.pageSize,
         },
       },
-      body: { narrow },
+      body: { params, narrow },
     });
   }
 

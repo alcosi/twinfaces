@@ -74,6 +74,7 @@ export async function WT011({ twinId, widget, className }: WidgetFaceProps) {
       required: classField?.required ?? false,
       widthWeight: dto.widthWeight,
       styleClasses: dto.styleClasses,
+      displayMode: dto.displayMode,
       field,
       editable: field?.editable === true && !!field.descriptor,
     };

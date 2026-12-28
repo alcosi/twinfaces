@@ -30,6 +30,8 @@ const STICKY_OFFSET_PX = 128;
 type Props = {
   title: string;
   searchId: string;
+  /** The search context, re-sent as is (TWINS-990). */
+  searchParams?: Record<string, string>;
   twinId: string;
   canComment: boolean;
 };
@@ -40,7 +42,13 @@ type DayGroup = {
   comments: Comment_DETAILED[];
 };
 
-export function WT008Client({ title, searchId, twinId, canComment }: Props) {
+export function WT008Client({
+  title,
+  searchId,
+  searchParams,
+  twinId,
+  canComment,
+}: Props) {
   const { searchCommentsConfigured } = useCommentSearchConfigured();
   const [comments, setComments] = useState<Comment_DETAILED[]>([]);
   const [total, setTotal] = useState(0);
@@ -59,7 +67,7 @@ export function WT008Client({ title, searchId, twinId, canComment }: Props) {
       try {
         const result = await searchCommentsConfigured({
           searchId,
-          params: { twinId },
+          params: searchParams,
           // The timeline groups by day newest first, so the pages must come
           // in that order too.
           sorts: [{ sortField: "createdAt", sortDirection: "DESC" }],
@@ -76,7 +84,7 @@ export function WT008Client({ title, searchId, twinId, canComment }: Props) {
         setLoading(false);
       }
     },
-    [searchCommentsConfigured, searchId, twinId]
+    [searchCommentsConfigured, searchId, searchParams]
   );
 
   useEffect(() => {

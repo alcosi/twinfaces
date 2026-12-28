@@ -10,9 +10,9 @@ import { WT008Client } from "./wt008-client";
  * WT008 — comments of a twin as a list of cards.
  *
  * Comments come from the backend-configured comment search
- * (`twinCommentSearchId`); the twin the widget points to is passed to it as the
- * `twinId` search param, the same way configured twin searches receive theirs.
- * Users with the COMMENT action on that twin also get a field to add one.
+ * (`twinCommentSearchId`) with its ready context (`twinCommentSearchParams`,
+ * re-sent as is: the pointed-twin restriction is already inside). Users with
+ * the COMMENT action on that twin also get a field to add one.
  */
 export async function WT008({ twinId, widget, className }: WidgetFaceProps) {
   const result = await safe(
@@ -27,8 +27,14 @@ export async function WT008({ twinId, widget, className }: WidgetFaceProps) {
     );
   }
 
-  const { id, label, pointedTwinId, twinCommentSearchId, styleClasses } =
-    result.data.widget;
+  const {
+    id,
+    label,
+    pointedTwinId,
+    twinCommentSearchId,
+    twinCommentSearchParams,
+    styleClasses,
+  } = result.data.widget;
   const commentTwinId = pointedTwinId ?? twinId;
 
   // A comment can be added only when the current user has COMMENT among the
@@ -53,6 +59,7 @@ export async function WT008({ twinId, widget, className }: WidgetFaceProps) {
       <WT008Client
         title={label || "Comments"}
         searchId={twinCommentSearchId}
+        searchParams={twinCommentSearchParams}
         twinId={commentTwinId}
         canComment={canComment}
       />

@@ -26,6 +26,8 @@ export type WT011ClientField = {
   required: boolean;
   widthWeight?: number;
   styleClasses?: string[];
+  /** How to render the value (TWINS-987), read with the field type. */
+  displayMode?: string;
   /** Missing when the field could not be resolved on the twin. */
   field?: TwinFieldUI;
   editable: boolean;
@@ -208,6 +210,7 @@ export function WT011Client({
             twin={twin}
             relatedObjects={relatedObjects}
             field={item.field}
+            displayMode={item.displayMode}
             // In view mode editable fields are edited one by one in place; in
             // edit mode the form owns them, the rest stay display-only.
             editable={inlineEditable}

@@ -9,6 +9,7 @@ import {
 } from "@/shared/libs";
 
 import { DataListOptionV1, useDatalistOptionSearch } from "../../api";
+import { DatalistOptionItem } from "../option-item";
 
 /**
  * Builds option pickers backed by a configured option search (`searchId`), or
@@ -17,13 +18,15 @@ import { DataListOptionV1, useDatalistOptionSearch } from "../../api";
  */
 export function useDatalistOptionConfiguredSelectAdapterFactory(): (args: {
   searchId?: string;
+  /** The search context, passed on as the config delivers it. */
+  params?: Record<string, string>;
   dataListId?: string;
 }) => SelectAdapter<DataListOptionV1> {
   const api = useContext(PrivateApiContext);
   const { searchDatalistOptions } = useDatalistOptionSearch();
 
   return useCallback(
-    ({ searchId, dataListId }) => {
+    ({ searchId, params, dataListId }) => {
       const nameLike = (query: string) =>
         isPopulatedString(query) ? [wrapWithPercent(query)] : undefined;
 
@@ -33,6 +36,7 @@ export function useDatalistOptionConfiguredSelectAdapterFactory(): (args: {
               const { data, error } = await api.datalistOption.searchConfigured(
                 {
                   searchId,
+                  params,
                   pagination,
                   narrow: { optionI18nLikeList: nameLike(query) },
                 }
@@ -54,7 +58,7 @@ export function useDatalistOptionConfiguredSelectAdapterFactory(): (args: {
         getById: async (id) =>
           (await searchDatalistOptions({ filters: { idList: [id] } })).data[0],
         getItemKey: (option) => option.id ?? "",
-        renderItem: (option) => option.name ?? option.id ?? "",
+        renderItem: (option) => <DatalistOptionItem option={option} />,
       });
     },
     [api, searchDatalistOptions]

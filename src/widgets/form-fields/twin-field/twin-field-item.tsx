@@ -31,6 +31,7 @@ import {
   TwinFieldSelectLinkLongFormItem,
   TwinFieldTextFormItem,
 } from "./components";
+import { useKnownFieldObjects } from "./known-objects";
 
 export type TwinFieldFormItemProps = {
   descriptor?: TwinFieldUI["descriptor"];
@@ -60,6 +61,7 @@ export function TwinFieldFormItem({
 }: Props) {
   const twinAdapter = useTwinSelectAdapter();
   const optionAdapter = useDatalistOptionSelectAdapter();
+  const known = useKnownFieldObjects();
   const userAdapter = useUserSelectAdapter();
 
   function handleInputChange(event: React.ChangeEvent<HTMLInputElement>) {
@@ -149,7 +151,7 @@ export function TwinFieldFormItem({
       case TwinFieldType.selectSharedInHeadV1:
         return (
           <ComboboxFormItem
-            getById={twinAdapter.getById}
+            getById={known.twin(twinAdapter.getById)}
             getItems={(search) => twinAdapter.getItems(search)}
             getItemsPaginated={twinAdapter.getItemsPaginated}
             renderItem={twinAdapter.renderItem}
@@ -174,7 +176,7 @@ export function TwinFieldFormItem({
       case TwinFieldType.selectListV1:
         return (
           <ComboboxFormItem
-            getById={optionAdapter.getById}
+            getById={known.option(optionAdapter.getById)}
             getItems={(search) =>
               optionAdapter.getItems(search, {
                 idList: descriptor.optionIdList ?? [],
@@ -194,7 +196,7 @@ export function TwinFieldFormItem({
       case TwinFieldType.selectLongV1:
         return (
           <ComboboxFormItem
-            getById={optionAdapter.getById}
+            getById={known.option(optionAdapter.getById)}
             getItems={(search) =>
               optionAdapter.getItems(search, {
                 dataListIdList: descriptor.dataListId
@@ -219,7 +221,7 @@ export function TwinFieldFormItem({
         return (
           <ComboboxFormItem
             {...userAdapter}
-            getById={userAdapter.getById}
+            getById={known.user(userAdapter.getById)}
             getItems={(search) =>
               userAdapter.getItems(search, {
                 userIdList: descriptor.userIdList ?? [],
@@ -245,7 +247,7 @@ export function TwinFieldFormItem({
         return (
           <ComboboxFormItem
             {...userAdapter}
-            getById={userAdapter.getById}
+            getById={known.user(userAdapter.getById)}
             getItems={(search) => userAdapter.getItems(search)}
             renderItem={userAdapter.renderItem}
             onSelect={handleOnUserSelect}

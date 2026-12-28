@@ -7,6 +7,9 @@ import {
   SpaceRoleFilters,
   SpaceRoleSortField,
   SpaceRoleUpdateRq,
+  SpaceRoleUserFilters,
+  SpaceRoleUserGroupField,
+  SpaceRoleUserSort,
 } from "@/entities/space-role";
 import { ApiSettings, getApiDomainHeaders } from "@/shared/api";
 
@@ -130,12 +133,141 @@ export function createPermissionSpaceRoleApi(settings: ApiSettings) {
     });
   }
 
+  // === Members (users in the space roles of a twin), configured searches ===
+  // `params` is always the search context exactly as the face config gives it.
+
+  function searchUsersConfigured({
+    searchId,
+    params,
+    narrow,
+    sorts,
+    pagination,
+  }: {
+    searchId: string;
+    params?: Record<string, string>;
+    narrow?: SpaceRoleUserFilters;
+    sorts?: SpaceRoleUserSort[];
+    pagination: PaginationState;
+  }) {
+    return settings.client.POST(
+      "/private/space_role_user/search/{searchId}/v1",
+      {
+        params: {
+          header: getApiDomainHeaders(settings),
+          path: { searchId },
+          query: {
+            lazyRelation: false,
+            showSpaceRoleUserMode: "DETAILED",
+            showSpaceRoleUser2SpaceRoleMode: "DETAILED",
+            offset: pagination.pageIndex * pagination.pageSize,
+            limit: pagination.pageSize,
+          },
+        },
+        body: { params, narrow, sorts },
+      }
+    );
+  }
+
+  function groupUsersConfigured({
+    searchId,
+    params,
+    narrow,
+    groupField,
+    offset,
+    limit,
+  }: {
+    searchId: string;
+    params?: Record<string, string>;
+    narrow?: SpaceRoleUserFilters;
+    groupField: SpaceRoleUserGroupField;
+    offset?: number;
+    limit?: number;
+  }) {
+    return settings.client.POST(
+      "/private/space_role_user/group/{searchId}/v1",
+      {
+        params: {
+          header: getApiDomainHeaders(settings),
+          path: { searchId },
+          query: {
+            lazyRelation: false,
+            showSpaceRoleUser2SpaceRoleMode: "DETAILED",
+            offset,
+            limit,
+          },
+        },
+        body: {
+          params,
+          narrow,
+          groupFields: [groupField],
+          sort: "COUNT",
+          sortDirection: "DESC",
+        },
+      }
+    );
+  }
+
+  /** Roles a user can be added to, by a configured role search. */
+  function searchConfigured({
+    searchId,
+    params,
+    narrow,
+    pagination,
+  }: {
+    searchId: string;
+    params?: Record<string, string>;
+    narrow?: SpaceRoleFilters;
+    pagination: PaginationState;
+  }) {
+    return settings.client.POST("/private/space_role/search/{searchId}/v1", {
+      params: {
+        header: getApiDomainHeaders(settings),
+        path: { searchId },
+        query: {
+          lazyRelation: false,
+          showSpaceRoleMode: "DETAILED",
+          offset: pagination.pageIndex * pagination.pageSize,
+          limit: pagination.pageSize,
+        },
+      },
+      body: { params, narrow },
+    });
+  }
+
+  /** Adds users to (`enter`) and removes them from (`exit`) a twin's role. */
+  function manageUsers({
+    spaceId,
+    roleId,
+    enter,
+    exit,
+  }: {
+    spaceId: string;
+    roleId: string;
+    enter?: string[];
+    exit?: string[];
+  }) {
+    return settings.client.POST(
+      "/private/space/{spaceId}/role/{roleId}/users/manage/v1",
+      {
+        params: {
+          header: getApiDomainHeaders(settings),
+          path: { spaceId, roleId },
+        },
+        body: { spaceRoleUserEnterList: enter, spaceRoleUserExitList: exit },
+      }
+    );
+  }
+
   return {
     update,
     create,
     search,
     count,
     searchPermissionGranSpaceRole,
+    searchUsersConfigured,
+    groupUsersConfigured,
+    searchConfigured,
+    manageUsers,
   };
 }
 

@@ -26,6 +26,8 @@ type Props = {
   field: TwinFieldUI;
   disabled?: boolean;
   editable?: boolean;
+  /** The face config's `displayMode`; read together with the field type. */
+  displayMode?: string;
   onChange?: (value: string) => void;
 };
 
@@ -33,6 +35,7 @@ export function InheritedFieldPreview({
   field,
   disabled = false,
   editable = true,
+  displayMode,
   onChange,
 }: Props) {
   const { descriptor, value } = field;
@@ -113,6 +116,7 @@ export function InheritedFieldPreview({
                 data={twin}
                 withTooltip
                 disabled={disabled}
+                displayMode={displayMode}
               />
             ))}
           </ResourceLinkList>

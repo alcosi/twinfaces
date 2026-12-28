@@ -87,6 +87,7 @@ function getInitialState<TData extends DataTableRow<TData>, TValue>(
       ? defaultLayoutMode
       : (savedState?.layoutMode ?? defaultLayoutMode),
     sort: hasNavigatedToNewPage ? undefined : savedState?.sort,
+    columnWidths: hasNavigatedToNewPage ? undefined : savedState?.columnWidths,
   };
 }
 
@@ -135,13 +136,11 @@ export function useViewSettings<TData extends DataTableRow<TData>, TValue>({
       if (action.kind === "reset") return action.state;
 
       const { updates } = action;
-      const result = {
+      return {
         ...state,
         ...updates,
         ...(updates.filters === null ? { filters: {} } : {}),
       } as TableViewState;
-      store.set(tableStorageKey, updates);
-      return result;
     },
     getInitialState(
       savedState,
@@ -153,10 +152,22 @@ export function useViewSettings<TData extends DataTableRow<TData>, TValue>({
     )
   );
 
-  const updateViewSettings = useCallback(
-    (updates: TableViewStateUpdate) => dispatch({ kind: "update", updates }),
-    []
-  );
+  // The update is stored under the key of the moment it is made, not inside
+  // the reducer: React may run a queued update on a later render, after the
+  // key changed (WT001 gets its class columns only after the first render),
+  // which filed the first render's static-only visible columns under the full
+  // column set — on the next read, half the columns vanished.
+  const tableStorageKeyRef = useRef(tableStorageKey);
+  tableStorageKeyRef.current = tableStorageKey;
+  // The provider rebuilds its store object on each of its renders; through a
+  // ref the callback stays stable for the memos that depend on it.
+  const storeRef = useRef(store);
+  storeRef.current = store;
+
+  const updateViewSettings = useCallback((updates: TableViewStateUpdate) => {
+    storeRef.current.set(tableStorageKeyRef.current, updates);
+    dispatch({ kind: "update", updates });
+  }, []);
 
   // The storage key includes the column signature, and some tables (WT001)
   // only get part of their columns on the first render — the rest arrive once
