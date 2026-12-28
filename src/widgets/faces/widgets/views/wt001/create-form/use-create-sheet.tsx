@@ -65,9 +65,24 @@ export function useWT001CreateSheet(
 
   if (forms.length === 0) return undefined;
 
+  const selectedForm =
+    forms.find((form) => form.id === selectedFormId) ?? forms[0];
+
   return {
     form,
-    title: forms.length === 1 ? forms[0]!.label : undefined,
+    // The form is picked from "+" before the sheet opens: the sheet is titled
+    // after it.
+    title: selectedForm?.label,
+    variants:
+      forms.length > 1
+        ? forms.map((form) => ({
+            key: form.id,
+            label: form.label,
+            values: { [CREATE_FORM_PICKER_NAME]: [form] },
+            // Only a form with a head row can create under a group's head.
+            inGroups: findHeadField(form) !== undefined,
+          }))
+        : undefined,
     renderFields: () => (
       <WT001CreateSheetFields
         forms={forms}

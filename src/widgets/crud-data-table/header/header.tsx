@@ -1,4 +1,4 @@
-import { ChartPie, Grid3x3, Plus, RefreshCw, Search } from "lucide-react";
+import { ChartPie, Grid3x3, RefreshCw, Search } from "lucide-react";
 import { ForwardedRef, useCallback, useEffect } from "react";
 
 import { AutoFormValueInfo } from "@/components/auto-field";
@@ -12,6 +12,7 @@ import { DataTableHandle, DataTableProps, DataTableRow } from "../data-table";
 import { TableGroupField } from "../grouped-table";
 import { safeRefresh, safeResetPage } from "../helpers";
 import { useViewSettings } from "../hooks";
+import { CreateVariant, ToolbarCreateButton } from "./create-button";
 import { FiltersSidebar } from "./filters-sidebar";
 import { GroupByButton } from "./group-by-button";
 import { GroupFieldsPopover } from "./group-fields-popover";
@@ -58,7 +59,10 @@ export type CrudDataTableHeaderProps = {
   onChartModeChange?: (mode: boolean) => void;
   /** Re-fetch the chart dataset (used by the refresh button while in chart mode). */
   onChartRefresh?: () => void;
-  onCreateClick?: () => void;
+  /** Opens the create sheet, from the picked variant when there are several. */
+  onCreateClick?: (variant?: CreateVariant) => void;
+  /** Several things to create: "+" asks which one first. */
+  createVariants?: CreateVariant[];
   onViewSettingsChange?: (data: TableViewState) => void;
   /**
    * When provided, a toolbar sort dropdown is rendered. Use this for layouts
@@ -111,6 +115,7 @@ function CrudDataTableHeaderComponent<
     onChartModeChange,
     onChartRefresh,
     onCreateClick,
+    createVariants,
     onViewSettingsChange,
     sortableFields,
     defaultLayoutMode,
@@ -257,14 +262,10 @@ function CrudDataTableHeaderComponent<
         />
 
         {onCreateClick && (
-          <Button
-            variant="default"
-            size="toolbar"
-            title="Create"
-            onClick={onCreateClick}
-          >
-            <Plus />
-          </Button>
+          <ToolbarCreateButton
+            variants={createVariants}
+            onCreate={onCreateClick}
+          />
         )}
       </div>
     </div>

@@ -30,5 +30,5 @@ export type {
   TableGrouping,
   TableQueryContext,
 } from "./grouped-table";
-export type { SortableFieldOption } from "./header";
+export type { CreateVariant, SortableFieldOption } from "./header";
 export * from "./types";

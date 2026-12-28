@@ -47,6 +47,8 @@ import {
 import { CrudDataTableDialog, CrudDataTableDialogRef } from "./dialog";
 import { GroupPathStep, GroupedTable, TableGrouping } from "./grouped-table";
 import {
+  CreateButton,
+  CreateVariant,
   CrudDataTableHeader,
   CrudDataTableHeaderProps,
   TableViewState,
@@ -134,6 +136,11 @@ type CrudDataTableProps<
     getCreateValuesForGroup?: (
       path: GroupPathStep[]
     ) => Record<string, unknown> | undefined;
+    /**
+     * Several things the create can make: "+" (the toolbar's and a group's)
+     * asks which one first, then opens the sheet from its values.
+     */
+    createVariants?: CreateVariant[];
   };
 
 export const CrudDataTable = fixedForwardRef(CrudDataTableInternal);
@@ -479,8 +486,16 @@ function CrudDataTableInternal<TData extends DataTableRow<TData>, TValue>(
     props.defaultVisibleColumns,
   ]);
 
+  const createVariants = props.createVariants;
   const handleOnCreateClick =
-    onCreateSubmit && canCreate ? () => dialogRef.current?.open() : undefined;
+    onCreateSubmit && canCreate
+      ? (variant?: CreateVariant) =>
+          dialogRef.current?.open(
+            variant?.values
+              ? { ...dialogForm?.formState.defaultValues, ...variant.values }
+              : undefined
+          )
+      : undefined;
 
   const getCreateValuesForGroup = props.getCreateValuesForGroup;
   const renderGroupActions = useMemo(() => {
@@ -488,29 +503,47 @@ function CrudDataTableInternal<TData extends DataTableRow<TData>, TValue>(
       return undefined;
     }
 
+    const groupVariants = createVariants?.filter(
+      (variant) => variant.inGroups !== false
+    );
+    if (createVariants && groupVariants?.length === 0) return undefined;
+
     return function GroupCreateAction(path: GroupPathStep[]) {
       const values = getCreateValuesForGroup(path);
       if (!values) return null;
 
       return (
-        <Button
-          variant="ghost"
-          size="iconSm"
-          aria-label="Create in this group"
-          title="Create in this group"
-          className="text-brand-500 size-6"
-          onClick={() =>
+        <CreateButton
+          variants={groupVariants}
+          onCreate={(variant) =>
             dialogRef.current?.open({
               ...dialogForm?.formState.defaultValues,
+              ...variant?.values,
               ...values,
             })
           }
-        >
-          <Plus className="size-4" />
-        </Button>
+          trigger={({ onClick }) => (
+            <Button
+              variant="ghost"
+              size="iconSm"
+              aria-label="Create in this group"
+              title="Create in this group"
+              className="text-brand-500 size-6"
+              onClick={onClick}
+            >
+              <Plus className="size-4" />
+            </Button>
+          )}
+        />
       );
     };
-  }, [onCreateSubmit, canCreate, getCreateValuesForGroup, dialogForm]);
+  }, [
+    onCreateSubmit,
+    canCreate,
+    getCreateValuesForGroup,
+    dialogForm,
+    createVariants,
+  ]);
 
   function handleOnRowClick(row: TData) {
     if (onRowClick) {
@@ -553,6 +586,7 @@ function CrudDataTableInternal<TData extends DataTableRow<TData>, TValue>(
           onChartModeChange={setChartMode}
           onChartRefresh={() => setChartRefreshSignal((prev) => prev + 1)}
           onCreateClick={handleOnCreateClick}
+          createVariants={createVariants}
           onViewSettingsChange={handleHeaderViewSettingsChange}
           sortableFields={props.sortableFields}
           defaultLayoutMode={props.defaultLayoutMode}
