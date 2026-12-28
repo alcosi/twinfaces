@@ -322,6 +322,13 @@ export function DataTableGridRow<TData extends DataTableRow<TData>>({
                 pinned.className,
                 getStickyActionsClass(cell.column.id, "cell"),
                 cell.column.columnDef.meta?.align === "right" && "text-right",
+                // A cell being edited in place lifts above the rows below, so
+                // its save/cancel buttons, which hang under the field, stay
+                // on top and take the click. Below the sticky header (z-20).
+                !pinned.style &&
+                  cell.column.id !== "actions" &&
+                  "has-[form]:relative",
+                "has-[form]:z-[15]",
                 // The sticky actions cell keeps an opaque base so scrolled
                 // content can't show through it. The row-hover tint is layered
                 // via an overlay (instead of a semi-transparent cell bg) so it
