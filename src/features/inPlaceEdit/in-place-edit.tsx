@@ -118,6 +118,9 @@ export function InPlaceEdit<T>({
           // In a table, hovering the row outlines all of its editable cells,
           // so what can be edited shows before the pointer finds it.
           compact && canUpdate && "group-hover:border-brand-soft",
+          // A link chip brings its own border and padding: without the inset
+          // its edge lines up with the label and the cells above and below.
+          "has-[[data-resource-link-outlined]]:pl-0",
           className
         )}
       >

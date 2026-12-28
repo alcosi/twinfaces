@@ -4,7 +4,7 @@ import { useCallback, useContext } from "react";
 import { PagedResponse, PrivateApiContext } from "@/shared/api";
 
 import { hydrateWorklogFromMap } from "../../libs/helpers";
-import { WorklogSort, Worklog_DETAILED } from "../types";
+import { WorklogFilters, WorklogSort, Worklog_DETAILED } from "../types";
 
 export const useWorklogSearchConfigured = () => {
   const api = useContext(PrivateApiContext);
@@ -13,17 +13,20 @@ export const useWorklogSearchConfigured = () => {
     async ({
       searchId,
       params,
+      narrow,
       sorts,
       pagination,
     }: {
       searchId: string;
       params?: Record<string, string>;
+      narrow?: WorklogFilters;
       sorts?: WorklogSort[];
       pagination: PaginationState;
     }): Promise<PagedResponse<Worklog_DETAILED>> => {
       const { data, error } = await api.worklog.searchConfigured({
         searchId,
         params,
+        narrow,
         sorts,
         pagination,
       });

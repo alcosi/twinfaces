@@ -51,7 +51,10 @@ import {
   CrudDataTableHeaderProps,
   TableViewState,
 } from "./header";
-import { ColumnManagerPopover } from "./header/column-manger-popover";
+import {
+  ColumnManagerPopover,
+  ColumnState,
+} from "./header/column-manger-popover";
 import { getColumnKey, getColumnLabel, groupDataByKey } from "./helpers";
 import { useViewSettings } from "./hooks";
 
@@ -348,16 +351,14 @@ function CrudDataTableInternal<TData extends DataTableRow<TData>, TValue>(
     [props.columns]
   );
 
-  // Pinned columns (`meta.pinned`) are not the user's to hide or move: always
-  // shown, first, in the order given, and left out of the column manager.
-  const pinnedColumns = useMemo(
-    () => contentColumns.filter((col) => col.meta?.pinned),
+  // `meta.pinned` is only the table's preset: the user pins and unpins
+  // columns in the column manager, like they show and hide them. A pinned
+  // column is always shown, comes first and stays put on horizontal scroll.
+  const presetPinnedKeys = useMemo(
+    () => contentColumns.filter((col) => col.meta?.pinned).map(getColumnKey),
     [contentColumns]
   );
-  const unpinnedColumns = useMemo(
-    () => contentColumns.filter((col) => !col.meta?.pinned),
-    [contentColumns]
-  );
+  const pinnedKeys = viewSettings.pinnedKeys ?? presetPinnedKeys;
 
   const actionsColumn = useMemo(
     () => props.columns.find((col) => col.id === "actions"),
@@ -373,30 +374,46 @@ function CrudDataTableInternal<TData extends DataTableRow<TData>, TValue>(
 
     return (
       <ColumnManagerPopover
-        columns={unpinnedColumns
-          .map((column) => ({
-            id: getColumnKey(column),
-            name: getColumnLabel(column),
-            visible: viewSettings.visibleKeys.includes(getColumnKey(column)),
-          }))
+        columns={contentColumns
+          .map((column) => {
+            const key = getColumnKey(column);
+            const state: ColumnState = pinnedKeys.includes(key)
+              ? "pinned"
+              : viewSettings.visibleKeys.includes(key)
+                ? "visible"
+                : "hidden";
+            return { id: key, name: getColumnLabel(column), state };
+          })
           .sort(
             (a, b) =>
+              // Pinned ones lead in the list as they do in the table.
+              Number(b.state === "pinned") - Number(a.state === "pinned") ||
               viewSettings.orderKeys.indexOf(a.id) -
-              viewSettings.orderKeys.indexOf(b.id)
+                viewSettings.orderKeys.indexOf(b.id)
           )}
         sortKeys={viewSettings.orderKeys}
-        onVisibleChange={(visibleKeys) => updateViewSettings({ visibleKeys })}
+        onStateChange={(key, state) => {
+          const visible = viewSettings.visibleKeys.filter((k) => k !== key);
+          const pinned = pinnedKeys.filter((k) => k !== key);
+          updateViewSettings({
+            // A pinned column counts as shown: unpinned, it stays in view.
+            visibleKeys: state === "hidden" ? visible : [...visible, key],
+            pinnedKeys: state === "pinned" ? [...pinned, key] : pinned,
+          });
+        }}
         onSortChange={(orderKeys) => updateViewSettings({ orderKeys })}
         onReset={() =>
           updateViewSettings({
             visibleKeys: props.defaultVisibleColumns!.map(getColumnKey),
+            pinnedKeys: undefined,
           })
         }
       />
     );
   }, [
     hasColumnManager,
-    unpinnedColumns,
+    contentColumns,
+    pinnedKeys,
     viewSettings.visibleKeys,
     viewSettings.orderKeys,
     props.defaultVisibleColumns,
@@ -421,20 +438,34 @@ function CrudDataTableInternal<TData extends DataTableRow<TData>, TValue>(
   }, [hasColumnManager, actionsColumn, canCreate]);
 
   const visibleColumns = useMemo(() => {
-    const visibleContentColumns = isPopulatedArray(props.defaultVisibleColumns)
-      ? [
-          ...pinnedColumns,
-          ...unpinnedColumns
+    const byOrder = (a: (typeof contentColumns)[number], b: typeof a) =>
+      viewSettings.orderKeys.indexOf(getColumnKey(a)) -
+      viewSettings.orderKeys.indexOf(getColumnKey(b));
+    // The grid reads `meta.pinned`: set it from the user's choice, which may
+    // differ from the preset either way.
+    const withPinned = (column: (typeof contentColumns)[number]) => {
+      const pinned = pinnedKeys.includes(getColumnKey(column));
+      return Boolean(column.meta?.pinned) === pinned
+        ? column
+        : { ...column, meta: { ...column.meta, pinned } };
+    };
+
+    const pinned = contentColumns
+      .filter((column) => pinnedKeys.includes(getColumnKey(column)))
+      .sort(byOrder);
+    const rest = contentColumns.filter(
+      (column) => !pinnedKeys.includes(getColumnKey(column))
+    );
+    const visibleContentColumns = [
+      ...pinned,
+      ...(isPopulatedArray(props.defaultVisibleColumns)
+        ? rest
             .filter((column) =>
               viewSettings.visibleKeys.includes(getColumnKey(column))
             )
-            .sort(
-              (a, b) =>
-                viewSettings.orderKeys.indexOf(getColumnKey(a)) -
-                viewSettings.orderKeys.indexOf(getColumnKey(b))
-            ),
-        ]
-      : [...pinnedColumns, ...unpinnedColumns];
+            .sort(byOrder)
+        : rest),
+    ].map(withPinned);
 
     return enhancedActionsColumn
       ? [...visibleContentColumns, enhancedActionsColumn]
@@ -442,8 +473,8 @@ function CrudDataTableInternal<TData extends DataTableRow<TData>, TValue>(
   }, [
     viewSettings.visibleKeys,
     viewSettings.orderKeys,
-    pinnedColumns,
-    unpinnedColumns,
+    contentColumns,
+    pinnedKeys,
     enhancedActionsColumn,
     props.defaultVisibleColumns,
   ]);

@@ -5,10 +5,9 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { GripVertical, LibraryBig } from "lucide-react";
+import { Check, GripVertical, LibraryBig, Pin } from "lucide-react";
 
-import { CheckboxFormItem } from "@/components/form-fields";
-
+import { cn } from "@/shared/libs";
 import { Label } from "@/shared/ui";
 import { Button } from "@/shared/ui/button";
 import {
@@ -19,41 +18,32 @@ import {
 } from "@/shared/ui/popover";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/shared/ui/tooltip";
 
+/**
+ * A column's place in the table: off, shown, or shown and stuck to the left
+ * edge. Whatever the table starts with is a preset the user may change.
+ */
+export type ColumnState = "hidden" | "visible" | "pinned";
+
 interface Column {
   id: string;
   name: string;
-  visible: boolean;
+  state: ColumnState;
 }
 
 interface Props {
   columns: Column[];
   sortKeys: string[];
-  onVisibleChange: (columns: string[]) => void;
+  onStateChange: (columnKey: string, state: ColumnState) => void;
   onSortChange: (columns: string[]) => void;
   onReset?: () => void;
 }
 
 export function ColumnManagerPopover({
   columns,
-  onVisibleChange,
+  onStateChange,
   onSortChange,
   onReset,
 }: Props) {
-  function onColumnSwitch(columnKey: string) {
-    const newColumns = columns.map((column) =>
-      column.id === columnKey
-        ? {
-            ...column,
-            visible: !column.visible,
-          }
-        : column
-    );
-
-    onVisibleChange(
-      newColumns.filter((column) => column.visible).map((column) => column.id)
-    );
-  }
-
   function resetColumns() {
     onReset?.();
   }
@@ -105,10 +95,10 @@ export function ColumnManagerPopover({
             >
               {columns.map((column) => {
                 return (
-                  <DraggableCheckbox
+                  <DraggableColumn
                     key={column.id}
                     column={column}
-                    onChange={() => onColumnSwitch(column.id)}
+                    onChange={(state) => onStateChange(column.id, state)}
                   />
                 );
               })}
@@ -126,12 +116,12 @@ export function ColumnManagerPopover({
   );
 }
 
-function DraggableCheckbox({
+function DraggableColumn({
   column,
   onChange,
 }: {
   column: Column;
-  onChange: () => any;
+  onChange: (state: ColumnState) => void;
 }) {
   const { attributes, listeners, setNodeRef, transform, transition } =
     useSortable({
@@ -153,9 +143,9 @@ function DraggableCheckbox({
         {column.name}
       </Label>
 
-      <CheckboxFormItem
-        key={column.id}
-        fieldValue={column.visible}
+      <ColumnStateToggle
+        name={column.name}
+        state={column.state}
         onChange={onChange}
       />
 
@@ -167,5 +157,62 @@ function DraggableCheckbox({
         <GripVertical className="h-4 w-4" />
       </div>
     </div>
+  );
+}
+
+/** Each click moves on: hidden → shown → pinned → hidden. */
+const NEXT_STATE: Record<ColumnState, ColumnState> = {
+  hidden: "visible",
+  visible: "pinned",
+  pinned: "hidden",
+};
+
+const STATE_LABEL: Record<ColumnState, string> = {
+  hidden: "Hidden",
+  visible: "Shown",
+  pinned: "Pinned to the left",
+};
+
+/**
+ * A checkbox with a third state: a click shows the column, the next pins it,
+ * the next hides it again.
+ */
+function ColumnStateToggle({
+  name,
+  state,
+  onChange,
+}: {
+  name: string;
+  state: ColumnState;
+  onChange: (state: ColumnState) => void;
+}) {
+  const next = NEXT_STATE[state];
+
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <button
+          type="button"
+          aria-label={`${name}: ${STATE_LABEL[state]}. Click to make it ${STATE_LABEL[next].toLowerCase()}.`}
+          data-state={state}
+          onClick={() => onChange(next)}
+          className={cn(
+            "border-input bg-background ring-offset-background focus-visible:ring-ring flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] border shadow-xs transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-hidden",
+            state !== "hidden" &&
+              "border-link-enabled bg-link-enabled text-white"
+          )}
+        >
+          {state === "visible" && (
+            <Check className="h-3.5 w-3.5" strokeWidth={3} />
+          )}
+          {state === "pinned" && (
+            <Pin className="h-3 w-3 fill-current" strokeWidth={2.5} />
+          )}
+        </button>
+      </TooltipTrigger>
+      <TooltipContent side="left">
+        {STATE_LABEL[state]} · click: {STATE_LABEL[next].toLowerCase()}
+      </TooltipContent>
+    </Tooltip>
   );
 }

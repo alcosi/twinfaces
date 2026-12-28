@@ -28,8 +28,9 @@ declare module "@tanstack/react-table" {
     /** Numbers sit against the right edge, header and cells alike. */
     align?: "right";
     /**
-     * Pinned to the left edge: always shown, first, out of the column
-     * manager, and it stays in place while the table scrolls sideways.
+     * Pinned to the left edge: always shown, first, and it stays in place
+     * while the table scrolls sideways. On a column definition it is the
+     * preset; the user can pin and unpin in the column manager.
      */
     pinned?: boolean;
   }

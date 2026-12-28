@@ -2,7 +2,13 @@ import { PaginationState } from "@tanstack/table-core";
 
 import { ApiSettings, getApiDomainHeaders } from "@/shared/api";
 
-import { WorklogCreate, WorklogSort, WorklogUpdate } from "./types";
+import {
+  WorklogCreate,
+  WorklogFilters,
+  WorklogGroupField,
+  WorklogSort,
+  WorklogUpdate,
+} from "./types";
 
 // The users behind each entry (whom it is for, who made it) and the actions
 // the current user may take on it come back with the search.
@@ -29,11 +35,13 @@ export function createWorklogApi(settings: ApiSettings) {
   function searchConfigured({
     searchId,
     params,
+    narrow,
     sorts,
     pagination,
   }: {
     searchId: string;
     params?: Record<string, string>;
+    narrow?: WorklogFilters;
     sorts?: WorklogSort[];
     pagination: PaginationState;
   }) {
@@ -50,7 +58,42 @@ export function createWorklogApi(settings: ApiSettings) {
           limit: pagination.pageSize,
         },
       },
-      body: { params, sorts },
+      body: { params, narrow, sorts },
+    });
+  }
+
+  // Counts the configured search's entries by one field, most first.
+  function groupConfigured({
+    searchId,
+    params,
+    narrow,
+    groupField,
+    offset,
+    limit,
+  }: {
+    searchId: string;
+    params?: Record<string, string>;
+    narrow?: WorklogFilters;
+    groupField: WorklogGroupField;
+    offset?: number;
+    limit?: number;
+  }) {
+    return settings.client.POST("/private/worklog/group/{searchId}/v1", {
+      params: {
+        header: {
+          ...getApiDomainHeaders(settings),
+          TimeZone: getClientTimeZone(),
+        },
+        path: { searchId },
+        query: { offset, limit },
+      },
+      body: {
+        params,
+        narrow,
+        groupFields: [groupField],
+        sort: "COUNT",
+        sortDirection: "DESC",
+      },
     });
   }
 
@@ -75,7 +118,7 @@ export function createWorklogApi(settings: ApiSettings) {
     });
   }
 
-  return { searchConfigured, create, update, remove };
+  return { searchConfigured, groupConfigured, create, update, remove };
 }
 
 export type WorklogApi = ReturnType<typeof createWorklogApi>;

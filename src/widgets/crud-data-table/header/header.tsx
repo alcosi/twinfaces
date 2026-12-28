@@ -28,6 +28,11 @@ export type TableViewState = {
   groupFieldKeys?: string[];
   layoutMode: "grid" | "list";
   sort?: SortV1;
+  /**
+   * Columns pinned to the left, in no particular order (the column order
+   * applies). Absent: the table's own preset (`meta.pinned`).
+   */
+  pinnedKeys?: string[];
   /** Column widths the user dragged, by column id, in pixels. */
   columnWidths?: Record<string, number>;
 };

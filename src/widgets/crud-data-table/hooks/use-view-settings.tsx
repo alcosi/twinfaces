@@ -4,7 +4,11 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useReducer, useRef } from "react";
 
 import { useCrudDataTableStore } from "@/features/crud-data-table";
-import { isPopulatedString } from "@/shared/libs";
+import {
+  isPopulatedString,
+  readLocalStorage,
+  writeLocalStorage,
+} from "@/shared/libs";
 
 import { DataTableProps, DataTableRow } from "../data-table";
 import { TableViewState, TableViewStateUpdate } from "../header";
@@ -47,15 +51,72 @@ function getTableStorageKey<TData extends DataTableRow<TData>, TValue>(
   orderedColumns: DataTableProps<TData, TValue>["columns"],
   columns: DataTableProps<TData, TValue>["columns"]
 ): string {
+  return [
+    pathname,
+    title,
+    getColumnSignature(defaultVisibleColumns, orderedColumns, columns),
+  ]
+    .filter(isPopulatedString)
+    .join("::");
+}
+
+function getColumnSignature<TData extends DataTableRow<TData>, TValue>(
+  defaultVisibleColumns: DataTableProps<TData, TValue>["columns"],
+  orderedColumns: DataTableProps<TData, TValue>["columns"],
+  columns: DataTableProps<TData, TValue>["columns"]
+): string {
   const storageColumns = defaultVisibleColumns.length
     ? defaultVisibleColumns
     : columns.length
       ? columns
       : orderedColumns;
 
-  return [pathname, title, storageColumns.map(getColumnKey).join("|")]
+  return storageColumns.map(getColumnKey).join("|");
+}
+
+/**
+ * The column layout the user set up — shown, order, pinned, widths. Unlike the
+ * rest of the view state (search, filters, sort, grouping: the work at hand),
+ * it is a preference: kept in this browser across reloads and areas.
+ */
+type ColumnPrefs = Pick<
+  TableViewState,
+  "visibleKeys" | "orderKeys" | "pinnedKeys" | "columnWidths"
+>;
+
+const COLUMN_PREF_FIELDS = [
+  "visibleKeys",
+  "orderKeys",
+  "pinnedKeys",
+  "columnWidths",
+] as const satisfies readonly (keyof ColumnPrefs)[];
+
+/**
+ * Shared by every page showing the same table — same title, same columns —
+ * so a twin's WT001 keeps one layout across twins. A change in the columns
+ * the table offers starts over from its preset.
+ */
+function getColumnPrefsStorageKey(
+  title: string | undefined,
+  signature: string
+): string {
+  return ["crud-table-columns", title, signature]
     .filter(isPopulatedString)
     .join("::");
+}
+
+function pickColumnPrefs(
+  updates: TableViewStateUpdate
+): Partial<ColumnPrefs> | undefined {
+  const prefs: Partial<ColumnPrefs> = {};
+  let found = false;
+  for (const field of COLUMN_PREF_FIELDS) {
+    if (field in updates) {
+      Object.assign(prefs, { [field]: updates[field] });
+      found = true;
+    }
+  }
+  return found ? prefs : undefined;
 }
 
 function getInitialState<TData extends DataTableRow<TData>, TValue>(
@@ -87,6 +148,7 @@ function getInitialState<TData extends DataTableRow<TData>, TValue>(
       ? defaultLayoutMode
       : (savedState?.layoutMode ?? defaultLayoutMode),
     sort: hasNavigatedToNewPage ? undefined : savedState?.sort,
+    pinnedKeys: hasNavigatedToNewPage ? undefined : savedState?.pinnedKeys,
     columnWidths: hasNavigatedToNewPage ? undefined : savedState?.columnWidths,
   };
 }
@@ -124,6 +186,10 @@ export function useViewSettings<TData extends DataTableRow<TData>, TValue>({
     defaultVisibleColumns,
     orderedColumns,
     columns
+  );
+  const columnPrefsKey = getColumnPrefsStorageKey(
+    title,
+    getColumnSignature(defaultVisibleColumns, orderedColumns, columns)
   );
   const lastStorageKey = store.getLastBasePath();
   const hasNavigatedToNewPage = Boolean(
@@ -164,9 +230,23 @@ export function useViewSettings<TData extends DataTableRow<TData>, TValue>({
   const storeRef = useRef(store);
   storeRef.current = store;
 
+  const columnPrefsKeyRef = useRef(columnPrefsKey);
+  columnPrefsKeyRef.current = columnPrefsKey;
+
   const updateViewSettings = useCallback((updates: TableViewStateUpdate) => {
     storeRef.current.set(tableStorageKeyRef.current, updates);
     dispatch({ kind: "update", updates });
+
+    const prefs = pickColumnPrefs(updates);
+    if (prefs) {
+      const key = columnPrefsKeyRef.current;
+      // An `undefined` field (Reset's pinnedKeys) drops out of the JSON: the
+      // preset applies again.
+      writeLocalStorage(key, {
+        ...readLocalStorage<Partial<ColumnPrefs>>(key, {}),
+        ...prefs,
+      });
+    }
   }, []);
 
   // The storage key includes the column signature, and some tables (WT001)
@@ -192,6 +272,20 @@ export function useViewSettings<TData extends DataTableRow<TData>, TValue>({
     });
   }, [tableStorageKey]);
 
+  // The saved layout is applied after mounting, not in the first render: the
+  // server has no localStorage, and the first client render must match it.
+  // After the reset above, which re-reads the in-memory entry only.
+  useEffect(() => {
+    const prefs = readLocalStorage<Partial<ColumnPrefs> | null>(
+      columnPrefsKey,
+      null
+    );
+    if (!prefs) return;
+
+    storeRef.current.set(tableStorageKeyRef.current, prefs);
+    dispatch({ kind: "update", updates: prefs });
+  }, [columnPrefsKey]);
+
   useEffect(() => {
     if (hasNavigatedToNewPage && lastStorageKey) {
       store.clearByPrefix(lastStorageKey);
@@ -203,7 +297,9 @@ export function useViewSettings<TData extends DataTableRow<TData>, TValue>({
     if (
       defaultVisibleColumns &&
       !savedState?.visibleKeys &&
-      !hasNavigatedToNewPage
+      !hasNavigatedToNewPage &&
+      // A saved layout is applied instead (see above).
+      !readLocalStorage<Partial<ColumnPrefs>>(columnPrefsKey, {}).visibleKeys
     ) {
       updateViewSettings({
         visibleKeys: defaultVisibleColumns.map(getColumnKey),
