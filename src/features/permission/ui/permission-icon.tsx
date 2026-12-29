@@ -11,6 +11,7 @@ export function PermissionIcon({
     <BaseSvgIcon
       className={cn("fill-none", className)}
       viewBox="0 0 24 24"
+      strokeWidth={2}
       {...props}
     >
       <path

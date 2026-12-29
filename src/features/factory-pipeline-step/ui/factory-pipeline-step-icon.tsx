@@ -1,14 +1,24 @@
 import React from "react";
 
+import { cn } from "@/shared/libs";
 import { BaseSvgIcon, IconProps } from "@/shared/ui";
 
+// Drawn as a 2px stroke on a 24px grid, the weight of the lucide icons it
+// sits next to.
 export function FactoryPipelineStepIcon({
   className,
   ...props
 }: React.SVGProps<SVGSVGElement> & IconProps) {
   return (
-    <BaseSvgIcon className={className} viewBox="0 0 512 512" {...props}>
-      <polygon points="311.237,83.453 311.237,225.912 140.574,225.912 140.574,368.357 0,368.357 0,428.547 200.757,428.547 200.757,286.088 371.42,286.088 371.42,143.631 512,143.631 512,83.453 " />
+    <BaseSvgIcon
+      className={cn("fill-none", className)}
+      viewBox="0 0 24 24"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <path d="M2 19h6.5v-7h7V5H22" />
     </BaseSvgIcon>
   );
 }
