@@ -47,6 +47,8 @@ const INDENT_PX = 20;
 /** Left padding of a table cell (`p-2`). */
 const CELL_PADDING_PX = 8;
 const CHEVRON_PX = 16;
+/** The visible width of the scroll container, set on it for its rows. */
+const VIEW_WIDTH_VAR = "--grouped-table-view-w";
 /**
  * Height of a group row. Fixed, so that the sticky path above the rows can
  * give every level a slot of its own.
@@ -76,6 +78,34 @@ function nestedCellStyle(depth: number): CSSProperties {
       backgroundRepeat: "no-repeat",
     }),
   };
+}
+
+/**
+ * The content of a full-width row (a group, "load more"), held against the
+ * visible left edge: the cell spans every column, so without it the label
+ * would scroll away sideways with the unpinned columns. It is as wide as the
+ * visible part of the table, so the group's actions stay at its right end.
+ */
+function StickyRowContent({
+  depth,
+  children,
+}: {
+  depth: number;
+  children: ReactNode;
+}) {
+  const left = CELL_PADDING_PX + depth * INDENT_PX;
+
+  return (
+    <div
+      className="sticky"
+      style={{
+        left,
+        width: `calc(var(${VIEW_WIDTH_VAR}, 100%) - ${left + CELL_PADDING_PX}px)`,
+      }}
+    >
+      {children}
+    </div>
+  );
 }
 
 /** What the sticky path needs to know about a rendered group row. */
@@ -209,6 +239,20 @@ function GroupedTableInternal<TData extends DataTableRow<TData>, TValue>(
       setHeaderHeight(head.getBoundingClientRect().height)
     );
     observer.observe(head);
+    return () => observer.disconnect();
+  }, [scrollRoot]);
+
+  // Full-width rows keep their content within the visible width.
+  useEffect(() => {
+    if (!scrollRoot) return;
+
+    const observer = new ResizeObserver(() =>
+      scrollRoot.style.setProperty(
+        VIEW_WIDTH_VAR,
+        `${scrollRoot.clientWidth}px`
+      )
+    );
+    observer.observe(scrollRoot);
     return () => observer.disconnect();
   }, [scrollRoot]);
 
@@ -462,14 +506,16 @@ function GroupNode({
             height: GROUP_ROW_HEIGHT_PX,
           }}
         >
-          <GroupRowContent
-            open={open}
-            expandable={expandable}
-            fieldLabel={field.label}
-            label={bucket.label}
-            count={bucket.count}
-            actions={renderGroupActions?.(childPath)}
-          />
+          <StickyRowContent depth={depth}>
+            <GroupRowContent
+              open={open}
+              expandable={expandable}
+              fieldLabel={field.label}
+              label={bucket.label}
+              count={bucket.count}
+              actions={renderGroupActions?.(childPath)}
+            />
+          </StickyRowContent>
         </TableCell>
       </TableRow>
 
@@ -598,28 +644,32 @@ function LoadMoreRow({
         className="py-2"
         style={nestedCellStyle(depth)}
       >
-        <div
-          className="text-muted-foreground flex items-center gap-2 text-xs"
-          style={{ paddingLeft: CHEVRON_PX + 8 }}
-        >
-          {loading ? (
-            <>
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              Loading {what}…
-            </>
-          ) : (
-            <button
-              type="button"
-              className={cn(
-                "hover:text-foreground underline-offset-2 hover:underline",
-                failed && "text-destructive"
-              )}
-              onClick={onLoadMore}
-            >
-              {failed ? `Failed to load ${what} — retry` : `Load more ${what}`}
-            </button>
-          )}
-        </div>
+        <StickyRowContent depth={depth}>
+          <div
+            className="text-muted-foreground flex items-center gap-2 text-xs"
+            style={{ paddingLeft: CHEVRON_PX + 8 }}
+          >
+            {loading ? (
+              <>
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                Loading {what}…
+              </>
+            ) : (
+              <button
+                type="button"
+                className={cn(
+                  "hover:text-foreground underline-offset-2 hover:underline",
+                  failed && "text-destructive"
+                )}
+                onClick={onLoadMore}
+              >
+                {failed
+                  ? `Failed to load ${what} — retry`
+                  : `Load more ${what}`}
+              </button>
+            )}
+          </div>
+        </StickyRowContent>
       </TableCell>
     </TableRow>
   );
