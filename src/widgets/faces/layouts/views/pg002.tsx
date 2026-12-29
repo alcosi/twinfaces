@@ -52,7 +52,6 @@ export async function PG002({ pageFaceId, twinId }: PGFaceProps) {
           open. The tabs carry the admin button; without tabs, these do. */}
       {isPopulatedArray<Widget>(page.widgets) && (
         <WidgetsContainer
-          faceId={pageFaceId}
           widgets={page.widgets}
           twinId={twinId}
           showAdminButton={!hasTabs}
@@ -93,11 +92,12 @@ function toTabs(
       label: title ?? "N/A",
       // Not sent when there is nothing to count.
       counter: tab.counter,
+      faceTabId: tab.id,
       content: (
         <>
           {isPopulatedArray<Widget>(tab.widgets) && (
             <WidgetsContainer
-              faceId={tab.id!}
+              tabId={tab.id}
               widgets={tab.widgets}
               twinId={twinId}
               className={tab.styleClasses}

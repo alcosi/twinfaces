@@ -22,7 +22,6 @@ import {
 
 import { useColumnWidths } from "../column-widths";
 import { DataTableRow } from "../types";
-import { HeaderLabel } from "./header-label";
 import { RowContextMenu } from "./row-context-menu";
 
 type GridTable<TData> = ReturnType<typeof useReactTable<TData>>;
@@ -240,9 +239,7 @@ export function DataTableGridHeader<TData extends DataTableRow<TData>>({
                   // cells are positioned already and keep `sticky`.
                   resizable && "relative",
                   pinned.className,
-                  getStickyActionsClass(header.column.id, "head"),
-                  header.column.columnDef.meta?.align === "right" &&
-                    "text-right"
+                  getStickyActionsClass(header.column.id, "head")
                 )}
               >
                 {isActions && columnManager ? (
@@ -250,13 +247,12 @@ export function DataTableGridHeader<TData extends DataTableRow<TData>>({
                   // column-visibility control instead of a text label.
                   <div className="flex justify-end">{columnManager}</div>
                 ) : (
-                  !header.isPlaceholder && (
-                    <HeaderLabel align={header.column.columnDef.meta?.align}>
-                      {flexRender(
-                        header.column.columnDef.header,
-                        header.getContext()
-                      )}
-                    </HeaderLabel>
+                  // Every title sits on the left, whatever the column's
+                  // values do, so the header row reads as one line.
+                  !header.isPlaceholder &&
+                  flexRender(
+                    header.column.columnDef.header,
+                    header.getContext()
                   )
                 )}
                 {resizable && columnWidths && (

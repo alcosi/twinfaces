@@ -27,7 +27,7 @@ export async function WT007(props: WidgetFaceProps) {
     );
   }
 
-  const { id, pointedTwinId = "", buttons = [] } = faceResult.data.widget;
+  const { pointedTwinId = "", buttons = [] } = faceResult.data.widget;
 
   const twinResult = await safe(
     withRedirectOnUnauthorized(() =>
@@ -43,7 +43,7 @@ export async function WT007(props: WidgetFaceProps) {
   const { transitionsIdList = [] } = twin;
 
   return (
-    <div data-face-id={id} className={cn("flex gap-2", widget.styleClasses)}>
+    <div className={cn("flex gap-2", widget.styleClasses)}>
       <WT007Buttons
         transitionButtons={buttons}
         transitionIdList={transitionsIdList}

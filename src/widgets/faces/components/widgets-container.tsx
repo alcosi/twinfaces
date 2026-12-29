@@ -10,7 +10,9 @@ import { WidgetRenderer } from "../widgets";
 import { Widget } from "../widgets/types";
 
 type Props = {
-  faceId: string;
+  /** Marks a PG002 tab's widgets in the DOM; the page itself is marked by
+   * the layout renderer. */
+  tabId?: string;
   className?: string | string[];
   widgets: Widget[];
   twinId?: string;
@@ -19,7 +21,7 @@ type Props = {
 };
 
 export async function WidgetsContainer({
-  faceId,
+  tabId,
   className,
   widgets,
   twinId,
@@ -32,7 +34,7 @@ export async function WidgetsContainer({
     }));
 
   return (
-    <section data-face-id={faceId}>
+    <section data-face-tab-id={tabId}>
       <MasonryLayout className={cn(className)}>
         {mapWidgetsToNodes(widgets, twinId)}
       </MasonryLayout>

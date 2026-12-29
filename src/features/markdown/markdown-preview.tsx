@@ -2,8 +2,6 @@ import MDEditor from "@uiw/react-markdown-editor";
 import { useTheme } from "next-themes";
 import { MouseEvent } from "react";
 
-import { MarkdownIcon } from "@/shared/ui";
-
 type MarkdownPreviewProps = {
   source?: string;
 };
@@ -25,8 +23,6 @@ export const MarkdownPreview = ({ source }: MarkdownPreviewProps) => {
       className="relative w-full"
       onClick={handleClick}
     >
-      <MarkdownIcon className="absolute -end-3 -top-6 h-5 w-5" />
-
       <MDEditor.Markdown
         source={source}
         style={{

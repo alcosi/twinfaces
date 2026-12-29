@@ -61,7 +61,6 @@ export async function WT004(props: WidgetFaceProps) {
 
   return (
     <div
-      data-face-id={widgetConfig.id}
       className={cn("h-auto w-full max-w-[480px] object-contain", className)}
     >
       {widgetConfig.label && <p>{widgetConfig.label}</p>}

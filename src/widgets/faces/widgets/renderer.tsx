@@ -1,4 +1,4 @@
-import { FC, Suspense } from "react";
+import { FC, ReactNode, Suspense } from "react";
 
 import { Face_DETAILED, fetchFaceById } from "@/entities/face";
 import { withRedirectOnUnauthorized } from "@/features/auth";
@@ -12,7 +12,7 @@ import {
 import { isPopulatedString, isUndefined, safe } from "@/shared/libs";
 import { Skeleton } from "@/shared/ui";
 
-import { StatusAlert } from "../components";
+import { FaceMarker, StatusAlert } from "../components";
 import { Widget, WidgetFaceProps } from "./types";
 import {
   WT001,
@@ -70,7 +70,22 @@ const WIDGET_SKELETONS: Record<keyof typeof WIDGETS, FC> = {
   WT013: () => <TableSkeleton />,
 };
 
-export async function WidgetRenderer({ twinId, widget, className }: Props) {
+export async function WidgetRenderer(props: Props) {
+  const { widget } = props;
+  const result = await renderWidget(props);
+
+  return (
+    <FaceMarker type={result.type} id={widget.widgetFaceId}>
+      {result.node}
+    </FaceMarker>
+  );
+}
+
+async function renderWidget({
+  twinId,
+  widget,
+  className,
+}: Props): Promise<{ type?: string; node: ReactNode }> {
   const faceResult = await safe(
     withRedirectOnUnauthorized(() =>
       fetchFaceById<Face_DETAILED>(widget.widgetFaceId, {
@@ -80,14 +95,16 @@ export async function WidgetRenderer({ twinId, widget, className }: Props) {
   );
 
   if (!faceResult.ok) {
-    return (
-      <StatusAlert
-        key={widget.widgetFaceId}
-        variant="error"
-        title="Widget failed to load"
-        message={(faceResult.error as Error)?.message}
-      />
-    );
+    return {
+      node: (
+        <StatusAlert
+          key={widget.widgetFaceId}
+          variant="error"
+          title="Widget failed to load"
+          message={(faceResult.error as Error)?.message}
+        />
+      ),
+    };
   }
 
   const face = faceResult.data;
@@ -97,35 +114,44 @@ export async function WidgetRenderer({ twinId, widget, className }: Props) {
 
   if (isPopulatedString(componentName) && componentName in WIDGETS) {
     if (isUndefined(twinId)) {
-      return (
-        <StatusAlert
-          key={widget.widgetFaceId}
-          title="Missing twinId"
-          message={`Component "${componentName}" requires twinId but was not provided.`}
-        />
-      );
+      return {
+        type: componentName,
+        node: (
+          <StatusAlert
+            key={widget.widgetFaceId}
+            title="Missing twinId"
+            message={`Component "${componentName}" requires twinId but was not provided.`}
+          />
+        ),
+      };
     }
 
     const WidgetComp = WIDGETS[componentName]!;
 
-    return (
-      <Suspense fallback={fallback}>
-        <WidgetComp
-          face={face}
-          widget={widget}
-          twinId={twinId}
-          className={className}
-        />
-      </Suspense>
-    );
+    return {
+      type: componentName,
+      node: (
+        <Suspense fallback={fallback}>
+          <WidgetComp
+            face={face}
+            widget={widget}
+            twinId={twinId}
+            className={className}
+          />
+        </Suspense>
+      ),
+    };
   }
 
-  return (
-    <StatusAlert
-      key={widget.widgetFaceId}
-      variant="warn"
-      title="Unsupported widget"
-      message={`Component "${componentName}" is not supported.`}
-    />
-  );
+  return {
+    type: componentName,
+    node: (
+      <StatusAlert
+        key={widget.widgetFaceId}
+        variant="warn"
+        title="Unsupported widget"
+        message={`Component "${componentName}" is not supported.`}
+      />
+    ),
+  };
 }

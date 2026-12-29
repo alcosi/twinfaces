@@ -26,6 +26,7 @@ import {
   TwinCountGroup,
   TwinFormValues,
   TwinSelfFieldId,
+  isSelfFieldEditableByWorkaround,
   twinFormResolver,
   useCreateTwin,
   useTwinCount,
@@ -53,6 +54,7 @@ import {
   TwinResourceLink,
   TwinStatusActions,
 } from "@/features/twin/ui";
+import { SELF_FIELD_MAP } from "@/features/twin/ui/field-editor/constants";
 import { UserGroupResourceLink } from "@/features/user-group/ui";
 import { UserResourceLink } from "@/features/user/ui";
 import { CountResult, PagedResponse, SortV1 } from "@/shared/api";
@@ -277,6 +279,47 @@ export function TwinsTable({
     (col) => col.twinClassFieldId === TWIN_SELF_FIELD_KEY_TO_ID_MAP.headTwinId
   )?.displayMode;
 
+  // WORKAROUND: name/description are not in the twin's fieldsMap yet, so
+  // they get an in-place editor on twins that can be edited at all. Returns
+  // undefined where the plain value shows instead.
+  function renderSelfFieldEditor(
+    twin: Twin_DETAILED,
+    key: "name" | "description",
+    label: string
+  ) {
+    if (!inlineEdit || !isSelfFieldEditableByWorkaround(twin, key)) {
+      return undefined;
+    }
+
+    const fieldId = TWIN_SELF_FIELD_KEY_TO_ID_MAP[key];
+
+    return (
+      // The cell is the field's editor: its clicks stay here and do not
+      // open the row.
+      <div onClick={(event) => event.stopPropagation()}>
+        <TwinFieldEditor
+          // One editor open at a time across the whole table.
+          id={`${twin.id}:${key}`}
+          field={{
+            id: fieldId,
+            key,
+            value: twin[key] ?? "",
+            descriptor: SELF_FIELD_MAP[fieldId].descriptor,
+            editable: true,
+          }}
+          twinId={twin.id}
+          twin={twin}
+          editable
+          canUpdate
+          compact
+          disabled={!resourceNavigationEnabled}
+          onSuccess={() => tableRef.current?.refresh()}
+          placeholder={`Add ${lowerFirst(label)}`}
+        />
+      </div>
+    );
+  }
+
   const staticColDefs: Record<string, ColumnDef<Twin_DETAILED>> = {
     [TWIN_SELF_FIELD_KEY_TO_ID_MAP.id]: {
       id: TWIN_SELF_FIELD_KEY_TO_ID_MAP.id,
@@ -327,6 +370,8 @@ export function TwinsTable({
       id: TWIN_SELF_FIELD_KEY_TO_ID_MAP.name,
       accessorKey: "name",
       header: renderTwinHeader(TWIN_SELF_FIELD_KEY_TO_ID_MAP.name, "Name"),
+      cell: ({ row: { original } }) =>
+        renderSelfFieldEditor(original, "name", "Name") ?? original.name,
     },
     [TWIN_SELF_FIELD_KEY_TO_ID_MAP.statusId]: {
       id: TWIN_SELF_FIELD_KEY_TO_ID_MAP.statusId,
@@ -355,11 +400,12 @@ export function TwinsTable({
         "Description"
       ),
       cell: ({ row: { original } }) =>
-        original.description && (
+        renderSelfFieldEditor(original, "description", "Description") ??
+        (original.description && (
           <div className="text-muted-foreground line-clamp-2 max-w-64">
             {original.description}
           </div>
-        ),
+        )),
     },
     [TWIN_SELF_FIELD_KEY_TO_ID_MAP.authorUserId]: {
       id: TWIN_SELF_FIELD_KEY_TO_ID_MAP.authorUserId,

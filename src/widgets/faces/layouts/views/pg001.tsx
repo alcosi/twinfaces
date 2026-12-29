@@ -36,7 +36,6 @@ export async function PG001({ pageFaceId, twinId }: PGFaceProps) {
 
   return isPopulatedArray<Widget>(pageFace.widgets) ? (
     <WidgetsContainer
-      faceId={pageFaceId}
       widgets={pageFace.widgets}
       twinId={twinId}
       className={pageFace.styleClasses}
