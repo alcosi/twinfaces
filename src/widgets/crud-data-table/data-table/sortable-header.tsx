@@ -30,9 +30,8 @@ export function SortableHeader({ title, sortField }: SortableHeaderProps) {
 
   return (
     <button
-      // The arrow sits in reserved right padding; centered headers mirror it
-      // on the left so the title lines up with the column's center.
-      className="group/header hover:text-foreground relative inline-flex items-center pr-4.5 [text-align:inherit] group-data-centered/header-label:pl-4.5"
+      // The arrow sits in reserved right padding.
+      className="group/header hover:text-foreground relative inline-flex items-center pr-4.5 text-left"
       onClick={handleClick}
     >
       <span>{title}</span>
