@@ -29,7 +29,6 @@ export async function WT013({ twinId, widget, className }: WidgetFaceProps) {
   }
 
   const {
-    id,
     label,
     pointedTwinId,
     spaceRoleUserSearchId,
@@ -57,7 +56,7 @@ export async function WT013({ twinId, widget, className }: WidgetFaceProps) {
     isPopulatedString(spaceRoleSearchId) && isPopulatedString(userSearchId);
 
   return (
-    <div data-face-id={id} className={cn(className, styleClasses)}>
+    <div className={cn(className, styleClasses)}>
       <WT013Client
         title={label || "Members"}
         spaceId={pointedTwinId ?? twinId}

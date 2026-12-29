@@ -28,7 +28,6 @@ export async function WT008({ twinId, widget, className }: WidgetFaceProps) {
   }
 
   const {
-    id,
     label,
     pointedTwinId,
     twinCommentSearchId,
@@ -55,7 +54,7 @@ export async function WT008({ twinId, widget, className }: WidgetFaceProps) {
   }
 
   return (
-    <div data-face-id={id} className={cn(className, styleClasses)}>
+    <div className={cn(className, styleClasses)}>
       <WT008Client
         title={label || "Comments"}
         searchId={twinCommentSearchId}

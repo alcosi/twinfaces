@@ -228,6 +228,7 @@ export function WT011Client({
         {columns.map((column) => (
           <div
             key={column.id}
+            data-face-column-id={column.id}
             style={
               {
                 "--wt011-stack-order": column.stackOrder,
@@ -245,6 +246,7 @@ export function WT011Client({
               // hairlines.
               <section
                 key={section.id}
+                data-face-section-id={section.id}
                 className={cn(
                   "border-border bg-background flex flex-col gap-2 overflow-hidden rounded-[9px] border pb-2",
                   !section.label && "pt-2",
@@ -264,6 +266,7 @@ export function WT011Client({
                       <div aria-hidden className="bg-border h-px shrink-0" />
                     )}
                     <div
+                      data-face-row-id={row.id}
                       className={cn(
                         "flex gap-4 px-4",
                         row.allowWrap ? "flex-wrap" : "flex-nowrap",
@@ -273,6 +276,7 @@ export function WT011Client({
                       {row.fields.map((item) => (
                         <div
                           key={item.id}
+                          data-face-field-id={item.id}
                           style={fieldStyle(item, row.allowWrap)}
                           className={cn("min-w-0", item.styleClasses)}
                         >

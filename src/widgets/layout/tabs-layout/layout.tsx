@@ -11,6 +11,8 @@ export type Tab = {
   content: ReactNode;
   /** Badge next to the label; no badge when absent. */
   counter?: number;
+  /** The face config's tab id, marked on the tab (data-face-tab-id). */
+  faceTabId?: string;
 };
 
 type Props = {
@@ -81,6 +83,7 @@ export function TabsLayout({ tabs, rightSlot, nested = false }: Props) {
                 <TabsTrigger
                   key={tab.key}
                   value={tab.key}
+                  data-face-tab-id={tab.faceTabId}
                   className={TRIGGER_CLASS_NAME}
                 >
                   <TabLabel tab={tab} />
@@ -91,7 +94,11 @@ export function TabsLayout({ tabs, rightSlot, nested = false }: Props) {
                 // twin page whose URL was swapped to its alias by
                 // TwinUrlNormalizer, a server round-trip resolving that alias.
                 <a href={`#${tab.key}`} key={tab.key}>
-                  <TabsTrigger value={tab.key} className={TRIGGER_CLASS_NAME}>
+                  <TabsTrigger
+                    value={tab.key}
+                    data-face-tab-id={tab.faceTabId}
+                    className={TRIGGER_CLASS_NAME}
+                  >
                     <TabLabel tab={tab} />
                   </TabsTrigger>
                 </a>

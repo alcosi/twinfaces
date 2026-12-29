@@ -5,6 +5,8 @@ import {
   FaceWT011Section,
   fetchWT011Face,
 } from "@/entities/face";
+// Direct path: this server component must not pull in the client barrel.
+import { isSelfFieldEditableByWorkaround } from "@/entities/twin/libs/self-field-edit-workaround";
 import { withRedirectOnUnauthorized } from "@/features/auth";
 import { cn, safe } from "@/shared/libs";
 
@@ -76,7 +78,12 @@ export async function WT011({ twinId, widget, className }: WidgetFaceProps) {
       styleClasses: dto.styleClasses,
       displayMode: dto.displayMode,
       field,
-      editable: field?.editable === true && !!field.descriptor,
+      editable:
+        (field?.editable === true ||
+          // WORKAROUND: name/description are not in fieldsMap yet.
+          (!!field &&
+            isSelfFieldEditableByWorkaround(twin, field.key, { canEdit }))) &&
+        !!field?.descriptor,
     };
   }
 
@@ -109,10 +116,7 @@ export async function WT011({ twinId, widget, className }: WidgetFaceProps) {
   }
 
   return (
-    <div
-      data-face-id={config.id}
-      className={cn(className, config.styleClasses)}
-    >
+    <div className={cn(className, config.styleClasses)}>
       <WT011Client
         title={config.label}
         submitLabel={config.submitLabel || "Save"}

@@ -77,7 +77,7 @@ export async function WT006(props: WidgetFaceProps) {
   });
 
   return (
-    <div data-face-id={id} className={cn(className)}>
+    <div className={cn(className)}>
       {/* The widget caption is shown for any number of fields; per-field
           captions are then redundant and hidden above. Face style classes may
           restyle the caption (twMerge lets them win conflicts). */}

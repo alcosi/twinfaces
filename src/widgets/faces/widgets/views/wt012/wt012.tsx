@@ -30,7 +30,6 @@ export async function WT012({ twinId, widget, className }: WidgetFaceProps) {
   }
 
   const {
-    id,
     label,
     pointedTwinId,
     worklogSearchId,
@@ -55,7 +54,7 @@ export async function WT012({ twinId, widget, className }: WidgetFaceProps) {
     result.data.relatedObjects?.twinMap?.[worklogTwinId]?.actions ?? [];
 
   return (
-    <div data-face-id={id} className={cn(className, styleClasses)}>
+    <div className={cn(className, styleClasses)}>
       <WT012Client
         title={label || "Worklog"}
         twinId={worklogTwinId}
